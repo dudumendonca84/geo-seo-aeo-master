@@ -30,6 +30,7 @@ vive aqui.
 
 ## Calendário
 
+- Novembro: a Microsoft retira exames no fim do mês e a AWS troca versões de exames a meio do mês; em 2026 o MS-102 sai a 30 de novembro ([Microsoft Learn](https://learn.microsoft.com/en-us/credentials/support/retired-certification-exams))
 - A Microsoft publica a lista de exames a retirar nos 12 meses seguintes e atualiza-a ao longo do ano; as datas de 2026 caem quase todas no fim do mês ([Microsoft Learn](https://learn.microsoft.com/en-us/credentials/support/retired-certification-exams))
 - Pico de formação associado à DIAF: prazo de 10 de novembro de 2026 para as entidades certificadas ([DGERT](https://www.dgert.gov.pt)); não confirmado que se repita todos os anos
 

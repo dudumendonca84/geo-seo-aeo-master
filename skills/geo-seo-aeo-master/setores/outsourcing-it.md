@@ -16,6 +16,7 @@ vive aqui.
 
 ## Tendências
 
+- **2026-11-23** · A Link Consulting e a Linkcom (portuguesas) e quatro empresas espanholas (BeMobile, Consultia IT, Decide e DKL) passaram a operar sob uma marca única, Linkroad, consultora de tecnologia presente em seis países; o artigo não dá número de trabalhadores nem faturação, nem diz se as marcas antigas desaparecem ([Jornal Económico](https://jornaleconomico.sapo.pt/noticias/linkroad-unifica-seis-empresas-ibericas-sob-uma-marca-global/))
 - **2026-11-18** · A Accenture lançou um programa de saídas voluntárias para cerca de 950 postos em Lisboa até janeiro de 2027 (perto de 17% dos cerca de 5.500 trabalhadores em Portugal), dirigido a 1.400 pessoas das equipas de Trust & Safety para a Meta, por "alterações significativas na procura do cliente"; os trabalhadores de Miraflores votaram greve para 21 de novembro ([RTP](https://www.rtp.pt/noticias/economia/accenture-prepara-saida-de-17-dos-trabalhadores-em-portugal_n1780025); [DN](https://dn.pt/empresas/accenture-prepara-sada-voluntria-de-950-trabalhadores-em-lisboa-at-janeiro))
 - **2026-10-22** · A ACT abriu processo inspetivo à intenção da Accenture de suspender, por reestruturação interna, os contratos de cerca de 100 trabalhadores dos polos de Algés e Miraflores, em Oeiras ([Jornal de Negócios](https://www.jornaldenegocios.pt/empresas/detalhe/act-investiga-suspensao-de-contrato-de-100-trabalhadores-na-accenture))
 - **2026-10-02** · A espanhola Aitana-Opentix comprou 100% da Critério Virtual, consultora de Aveiro (com delegação em Guimarães) que implementa Sage X3; é a primeira compra do grupo fora de Espanha e o preço não foi divulgado ([Dinheiro Vivo](https://dinheirovivo.dn.pt/empresas/tecnolgica-espanhola-aitana-opentix-compra-100-da-critrio-virtual))
@@ -31,4 +32,5 @@ vive aqui.
 - AICEP (investimento estrangeiro e centros de serviços)
 - ECO, Jornal de Negócios, Expresso (tecnologia e emprego)
 - Consultancy.eu, secção Portugal (compras e fusões de consultoras; confirmar sempre no ECO ou no comunicado)
+- Jornal Económico, secção de empresas (fusões e mudanças de marca de consultoras portuguesas)
 - RTP e DN, secção de economia (despedimentos e reestruturações nas grandes consultoras, normalmente via Lusa)

@@ -1,5 +1,21 @@
 # Registo das corridas do agente semanal de setores
 
+## 2026-11-29
+| Setor | Fontes abertas | Pesquisas feitas | Entradas novas | Porque não entrou mais |
+|---|---|---|---|---|
+| formacao-it | 6 (Microsoft Learn, IEFP notícias, Microsoft Tech Community Skills Hub Blog, AWS Training and Certification Blog, página "coming soon" da AWS, artigo da AWS sobre o portefólio de IA; DGERT devolveu 503) | 5 | 0 tendências, 0 factos, 1 linha de calendário | Lista da Microsoft sem mudança desde 16 Nov (MS-102 sai amanhã, 30 Nov); AZ-401 continua em beta, disponibilidade geral em dezembro só "prevista"; retirada do SAP-C02 (16 Nov) e do Advanced Networking (31 Dez) continuam só em blogues de terceiros e no Builder Center, a página oficial "coming soon" da AWS ainda mostra o SOA-C03 de 2025; IEFP sem notícia depois de 17 Nov e nenhuma sobre formação digital; sem campanha da Rumos de 2026 (a encontrada é de 2024) |
+| outsourcing-it | 4 (AICEP notícias, artigo do Jornal Económico, artigo do HR Portugal, RTP economia) | 6 | 1 tendência, 1 fonte nova | INOVA+ (19 Nov) continua fora por não ser de IT; sem balanço da greve de 21 Nov na Accenture em fonte encontrada; AICEP de 20 a 29 Nov só com o projeto ACTING (ciberdefesa) e o INOV Contacto, sem facto de serviços de IT; vagas da Aubay sem ano no artigo; estudo da Experis é de março; Capgemini, Inetum e NTT Data sem notícia em novembro |
+| software-rh | 4 (Cegid comunicados, artigo da RTP sobre a votação final do OE2027, artigo da RTP sobre as votações do IRS, artigo do ECO sobre o que muda no Orçamento; ACT devolveu 503) | 6 | 1 tendência, 1 fonte nova | Cegid sem comunicados depois de 12 Nov; transposição da diretiva de transparência salarial continua sem aprovação em Conselho de Ministros (só a crítica da CGTP de 19 Nov, sem facto novo); diploma do salário mínimo de 970 euros ainda não aprovado em fonte encontrada; Factorial, Sage e Primavera só com páginas de produto sem data |
+| geo | news-feed de 23 a 29 Nov | 0 (por regra) | 7 tendências, 3 factos, 1 linha de calendário atualizada | Ficaram fora: documentação de 404 e sitemaps da Google, `APIs-Google` como pedido de utilizador, W3Techs, Business Agents da OpenAI (mercados não listados), parcerias no ChatGPT Shopping (data do facto incerta), Search Profiles e LinkedIn (Portugal não confirmado), links mais abaixo no AIO (amostra não indicada) |
+
+Pesquisas por extenso:
+- formacao-it: "formação certificação IT Portugal novembro 2026"; "AZ-401 Agentic DevOps Engineer exam general availability December 2026"; "IEFP formação digital candidaturas dezembro 2026 Portugal 2030 competências digitais"; "Rumos formação Black Friday 2026 cursos IT" (marca); "AWS certification exam retirement announcement November 2026".
+- outsourcing-it: "consultora tecnológica Portugal aquisição novembro 2026"; "Accenture Lisboa greve saídas voluntárias Meta novembro 2026" (marca); "nearshore Portugal centro tecnológico novos empregos anúncio novembro 2026"; "Capgemini Portugal OR Inetum Portugal OR NTT Data Portugal notícia novembro 2026" (marca); "Accenture greve 21 novembro Miraflores adesão CESP"; "serviços de TI Portugal estudo mercado IDC APDC novembro 2026 empresas tecnológicas".
+- software-rh: "transparência salarial proposta de lei Conselho de Ministros aprovada novembro 2026"; "salário mínimo 970 euros 2027 decreto-lei aprovado Conselho de Ministros"; "software recursos humanos Portugal novembro 2026 Factorial OR Sage OR Primavera OR Coverflex" (marca); "Orçamento do Estado 2027 votação final global aprovado IRS retenção na fonte" (ECO, Observador, Público, Negócios, RTP); "diretiva transparência salarial Portugal Governo transposição novembro" (ECO, Observador, Público, Negócios); mais uma tentativa das duas últimas com o Expresso, recusada pela ferramenta.
+- geo: sem pesquisa, resumo do `daily-agent/news-feed.md`.
+
+Limitações desta corrida: DGERT e ACT devolveram 503 pela quarta semana seguida; o Expresso continua inacessível à ferramenta de pesquisa; o blogue de formação da AWS não mostrou a lista de artigos à ferramenta; a data da votação final do OE2027 (24 Nov) vem do resumo da pesquisa e do calendário publicado pelo Observador, porque a página da RTP só diz "terça-feira".
+
 ## 2026-11-22
 | Setor | Fontes abertas | Pesquisas feitas | Entradas novas | Porque não entrou mais |
 |---|---|---|---|---|

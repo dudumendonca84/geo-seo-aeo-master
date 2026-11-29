@@ -24,6 +24,7 @@ recrutamento.
 
 ## Tendências
 
+- **2026-11-24** · O Orçamento do Estado para 2027 foi aprovado em votação final global (a favor PSD e CDS-PP, abstenção do PS e do JPP); na especialidade ficou aprovada a atualização dos limites dos escalões de IRS em 3,88%, com as taxas iguais às de 2026, e uma retenção na fonte dos recibos verdes ajustada ao longo do ano com dados do e-fatura (a taxa de 23% fica no Código; regras por portaria), o que mexe nas tabelas de processamento salarial e na faturação de consultores independentes em 2027 ([RTP, votação final](https://www.rtp.pt/noticias/economia/orcamento-do-estado-para-2027-submetido-a-votacao-final-global-no-parlamento_e1781227); [RTP, votações do IRS](https://www.rtp.pt/noticias/economia/oe2027-chumbadas-propostas-da-oposicao-para-baixar-irs-e-aprovadas-as-descidas-do-governo_n1780303))
 - **2026-11-12** · Um estudo OpinionWay para a Cegid conclui que 34% das empresas portuguesas oferecem formação em IA, e que 96% dos profissionais com acesso a formação já participaram ou querem participar ([Cegid](https://www.cegid.com/ib/pt/imprensa/empresas-portuguesas-aceleram-acesso-ia-mas-formacao-nao-acompanha/))
 - **2026-11-12** · Um estudo da Coverflex (dados do verão de 2026) conclui que 34% das empresas portuguesas não conhecem em detalhe a diretiva de transparência salarial, 56% nunca analisaram a diferença salarial entre homens e mulheres e 32% não têm bandas salariais; na tecnologia o desconhecimento desce para 23% ([ECO](https://eco.sapo.pt/2026/11/12/maioria-das-empresas-ainda-nao-esta-preparada-para-novas-regras-de-transparencia-salarial/))
 - **2026-11-05** · A ministra do Trabalho confirmou que o salário mínimo sobe de 920 para 970 euros em 2027, como previsto no acordo de Concertação Social e na proposta de Orçamento do Estado, e que um aumento maior só com novo acordo, que "não está em cima da mesa" ([ECO](https://eco.sapo.pt/2026/11/05/salario-minimo-deve-mesmo-subir-para-970-euros-novo-acordo-nao-esta-em-cima-da-mesa-diz-ministra/))
@@ -43,4 +44,5 @@ recrutamento.
 - Imprensa de RH: Human Resources Portugal, RH Magazine, ECO Pessoas
 - Diretórios de software com avaliações: Capterra, G2
 - Comunicados da Cegid ([cegid.com/ib/pt/comunicados-de-imprensa](https://www.cegid.com/ib/pt/comunicados-de-imprensa/)): estudos com números sobre empresas portuguesas
+- RTP, ECO e Jornal de Negócios na semana da votação do Orçamento do Estado (fim de novembro): escalões de IRS, retenção na fonte e medidas que mexem no processamento salarial
 - Guias práticos da Ordem dos Contabilistas Certificados (prazos laborais e fiscais)
