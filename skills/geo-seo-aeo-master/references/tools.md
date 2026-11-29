@@ -142,6 +142,14 @@ and a paid press release. Small entrants get one line here, not a full
 entry; promote only on real traction (independent reviews, funding,
 client overlap). Signal to keep: the dashboard is not the moat.
 
+- **Palmata** (palmata.ai; launched by Contentful 23 Jun 2026, now
+  marketed by Salesforce as its AEO platform, integrated with Marketing
+  Cloud; added 29 Nov 2026). Scans AI engines for brand mentions and
+  scores sentiment. Benioff promoted it on 18 Nov 2026 with "Goodbye SEO",
+  while Salesforce's own SEO vs AEO guide says SEO stays the foundation
+  (via Search Engine Journal, SEO Pulse 28 Nov 2026). Distribution through
+  Marketing Cloud is the threat, not the feature set; no independent
+  review or pricing found.
 - **Track My Visibility** (trackmyvisibility.com, Piyush Lathiya, NY,
   launched 2025; flagged by founder 23 Aug 2026). ChatGPT/Claude/Gemini/
   Perplexity tracking; no public pricing; beta-tester recruitment; launch
