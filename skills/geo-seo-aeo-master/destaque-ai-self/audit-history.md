@@ -11,6 +11,42 @@ Cada execução produz uma entrada datada com:
 
 ## Entradas
 
+### 2026-11-30: Décima nona execução (vs. 23 nov; décima segunda semana consecutiva sem hiato)
+
+**Score global:** 74,9/100 (75 arredondado). **Δ vs. 23 nov: +0,2.**
+
+| Categoria | Score | Δ |
+|---|---|---|
+| SEO Técnico | 90 | −1 |
+| Performance / CWV | 65 | 0 |
+| SEO On-Page | 95 | 0 |
+| Schema | 96 | +1 |
+| Imagens | 76 | 0 |
+| GEO técnica | 95 | 0 |
+| Conteúdo & topical authority | 98 | 0 |
+| Entidade | 80 | 0 |
+| Autoridade & PR | 55 | +2 |
+| Social | 37 | 0 |
+| E-E-A-T | 74 | +1 |
+| Medição | 38 | 0 |
+
+**Items movidos para DONE:** 1: TECH "4 builds de produção em ERROR em 20" (16 nov; 0 `ERROR` em 30 deploys de 23 a 29 nov, depois de 6 em 34). **Candidatos a DONE:** Gemini `402` (ausente da janela 23 a 30 nov; não se fecha sem confirmação de recarga automática, pelo historial de fechos prematuros).
+
+**Items novos:** 4: TECH P1 (Radar com timeouts de 300 s no site e no Tracker: 18 + 12 + 8 erros em `destaque-ai`, 66 timeouts e 23 utilizadores em `/api/public/radar`), TECH P3 (4 páginas legais `/en` sem `lastmod` no sitemap), TECH P3 (redireccionamento por país: excluir robôs antes de publicar es/fr/br), CONTENT P2 (peça PT-PT sobre a doc da Google de 24 nov: como o AIO e o AI Mode escolhem links; Google-Extended). **Actualizados:** `/radar` 1,31 → 2,30 MB (sobe a P2); Clutch/Sortlist (GD5 já diz "sem avaliações"); Wikidata (verificado: sem item); imprensa (+4 peças); concorrentes (AISO Hub à frente em GD8); fan-out (1 ocorrência, sem `Invalid body`); DataForSEO (46 → 11); NAP (3.ª semana).
+
+**Mudanças materiais:**
+- Site: 30 deploys `READY` (#261–#291), 0 `ERROR`. Inglês reescrito em 5 lotes com trava no build; erros factuais corrigidos nas duas línguas; páginas legais EN; estrutura de cinco línguas e redireccionamento por país (não observado dos EUA nem com Googlebot); `Organization.logo` quadrado; Radar só mensal com arquivo `/radar/mes/2026-10`; `/imprensa` 13 → 17 peças. Sitemap 165 → 170 (`lastmod` 28 nov; 4 URLs sem `lastmod`); `llms.txt` 46.753 → 47.051 B; TTFB mediana 551 → 296 ms (edge `iad1`, cache HIT); HTML 170.090 → 174.999 B; `/radar` 1.309.400 → 2.300.831 B.
+- Erros: `destaque-ai` 0 → 8 grupos (Radar: 18 timeouts de 300 s, 23 a 25 nov; leituras falhadas com fallback para cache, incluindo o `llms.txt`); Tracker 7 → 6 grupos (`/api/public/radar` 66 timeouts, 23 utilizadores; DataForSEO 11; Claude 4 timeouts; Perplexity 3 `429`; fan-out 1; Gemini 0).
+- Prompt-test (32 prompts + LR1, LR2 + entidade + imprensa, proxy `WebSearch`, 08:10:15–08:10:37 UTC): 6/32 (19%); fixos 6/22 (27%) contra 8/22. GD 3/8 (GD3, GD5, GD8; saem GD1, GD6, GD7), V 3/5 (V1, V2, V5; V2 volta), GP 0/9, LR 0/2, rotativos 0/10 (DC1, GE1, GE3, DC3, LR3, LR4, FS5, FS6, FS7, PC4). Fonte sempre Clutch/Sortlist; nenhuma página própria em 36 pesquisas. Sem menção negativa ou alucinada ("fundada em 2025" correcto); reservas "histórico curto" (GD3) e "sem avaliações" no Sortlist (GD5). Protocolo de crise não accionado. Desambiguação: GD6, GD7 (geoespacial), V4 (geotecnia), LR1 (auditoria financeira), LR2 (AEO alfandegário), GE3 (auditoria de sistemas de IA), E2 ("Destaques" do Google Notícias). DC1 (branded contra AppLabx): nada encontrado sobre nenhuma das duas.
+- Entidade: Wikidata respondeu (primeira vez desde 2 nov): zero itens para "destaque.ai" e "Periscopy".
+- Mercado: core update de novembro concluído a 24 nov; dezembro pré-anunciado sem data; doc da Google sobre atribuição no AIO/AI Mode e Google-Extended (24 nov); Salesforce Palmata; Ahrefs França −24,4% de CTR com AIO.
+- models.md: refresh feito (10 dias desde 20 nov), leitura directa das fontes Tier 1; nenhum default mudou.
+- Não verificável: PSI (429), Knowledge Panel, GBP, Bing Places, GSC, GA4, BWT.
+
+**Reconciliação playbooks:** sem edições.
+
+---
+
 ### 2026-11-23: Décima oitava execução (vs. 16 nov; décima primeira semana consecutiva sem hiato)
 
 **Score global:** 74,7/100 (75 arredondado). **Δ vs. 16 nov: +0,5.**
