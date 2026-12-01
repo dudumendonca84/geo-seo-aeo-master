@@ -200,6 +200,14 @@ Série temporal das aparições de cada concorrente nos 5 prompts fixos da rotin
 | 2026-11-24 | AISO Hub | 1/5 | 2.0 | -1 | 1/5 (só Claude) | P4 pos2; artigo próprio usado em P5 mas marca não nomeada (não conta) |
 | 2026-11-24 | revaliQ | 1/5 | 4.0 | +1 | 1/5 (só Claude) | P1 pos4 |
 | 2026-11-24 | UniK SEO | 1/5 | 4.0 | +1 | 1/5 (só Claude) | P4 pos4 |
+| 2026-12-01 | destaque.ai | 4/5 | 1.25 | +2 | 1/5 (só Claude) | P1 pos2, P2 pos1, P3 pos1, P5 pos1; ausente de P4 (3.ª semana seguida) |
+| 2026-12-01 | Marketing Gabriel | 2/5 | 2.5 | -1 | 1/5 (só Claude) | P2 pos4, P4 pos1 |
+| 2026-12-01 | Bluesoft | 2/5 | 3.5 | = | 1/5 (só Claude) | P1 pos5 (com ressalva "GEO não confirmado"), P2 pos2 |
+| 2026-12-01 | Equinox Dynamics | 2/5 | 4.0 | = | 1/5 (só Claude) | P2 pos5, P4 pos3 |
+| 2026-12-01 | AISO Hub | 1/5 | 2.0 | = | 1/5 (só Claude) | P4 pos2 |
+| 2026-12-01 | revaliQ | 1/5 | 4.0 | = | 1/5 (só Claude) | P1 pos4 |
+| 2026-12-01 | UniK SEO | 1/5 | 4.0 | = | 1/5 (só Claude) | P4 pos4 |
+| 2026-12-01 | TEAM LEWIS | 1/5 | 4.0 | +1 | 1/5 (só Claude) | P3 pos4 (com ressalva "operação PT não confirmada") |
 
 *A primeira execução da rotina vai popular as primeiras linhas. Ler tendências a partir de ~4 semanas de dados.*
 

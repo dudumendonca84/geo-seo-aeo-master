@@ -203,3 +203,11 @@ Uma linha por execução semanal: data, dimensões cobertas, candidatos descober
 - Anomalias: (1) ChatGPT, Gemini, Grok não verificados — SoV apenas /5 (Claude). (2) Prompt 5 sem nenhuma entidade PT nomeada; artigo do AISO Hub usado sem atribuição, não contado. (3) destaque.ai desce de 4/5 para 2/5; Marketing Gabriel sobe para 1.º em P3 e P4 com o comunicado de Fevereiro. Snapshot de uma semana — confirmar em 11-30/12-07 antes de ler como tendência. (4) Pesquisas D2 por 3HASH e Marketing Gabriel devolveram só ruído (homónimos); sem movimentos verificáveis.
 - Engines (Dimensão 1): chatgpt ✗ (sem acesso) · claude ✓ (web search) · gemini ✗ (sem acesso) · grok ✗ (sem acesso)
 - Report: competitor-monitor/reports/2026-11-24.md
+
+## 2026-12-01
+- Dimensões cobertas: D0 (descoberta), D1 (5 prompts fixos, Claude augmented /5), D2, D3, D4.
+- Candidatos descobertos: Diogo Cortez (Braga, freelancer no Contra, adjacent_consultancy) adicionado. Rejeitados: PIPECODES (Évora, só etiqueta no diretório Semrush — em observação), Webcomum (sem serviço GEO confirmado), Republica 45 (sem GEO), Reply (internacional), Multlinks (brasileira, sem GEO verificado). Mantêm-se fora: Claneo, AppLabx, DevCommX, Percepto Digital. Mercado passa a 29 concorrentes rastreados.
+- SoV history: 8 linhas adicionadas (destaque.ai 4/5, Marketing Gabriel 2/5, Bluesoft 2/5, Equinox Dynamics 2/5, AISO Hub 1/5, revaliQ 1/5, UniK SEO 1/5, TEAM LEWIS 1/5)
+- Anomalias: (1) ChatGPT, Gemini, Grok não verificados — SoV apenas /5 (Claude). (2) A descida da destaque.ai em 11-24 (2/5) reverteu para 4/5 — confirmado como oscilação de uma semana. (3) P4 com composição idêntica pela 2.ª semana (Marketing Gabriel, AISO Hub, Equinox, UniK); destaque.ai ausente de P4 pela 3.ª semana. (4) Pesquisas D2 por 3HASH e Studio.351 devolveram só ruído/sem resultados.
+- Engines (Dimensão 1): chatgpt ✗ (sem acesso) · claude ✓ (web search) · gemini ✗ (sem acesso) · grok ✗ (sem acesso)
+- Report: competitor-monitor/reports/2026-12-01.md
