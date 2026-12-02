@@ -338,6 +338,12 @@ Introduces **GEO-bench** (10,000 queries across 8 domains) and tests 9 content-m
 - **Position-Adjusted Word Count (PAWC).** How much of the generated answer is attributable to the source, weighted by an exponentially decaying function of position.
 - **Subjective Impression.** LLM-judged composite of relevance, influence and uniqueness.
 
+### Favorites: a user-level source preference that feeds AI Overviews and AI Mode (1 Dec 2026)
+
+On 1 Dec 2026 Google merged Preferred Sources (Search) and Follows (Discover) into **Favorites**, and the preference now applies across Top Stories, AI Overviews and AI Mode in every language where those features exist ([Search Central documentation](https://developers.google.com/search/docs/appearance/favorites), [blog.google](https://blog.google/products-and-platforms/products/search/discovery-updates-insights/), both read directly 2 Dec 2026). In AI features, a favorited site's content "is more likely to appear as a supporting link", with a "Favorite" badge, for that user only. Eligibility: domain or subdomain level (not subfolders), and the site must be included in Search generative AI features in Search Console. Google's numbers: Preferred Sources usage grew more than 7x in 2026 and users are 2x more likely to click through to those sites (vendor-reported, no methodology).
+
+What it explains: source selection in Google's AI features now has a per-user layer on top of the ranked results and fan-out described above. Two people asking the same question can see different supporting links because one of them favorited a publisher, which is another reason a single tracker capture is a sample of one session, not "the" answer. It also gives brands a direct, documented lever that does not depend on ranking: a reader base that clicks "Add to favorites". Google's companion post the same day ([How to be heard within the AI search conversation](https://developers.google.com/search/blog/2026/12/the-ai-search-conversation)) restates that AI Overviews and AI Mode are "built on our core Search ranking and quality systems, so the SEO guidance we've given over the years remains valid", says the average AI Mode query is three times the length of a traditional one and that one in five AI Mode searches globally use voice, images or documents, and names GEO, AEO and "AI SEO" without preferring a term.
+
 ### The 9 methods, ranked
 
 | Rank | Method | Effect on PAWC |
