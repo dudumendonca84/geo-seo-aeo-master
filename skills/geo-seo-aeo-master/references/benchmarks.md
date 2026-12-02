@@ -679,6 +679,18 @@ Fonte: Tang, Wang, Li, Shivakumar, Meng, Tian, *GEOHunter: Mapping a Generative 
 - **O que explica.** Os motores leem conteúdo de utilizador e listicles como prova, e uma rede de contas consegue pôr-se na lista de fontes à escala; os autores concluem que defesas ao nível do conteúdo não chegam e que são precisos sinais de conta e de plataforma. Conjugado com a política de spam da Google desde Jun 2026 e com o §46 (auto-promoção), o risco de uma tática destas é o motor aprender a descontá-la.
 - **Caveats.** Mercado chinês e plataformas chinesas; pré-publicação; o intervalo largo depende da definição de atribuição.
 
+## 57. Google: cliques das funcionalidades de IA e Favoritos, números da própria Google (1 Dez 2026)
+
+Fontes: [blog.google, 1 Dez 2026](https://blog.google/products-and-platforms/products/search/discovery-updates-insights/) e [Search Central, 1 Dez 2026](https://developers.google.com/search/blog/2026/12/the-ai-search-conversation) (leitura direta, 2 Dez 2026).
+
+- **Novos visitantes.** "Nearly a third" dos cliques vindos das funcionalidades de IA da Pesquisa vão para um site que o utilizador não tinha visitado a partir da Pesquisa no último ano.
+- **CTR.** Entre os sites com impressões diárias nas funcionalidades de IA, **50%** têm CTR mais alto nessas funcionalidades do que na Pesquisa em geral.
+- **Favoritos.** O uso das Preferred Sources cresceu mais de **7x** em 2026 e os utilizadores têm **2x** mais probabilidade de clicar nesses sites.
+- **Consultas.** A pesquisa média no AI Mode tem o triplo do comprimento de uma pesquisa tradicional; **1 em 5** pesquisas no AI Mode a nível global usa voz, imagens ou documentos.
+- **Porque interessa.** São os primeiros números da Google sobre cliques das funcionalidades de IA, no mesmo dia em que o Search Console passa a mostrá-los (metrics.md §5). Com os dados de cada cliente, deixa de ser preciso citar estudos de terceiros para estimar o CTR do AIO num site concreto.
+- **Caveats.** Números do fornecedor, sem amostra nem método publicados; "50% dos sites" não diz nada sobre o volume de cliques perdidos (ver §55, Ahrefs França, -24,4% líquido); servem para enquadrar, não para prometer.
+
+
 ## Deck Builder core stats
 
 > **Cross-repo contract.** Consumido por `destaque-ai-deck-builder` (`src/lib/skill/benchmarks.ts` → `loadCoreBenchmarks`) pelos slides do deck público: o Slide 03 usa os 3 primeiros como headline; os Slides 05 (`aio_top10_share`) e 10b (`b2b_ai_answer`) procuram a linha por `key`. Mesma lógica do `## Deck Builder API mappings` em `models.md`: tabela parseável, fonte única. Princípio SINAL: nenhuma estatística sem fonte. Atualizar uma linha aqui propaga ao deck em ≤1h (cache TTL do loader), sem deploy. As `caption` são client-facing → PT-PT. Se a tabela faltar ou tiver menos de 3 linhas válidas, o deck-builder cai para o fallback hardcoded. Adicionar uma linha aqui é seguro; mudar o cabeçalho da tabela parte o parser: ver INTERFACES.md.

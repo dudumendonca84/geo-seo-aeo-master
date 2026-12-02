@@ -8,6 +8,15 @@ Each entry: date, version, trigger, source, sections changed in `SKILL.md` or ot
 
 ---
 
+## 2026-12-02: Cliques do AI Overviews e AI Mode passam a ser first-party; Favoritos entram nos playbooks da Google
+
+- **Trigger:** nova telemetria first-party (trigger listado em `SKILL.md` § Methodology evolution). A 1 Dez 2026 a Google pôs cliques e CTR nos relatórios de IA generativa do Search Console, a nível global, e começou a mostrar grupos de consultas com quota de impressões (em faixas de 20 pontos, rollout gradual) ([Search Central](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights), leitura direta). No mesmo dia juntou Preferred Sources e Follows em Favoritos, que passam a valer no AI Overviews e no AI Mode em todas as línguas ([documentação](https://developers.google.com/search/docs/appearance/favorites), leitura direta).
+- **O que muda:** `references/metrics.md` §5 e "Measurement tools" (a linha de base de cliques do AIO/AI Mode deixa de ser estimada; a quota de impressões por grupo de consultas complementa o Tracker sem o substituir). `references/engine_playbooks.md`, bloco `### google_aio` (PT e EN), itens 7 (Favoritos) e 8 (usar os grupos de consultas para achar buracos de conteúdo), e item 4 do `### google_ai_mode`. `references/frameworks.md` §5 (Favoritos como camada por utilizador na escolha de fontes) e `references/benchmarks.md` §57.
+- **Por rever por uma pessoa (fora dos caminhos de routine):** `SKILL.md` § Audit workflow devia pedir, no onboarding, acesso ao Search Console para ler cliques e CTR das funcionalidades de IA e o cartão de grupos de consultas; e a auditoria devia verificar se o site aparece na ferramenta de Favoritos. O post não fala da Search Analytics API: se o Tracker quiser ler estes números de forma automática, tem de esperar pela documentação da API.
+- **O que não muda:** nenhum cabeçalho, chave ou tabela lidos pelo Tracker ou pelo Deck Builder.
+
+---
+
 ## 2026-11-25: O Google-Extended deixa de ser alavanca do AI Overviews
 
 - **Trigger:** passagem diária por motor. A 24 Nov 2026 a Google atualizou duas páginas: [gen-ai-controls](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) ("Google-Extended status is not used as a ranking signal in Search and doesn't affect a site's inclusion in Search"; na tabela, ficar no AI Overviews e no AI Mode e limitar treino noutros produtos faz-se com "Disallow Google-Extended") e [Google-Extended](https://developers.google.com/crawling/docs/google-extended) (o grounding coberto é "aside from Search and other Search services"; a presença no AI Overviews e no AI Mode é da opção de IA generativa do Search Console). Lidas diretamente a 25 Nov. No mesmo dia, [Attribution and factuality in Search generative AI features](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality): só entram como links páginas indexadas e elegíveis para snippet.
