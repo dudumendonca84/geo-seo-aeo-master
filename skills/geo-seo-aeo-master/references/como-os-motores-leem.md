@@ -257,7 +257,7 @@ Primárias, lidas diretamente a 8 Nov 2026 salvo indicação em contrário:
 - Perplexity, *Introducing the Perplexity Search API*, 25 Set 2025: https://www.perplexity.ai/hub/blog/introducing-the-perplexity-search-api
 - Google, *Google's common crawlers* (`Google-Extended`, fundamentação no Gemini; atualizado a 30 Out 2026): https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers
 - Google, *User-triggered fetchers*: https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
-- Google, *AI features and your website*: https://developers.google.com/search/docs/appearance/ai-features
+- Google, *AI optimization guide* (absorveu a página *AI features and your website* a 2 Dez 2026; o endereço antigo redireciona): https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 - Google, *Guide to Google Search ranking systems* (passage ranking; atualizado a 10 Dez 2025): https://developers.google.com/search/docs/appearance/ranking-systems-guide
 - Google, *Ask Google to recrawl your URLs* (atualizado a 10 Dez 2025): https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl
 - Google, *Build and submit a sitemap* (`lastmod`; atualizado a 8 Jul 2026): https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
