@@ -177,6 +177,12 @@ const countTableRows = (section) =>
       [/\[sem /, "sentinela interna"],
       [/Periscopy (acusa|flags)/i, "nota sobre o produto"],
       [/não voltar a ligar|do not switch it back on|fornecedor por email|provider over email/i, "nota de operação"],
+      // Nota de revisão sobre o próprio bloco (o EN do mistral dizia «This
+      // block's previous text ... is no longer correct: corrected today»).
+      [/corrected today|corrigido hoje|this block's previous text|o texto anterior deste bloco|texto anterior deste bloco/i, "nota de revisão do bloco"],
+      // A chave de um motor em minúsculas no meio da prosa («o mesmo do
+      // copilot»): ao cliente escreve-se o nome do produto.
+      [/\b(?:o mesmo do|the same as) (?:copilot|chatgpt|claude|gemini|grok|perplexity|deepseek|mistral|llama)\b/, "chave interna de motor na prosa"],
     ];
     const falhas = [];
     for (const { n, l } of blocos) {

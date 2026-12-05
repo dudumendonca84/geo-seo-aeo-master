@@ -158,7 +158,7 @@ Faz:
 2. Escreva páginas que expliquem o que a marca faz em linguagem direta, factual, sem promessas infladas.
 3. Publique conteúdo técnico citável: documentação, dados, comparações verificáveis.
 4. Procure cobertura em imprensa de referência: é o perfil de fonte que este motor mais cita.
-5. Não presuma que uma boa presença no Claude se transfere para o Claude Code: se um cliente pede visibilidade especificamente no Claude Code (uso interno de developer tooling), é uma medição à parte, com pesquisa web ligada em muito menos respostas.
+5. Não presuma que uma boa presença no Claude se transfere para o Claude Code, a ferramenta de programação da Anthropic: aí a pesquisa na web está ligada em muito menos respostas, e a visibilidade mede-se à parte.
 6. Não bloqueie o `Googlebot` em nenhuma página que queira ver no Claude, porque a Brave segue as mesmas permissões. Depois de alterar uma página importante, peça nova leitura no formulário de submissão da Brave.
 
 ### gemini
@@ -286,7 +286,7 @@ meta: revisto 2026-12-05 · externo: 5 Dez (cobre 4 e 5 Dez): Microsoft diz esta
 
 Como decide: é a resposta do Copilot que aparece por cima dos resultados de pesquisa do Bing, o equivalente da Microsoft aos resumos de IA do Google. Responde a partir do índice do Bing, o mesmo que o Copilot usa, e cita as páginas que esse índice considera elegíveis para a resposta. {{fontes}}
 
-Faz: o mesmo do copilot. A presença aqui depende do mesmo índice do Bing: o que se faz para o Copilot (indexação saudável no Bing, preferências de IA nas páginas) vale também para este bloco.
+Faz: a presença aqui depende do mesmo índice do Bing que o Copilot usa: o que se faz para o Copilot (indexação saudável no Bing, preferências de IA nas páginas) vale também para este bloco.
 
 ## Deck Builder/Tracker playbooks (EN)
 
@@ -323,7 +323,7 @@ Do:
 2. Write pages that explain what the brand does in plain, factual language, without inflated promises.
 3. Publish quotable technical content: documentation, data, verifiable comparisons.
 4. Earn coverage in reference journalism: it is the source profile this engine cites most.
-5. Do not assume good Claude presence transfers to Claude Code: if a client specifically asks for Claude Code visibility (internal developer-tooling usage), that is a separate measurement, with web search enabled on far fewer answers.
+5. Do not assume good Claude presence transfers to Claude Code, Anthropic's programming tool: web search is on in far fewer of its answers there, and visibility is measured separately.
 6. Do not block `Googlebot` on any page you want seen in Claude, because Brave follows the same permissions. After changing an important page, request a fresh read through Brave's submission form.
 
 ### gemini
@@ -366,12 +366,12 @@ Do:
 
 meta: revisto 2026-12-05 · externo: Dec 5 (covers Dec 4 and 5): Vibe Slides and Workflows SDK v4 (changelog, Dec 3); tools, no change to how you appear · Dec 4: Codestral 25.08 deprecated Nov 30, retired Dec 31 (models page); no change to how you appear · Dec 2 (covers Nov 30 to Dec 2): no change · 29 Nov: nenhuma mudança · Nov 28: no change · Nov 27: no change · Nov 26: no change · Nov 16: Mistral Large 4 (v26.10) listed on the models page without a preview label, Mistral Large 3 deprecated, retirement Apr 30 2027 (docs.mistral.ai, read directly); API model, no change to how one appears · 6 Oct: Mistral Large 4 public preview (API on Mistral Studio, weights due by end of Oct); API model, no documented change to how one appears in Le Chat · interno: sem acesso a dados do Tracker nesta sessão
 
-How it decides: training memory with good European coverage, but since Aug 20, 2026 the API is no longer memory-only: "Agentic Search" gives the model 5 operations (search/open/navigate/read/grep) that actively open and verify documents instead of accepting only pre-cut retrieval chunks; FinanceBench accuracy rises from 26.7% to 86% with the mode active [fonte: mistral.ai/news/agentic-search, Aug 20, 2026]. This block's previous text ("the API exposes no first-party search") is no longer correct: corrected today. {{fontes}}
+How it decides: training memory with good European coverage and, since August 2026, search as well: the model can look up, open and read whole documents before answering, instead of receiving only pre-cut excerpts. In the provider's own test, accuracy rises from 26.7% to 86% with search on [fonte: mistral.ai/news/agentic-search, Aug 20, 2026; provider data]. {{fontes}}
 
 Do:
-1. Work the memory levers: a consistent entity, durable press, presence in European sources for the category: still valid.
-2. Keep comparative content and organic ranking healthy: it counts for the consumer product and for the other augmented engines.
-3. Structure pages for active verification, not just retrieval: with Agentic Search the model can open and read the whole document before answering, so the direct-answer paragraph has to hold up when the model checks the source, not only when it retrieves it.
+1. Work the memory levers: a consistent entity, durable press, presence in European sources for the category: they still count for the base mode.
+2. Keep comparative content and a good Google ranking: it counts for Le Chat and for the other engines that search the web.
+3. Write pages that hold up when read in full: with search on, the model opens and reads the whole document before answering, so the direct answer has to be confirmed by the rest of the page, not only by the first paragraph.
 
 ### llama
 
@@ -451,4 +451,4 @@ meta: revisto 2026-12-05 · externo: Dec 5 (covers Dec 4 and 5): Microsoft says 
 
 How it decides: it is the Copilot answer that appears above Bing's search results, Microsoft's counterpart to Google's AI Overviews. It answers from the Bing index, the same one Copilot uses, and cites the pages that index treats as eligible for the answer. {{fontes}}
 
-Do: the same as copilot. Presence here depends on the same Bing index: what you do for Copilot (healthy indexing on Bing, AI preferences on your pages) applies to this block as well.
+Do: presence here depends on the same Bing index that Copilot uses: what you do for Copilot (healthy indexing on Bing, AI preferences on your pages) applies to this block as well.
