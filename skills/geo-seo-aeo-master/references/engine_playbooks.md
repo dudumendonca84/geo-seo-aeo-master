@@ -158,7 +158,7 @@ Faz:
 2. Escreva páginas que expliquem o que a marca faz em linguagem direta, factual, sem promessas infladas.
 3. Publique conteúdo técnico citável: documentação, dados, comparações verificáveis.
 4. Procure cobertura em imprensa de referência: é o perfil de fonte que este motor mais cita.
-5. Não presuma que uma boa presença no Claude se transfere para o Claude Code, a ferramenta de programação da Anthropic: aí a pesquisa na web está ligada em muito menos respostas, e a visibilidade mede-se à parte.
+5. Não presuma que uma boa presença no Claude se transfere para o Claude Code, a versão do Claude para programação: aí a pesquisa na web está ligada em muito menos respostas, e a visibilidade mede-se à parte.
 6. Não bloqueie o `Googlebot` em nenhuma página que queira ver no Claude, porque a Brave segue as mesmas permissões. Depois de alterar uma página importante, peça nova leitura no formulário de submissão da Brave.
 
 ### gemini
@@ -323,7 +323,7 @@ Do:
 2. Write pages that explain what the brand does in plain, factual language, without inflated promises.
 3. Publish quotable technical content: documentation, data, verifiable comparisons.
 4. Earn coverage in reference journalism: it is the source profile this engine cites most.
-5. Do not assume good Claude presence transfers to Claude Code, Anthropic's programming tool: web search is on in far fewer of its answers there, and visibility is measured separately.
+5. Do not assume good Claude presence transfers to Claude Code, the version of Claude for programming: web search is on in far fewer of its answers there, and visibility is measured separately.
 6. Do not block `Googlebot` on any page you want seen in Claude, because Brave follows the same permissions. After changing an important page, request a fresh read through Brave's submission form.
 
 ### gemini
