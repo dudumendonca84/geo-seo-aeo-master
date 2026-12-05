@@ -115,10 +115,14 @@ sem procura, sem mudança ou sem direito a ganhar.
    **O número do tamanho passa três provas** (5 Dez 2026, founder: *"tem
    que pensar por que está errado"*, num relatório onde dois cartões
    tinham um tamanho que não era o do grupo):
-   - **A mesma unidade do grupo.** Se o grupo são empresas, o número conta
-     empresas (ou o que essas empresas gastam naquilo que a marca vende);
-     se são pessoas, conta pessoas. Um grupo de seguradoras medido pelas
-     pessoas seguras de uma delas mede outra coisa.
+   - **A mesma unidade do grupo.** As unidades que valem são as desta
+     porta: pessoas, pesquisas por mês, euros, contratos. Se o grupo são
+     empresas, o número conta essas empresas, o que gastam naquilo que a
+     marca vende, ou os contratos delas nesse canal; se são pessoas, conta
+     essas pessoas ou o que gastam naquilo que a marca vende. As pesquisas
+     por mês do grupo (os termos dele em `procura`) passam sempre esta
+     prova. Um grupo de seguradoras medido pelas pessoas seguras de uma
+     delas mede outra coisa.
    - **O mesmo perímetro.** O número cobre o que a marca vende a esse
      grupo, no país ou na região do cartão, e não o total da empresa, do
      grupo económico ou de todos os ramos. Os prémios de todos os ramos de
@@ -130,9 +134,14 @@ sem procura, sem mudança ou sem direito a ganhar.
      isso, não é o tamanho de hoje.
 
    Um número que falha uma das três pode ir em `numeros`, como contexto, com
-   o ano no `texto`; o `numero` fica «tamanho não medido ainda» e a `nota`
-   diz que fonte o mediria («número de seguradoras com ramo Doença
-   autorizadas, lista da ASF»). Um tamanho grande e errado é pior do que
+   o ano no `texto`, se tiver endereço público; um número dos nossos dados
+   que falha vai para o `porque`, com a contagem do pedido, porque o código
+   recusa em `numeros` um número sem endereço (secção 2). O `numero` fica
+   «tamanho não medido ainda» e a `nota` diz que fonte o mediria («número
+   de seguradoras com ramo Doença autorizadas, lista da ASF»); no destino
+   `cliente`, as duas frases vão nas três línguas, como o resto. Na ordem
+   da secção 4, um cartão com o tamanho por medir vai depois dos que o têm
+   medido, e entre eles conta a tendência e o resto dos critérios. Um tamanho grande e errado é pior do que
    nenhum: é o primeiro número que um diretor confere, e o cartão perde o
    crédito todo.
 7. **Diz o que a desmentia** (diz-se sempre). Uma observação concreta que,
@@ -830,11 +839,12 @@ relatório de 5 Dez 2026.
    deixa o cartão igual a uma ação do plano, o cartão é do plano.
 10. **O número grande é o tamanho deste grupo, hoje?** Lê-se o `numero` ao
     lado do título e responde-se às três provas da porta 6: conta a mesma
-    coisa que o grupo (empresas, pessoas, euros naquilo que a marca vende),
-    no mesmo perímetro (o ramo, o país), e é recente (o ano está na `nota`;
-    mais de 24 meses só sendo a série oficial mais recente). Se falha uma, o
-    número desce para `numeros` como contexto e o `numero` fica «tamanho não
-    medido ainda», com a fonte que o mediria.
+    coisa que o grupo (pessoas, pesquisas por mês, euros naquilo que a marca
+    vende, contratos), no mesmo perímetro (o ramo, o país), e é recente (o
+    ano está na `nota`; mais de 24 meses só sendo a série oficial mais
+    recente). Se falha uma, o número desce para contexto (`numeros` se tem
+    endereço público, o `porque` se é dos nossos dados) e o `numero` fica
+    «tamanho não medido ainda», com a fonte que o mediria.
 
 Os números escrevem-se como no guia da casa: espaço nos milhares
 (1 666 823), vírgula decimal (70,6%).
