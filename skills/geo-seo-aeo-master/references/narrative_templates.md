@@ -136,6 +136,29 @@ fraction with a bar, the rest opening on demand. The narrative carries:
   the cover said «144 de 387»: the three extra rows were `[sem AI
   Overview]`. Two denominators for the same week are a mistake the client
   catches.
+- **Same fact, same number, everywhere in the week** (5 Dec 2026). A
+  reading told a client that complaint sites were a source in "10 of 72"
+  brand answers while the plan said "15 of 72" for one of those sites
+  alone, and that a source appeared in 144 answers while the sources
+  section said 169 (one base excluded brand questions, the other did not).
+  Count a fact once, with one definition (cited or used as a source, which
+  surfaces, which base), and reuse that number. When a block has to use
+  another base, the sentence names it ("in all 359 answers, brand
+  questions included").
+- **A technical recommendation is checked against the site scan first.**
+  Before telling the client to open robots.txt to a crawler, to add a
+  schema type or to fix a page, read what the scan in the context says
+  about it. The same reading recommended "make sure the site is open to
+  ClaudeBot, Meta-ExternalAgent and PerplexityBot" while the scan said no
+  major AI crawler was blocked; a technical team reads that as not having
+  looked. If the scan says it is fine, the recommendation does not exist;
+  if the scan did not measure it, say so instead of recommending it.
+- **A claim only the engines make is never written as a fact.** "The 2026
+  DECO results in which the brand leads" was written as fact in one block
+  while another said those numbers were only quoted by the engines and not
+  confirmed at the source. Until the source itself is read, the sentence
+  says who claims it ("4 of 12 answers say the brand leads satisfaction;
+  not confirmed at DECO"), in every block that mentions it.
 
 The exact contract, with what the card does when a field is missing, is in
 the Tracker routine spec (`routines/tracker-brain.md`, section on

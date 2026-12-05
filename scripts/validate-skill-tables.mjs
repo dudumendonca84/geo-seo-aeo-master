@@ -148,6 +148,46 @@ const countTableRows = (section) =>
   }
 }
 
+// --- Contrato 6b: o bloco dos motores é texto PARA O CLIENTE (5 Dez 2026)
+// O Tracker mostra cada `### <motor>` no relatório do prospect e nas telas do
+// produto. Um relatório enviado a um banco mostrou, tal como estavam aqui,
+// uma nota de operação ("Medição suspensa; não voltar a ligar sem
+// confirmação do fornecedor"), dois concorrentes da destaque.ai como
+// exemplo, o nome de um alerta interno com o ficheiro e a secção, e
+// negrito em markdown. Nada impedia: o contrato dizia "prosa client-facing"
+// e ninguém o conferia. Fora das linhas `meta:` e das marcas `[fonte: …]`,
+// que o Tracker tira antes de mostrar, nada disto passa.
+{
+  const name = "Contrato 6b · texto para o cliente nos playbooks";
+  const body = read(`${SKILL}/references/engine_playbooks.md`);
+  if (!body) { check(name, false, "engine_playbooks.md não encontrado"); }
+  else {
+    const linhas = body.split("\n");
+    const blocos = [];
+    let dentro = false;
+    for (const [i, l] of linhas.entries()) {
+      if (/^##[ \t]/.test(l)) dentro = /^##[ \t]+Deck Builder\/Tracker playbooks/.test(l);
+      else if (dentro) blocos.push({ n: i + 1, l });
+    }
+    const PROIBIDO = [
+      [/\*\*/, "negrito em markdown"],
+      [/`[a-z0-9]+_[a-z0-9_]+`/, "identificador interno entre crases"],
+      [/\.md\b/, "nome de ficheiro .md"],
+      [/§/, "referência a secção (§)"],
+      [/\[sem /, "sentinela interna"],
+      [/Periscopy (acusa|flags)/i, "nota sobre o produto"],
+      [/não voltar a ligar|do not switch it back on|fornecedor por email|provider over email/i, "nota de operação"],
+    ];
+    const falhas = [];
+    for (const { n, l } of blocos) {
+      if (/^\s*meta:/i.test(l)) continue;
+      const texto = l.replace(/\[fonte:[^\]]*\]/gi, "").replace(/\{\{[^}]*\}\}/g, "");
+      for (const [re, motivo] of PROIBIDO) if (re.test(texto)) falhas.push(`linha ${n}: ${motivo}`);
+    }
+    check(name, falhas.length === 0, falhas.length === 0 ? `${blocos.length} linhas sem texto interno` : falhas.slice(0, 8).join("; "));
+  }
+}
+
 // --- Contrato 5: search_modes augmentation (consumido por loadEngineAugmentation)
 // A tabela SOBREPÕE-SE ao fallback do código (`{...fallback, ...tabela}`), por
 // isso uma linha errada aqui não dá erro: duplica chamadas ao fornecedor e
