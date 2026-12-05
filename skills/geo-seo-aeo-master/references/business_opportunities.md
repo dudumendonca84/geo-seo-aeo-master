@@ -111,6 +111,30 @@ sem procura, sem mudança ou sem direito a ganhar.
    tamanho do grupo, diz-se «tamanho não medido ainda» e a fonte que o
    daria. Um número de contexto (a percentagem de portugueses que usa IA)
    nunca é medida de tamanho de nenhum grupo.
+
+   **O número do tamanho passa três provas** (5 Dez 2026, founder: *"tem
+   que pensar por que está errado"*, num relatório onde dois cartões
+   tinham um tamanho que não era o do grupo):
+   - **A mesma unidade do grupo.** Se o grupo são empresas, o número conta
+     empresas (ou o que essas empresas gastam naquilo que a marca vende);
+     se são pessoas, conta pessoas. Um grupo de seguradoras medido pelas
+     pessoas seguras de uma delas mede outra coisa.
+   - **O mesmo perímetro.** O número cobre o que a marca vende a esse
+     grupo, no país ou na região do cartão, e não o total da empresa, do
+     grupo económico ou de todos os ramos. Os prémios de todos os ramos de
+     um grupo segurador não são o tamanho de uma oportunidade no seguro de
+     saúde; o total de um setor não é o tamanho de um segmento dele.
+   - **Recente.** O ano do dado vai sempre na `nota`. Um tamanho com mais de
+     24 meses só entra quando é a série oficial mais recente que existe (o
+     censo, o último relatório anual do regulador), e a `nota` di-lo. Fora
+     isso, não é o tamanho de hoje.
+
+   Um número que falha uma das três pode ir em `numeros`, como contexto, com
+   o ano no `texto`; o `numero` fica «tamanho não medido ainda» e a `nota`
+   diz que fonte o mediria («número de seguradoras com ramo Doença
+   autorizadas, lista da ASF»). Um tamanho grande e errado é pior do que
+   nenhum: é o primeiro número que um diretor confere, e o cartão perde o
+   crédito todo.
 7. **Diz o que a desmentia** (diz-se sempre). Uma observação concreta que,
    se acontecer, mostra que a oportunidade não existe ou não é desta
    marca, e que nós ou a marca podemos fazer em até 12 semanas. «Se a
@@ -745,11 +769,12 @@ mercado sem medição da marca não vai: não há ação de plano que saia dela.
 A língua é a do cliente; não precisa das três, porque quem a lê é o
 cérebro.
 
-### Antes de devolver, relê cada cartão contra estas nove perguntas
+### Antes de devolver, relê cada cartão contra estas dez perguntas
 
 As oito primeiras nasceram do relatório do Hospital da Luz de 11 Nov 2026,
 onde os onze cartões tinham estes erros e o founder os apanhou a ler. A
-nona nasceu do ecrã da destaque.ai de 20 Nov 2026.
+nona nasceu do ecrã da destaque.ai de 20 Nov 2026, e a décima de um
+relatório de 5 Dez 2026.
 
 1. **O título diz o que a fonte diz?** Com as palavras dela. «Ponderam
    recorrer à IA em vez de consultar um médico» não é «admitem perguntar à
@@ -803,6 +828,13 @@ nona nasceu do ecrã da destaque.ai de 20 Nov 2026.
    estão escritas, com o número ou com «não medido ainda» e o que o
    mediria. Por fim, as ações: se tirar a única ação comercial
    deixa o cartão igual a uma ação do plano, o cartão é do plano.
+10. **O número grande é o tamanho deste grupo, hoje?** Lê-se o `numero` ao
+    lado do título e responde-se às três provas da porta 6: conta a mesma
+    coisa que o grupo (empresas, pessoas, euros naquilo que a marca vende),
+    no mesmo perímetro (o ramo, o país), e é recente (o ano está na `nota`;
+    mais de 24 meses só sendo a série oficial mais recente). Se falha uma, o
+    número desce para `numeros` como contexto e o `numero` fica «tamanho não
+    medido ainda», com a fonte que o mediria.
 
 Os números escrevem-se como no guia da casa: espaço nos milhares
 (1 666 823), vírgula decimal (70,6%).
