@@ -48,16 +48,34 @@ Items completados ficam aqui (estado DONE) pelo menos 4 semanas para rastreabili
 
 ## Items atuais
 
-_(Atualizado 30 novembro 2026: décima nona execução, décima segunda consecutiva sem hiato. Um item para DONE: builds de produção em `ERROR` (0 em 30 deploys de 23 a 29 nov). Quatro itens novos: Radar com timeouts de 300 s no site e no Tracker (P1), peça PT-PT sobre a doc da Google de 24 nov (P2), páginas legais `/en` sem `lastmod` (P3), robôs no redireccionamento por país (P3). O item do `/radar` sobe a P2 (2,30 MB). Candidato a DONE: Gemini `402`, ausente da janela. Visibilidade no proxy: 6/22 fixos (8/22 a 23 nov), sempre via Clutch/Sortlist.)_
+_(Atualizado 7 dezembro 2026: vigésima execução, décima terceira consecutiva sem hiato. Dois itens para DONE: timeouts do Radar (0 em 7 dias nos dois projectos) e fan-out da auditoria semanal (ausente com uma auditoria a correr a 30 nov). Três itens novos: ler os relatórios de IA do Search Console (P1), `/radar/mes/2026-11` fora do sitemap e do `llms.txt` (P2), botão de favoritos da Google e artigo sobre o Search Console (P2). Candidato a DONE: Gemini `402` (2.ª semana ausente). Visibilidade no proxy: 7/22 fixos (6/22 a 30 nov), sempre via Clutch/Sortlist.)_
 
-### 2026-11-30 added: TECH: Radar com timeouts de 300 s no site e no Tracker; o site principal deixou de ter zero erros
+### 2026-12-07 added: MEASUREMENT: Ler os relatórios novos do Search Console (cliques e quota em respostas de IA, 1 dez)
 - **Prioridade:** P1
-- **Esforço:** 2-4h
-- **Origem:** auditoria semanal 2026-11-30 (`get_runtime_errors`, `destaque-ai` e `destaque-ai-tracker`, 7 dias)
+- **Esforço:** 1h
+- **Origem:** news-feed 2026-12-02 (alerta do fundador; Search Central, "Deeper insights into your Search generative AI and property group performance", 1 dez); auditoria semanal 2026-12-07
 - **Estado:** TODO
-- **Descrição:** Em `destaque-ai`, depois de 17 semanas sem erros de runtime: 18 `Task timed out after 300 seconds` em 12 rotas `/radar/setor/*.segments/_tree.segment.rsc` e `/radar/metodologia` (23 nov 12:59 a 25 nov 16:43 UTC, 2 utilizadores); 12 "Radar: a leitura falhou; fica a versão anterior em cache" (23 nov, em `generateMetadata`); 8 "llms.txt: a leitura do Radar falhou; fica a versão anterior em cache" (25 e 26 nov). No Tracker, `/api/public/radar` e `/api/public/radar/pedido`: 66 timeouts de 300 s, 23 utilizadores, último 27 nov 20:14 UTC. O fallback para cache funciona (todas as rotas 200 a 30 nov), mas cada falha prende uma função 5 minutos, e o HTML do `/radar` quase duplicou na mesma semana.
-- **Acção:** Limite de tempo curto (5-10 s) na leitura do Radar ao Tracker, com a cache servida logo e o refresco em segundo plano; medir porque `/api/public/radar` passa dos 300 s (consulta, volume do mês, arranque a frio); a `generateMetadata` não deve fazer a mesma leitura pesada que a página.
-- **Verificação:** zero timeouts de 300 s em `/radar*` e `/api/public/radar*` numa janela de 7 dias.
+- **Descrição:** O Search Console passou a mostrar cliques e CTR do AI Overviews e do AI Mode para todos os sites, e um cartão de grupos de consultas com a quota de impressões em respostas de IA (faixas de 20 pontos, só acima de 100 impressões, rollout gradual). O news-feed marcou a leitura dos números da destaque.ai até 4 dez; esta auditoria não tem acesso ao GSC e não encontrou registo dessa leitura. Medição está em 39/100 por falta de dados primários sobre a própria marca.
+- **Acção:** Abrir a propriedade da destaque.ai; anotar cliques, CTR e grupos de consultas com quota; ligar os grupos às perguntas medidas no Tracker; registar os números na próxima execução desta auditoria (ou dar acesso de leitura).
+- **Verificação:** números do GSC de IA citados na baseline semanal, com data.
+
+### 2026-12-07 added: TECH/GEO: `/radar/mes/2026-11` fora do sitemap e do `llms.txt`; `/engenharia-de-perguntas` fora do `llms.txt`
+- **Prioridade:** P2
+- **Esforço:** 30min
+- **Origem:** auditoria semanal 2026-12-07 (`sitemap.xml` cruzado com rotas e `llms.txt`)
+- **Estado:** TODO
+- **Descrição:** `/radar/mes/2026-11` responde 200 (2.300.508 B) mas o sitemap só lista `/radar/mes/2026-10`. O `llms.txt` não tem nenhum arquivo mensal, nem `/engenharia-de-perguntas` (no sitemap). Cada mês novo vai repetir a falha se a lista for manual.
+- **Acção:** Gerar as entradas `/radar/mes/*` do sitemap a partir dos meses publicados; acrescentar `/radar/mes/*` e `/engenharia-de-perguntas` ao `llms.txt`.
+- **Verificação:** todos os `/radar/mes/*` com 200 no sitemap; 0 páginas PT do sitemap fora do `llms.txt`, salvo exclusões decididas (`/mapa-do-site`, laboratório).
+
+### 2026-12-07 added: CONTENT: Botão "Adicionar aos favoritos" da Google e artigo sobre os relatórios de IA do Search Console
+- **Prioridade:** P2
+- **Esforço:** 1 dia
+- **Origem:** news-feed 2026-12-02 (blog.google e doc de favoritos, 1 dez; prazo do fundador 9 dez) e 2026-12-05 (`data-label` no botão, 4 dez)
+- **Estado:** TODO
+- **Descrição:** Os favoritos da Google aplicam-se ao Top Stories, AI Overviews, AI Mode e Discover, em todas as línguas: é a primeira alavanca documentada para aparecer nas respostas de IA da Google que não depende de ranking. O `/blog` não tem o botão (verificado: sem `google-favorites-btn` no HTML). O artigo "o Search Console já mostra cliques do AI Overviews: o que dizem e o que não dizem" tinha prazo a 9 dez e não está publicado.
+- **Acção:** Botão com `data-label` no blog e nos estudos; artigo PT-PT com os números da própria destaque.ai (depende do item MEASUREMENT acima), autor nomeado, no sitemap e no `llms.txt`.
+- **Verificação:** botão presente no HTML do `/blog`; artigo com 200 no sitemap.
 
 ### 2026-11-30 added: CONTENT: Peça PT-PT sobre como o Google escolhe links no AI Overviews e no AI Mode (doc de 24 nov)
 - **Prioridade:** P2
@@ -76,6 +94,8 @@ _(Atualizado 30 novembro 2026: décima nona execução, décima segunda consecut
 - **Descrição:** `/en/privacy`, `/en/cookies`, `/en/terms` e `/en/ai-usage` (novas com #278) não têm `lastmod`; a 23 nov as 165 URLs tinham todas.
 - **Acção:** Dar-lhes a data das versões portuguesas ou a do #278; garantir que o gerador do sitemap exige `lastmod` para qualquer página nova.
 - **Verificação:** 170/170 URLs com `lastmod`.
+
+- **Atualização 2026-12-07:** sem mudança (2.ª semana): 173 de 177 URLs com `lastmod`.
 
 ### 2026-11-30 added: TECH: Redireccionamento por país: excluir robôs antes de publicar es, fr e br
 - **Prioridade:** P3
@@ -96,6 +116,8 @@ _(Atualizado 30 novembro 2026: décima nona execução, décima segunda consecut
 - **Verificação:** em duas semanas, pelo menos uma resposta GD com "agência" ou "SEO" na descrição da destaque.ai.
 
 - **Atualização 2026-11-30:** sem mudança nos perfis. As 6 menções da semana repetem "consultora/consultoria de GEO sediada em Lisboa, focada em empresas B2B SaaS"; GD3 acrescenta "fundada em 2025, por isso tem histórico curto" e GD5 "a página do Sortlist ainda não tinha avaliações de clientes". A falta de avaliações passou a ser dita por um motor; a AISO Hub, que tem uma avaliação no Clutch, aparece à frente em GD8.
+
+- **Atualização 2026-12-07:** sem mudança nos perfis (3.ª semana). As 7 menções repetem "consultoria/consultora de GEO sediada em Lisboa, focada em empresas B2B SaaS". Em V5 o "fundada em 2025" passa a reserva: "o que é pouco histórico para um processo de M&A". E2 cita "cerca de 10 membros na equipa" a partir do Sortlist: confirmar o número ao reescrever. V2 descreve a destaque.ai só como ferramenta de medição.
 
 ### 2026-11-23 added: CONTENT/STRATEGIC: Anúncios nos AI Overviews do Bing abertos em Portugal: artigo e verificação de primeira mão
 - **Prioridade:** P2
@@ -119,18 +141,7 @@ _(Atualizado 30 novembro 2026: décima nona execução, décima segunda consecut
 
 - **Atualização 2026-11-30: sobe a P2.** `/radar` 2.300.831 B descodificados (+76% numa semana; 218.763 B comprimidos), treze vezes a homepage; o arquivo novo `/radar/mes/2026-10` pesa 2.266.426 B e não está no `llms.txt`. Coincide com os timeouts de 300 s do item TECH P1 de hoje. `/en/radar` continua 404.
 
-### 2026-11-16 added: MEASUREMENT: Tracker: fan-out da auditoria semanal falha ("9 de 9 lotes, Invalid body" e timeouts de 240 s)
-- **Prioridade:** P1
-- **Esforço:** 2h
-- **Origem:** auditoria semanal 2026-11-16 (`get_runtime_errors`, `destaque-ai-tracker`, 7 dias)
-- **Estado:** TODO
-- **Descrição:** `[weekly-audit] fan-out` em `/api/inngest`, 6 ocorrências de 11 nov 07:56 a 16 nov 07:15 UTC, 1 utilizador. Três assinaturas: "9 de 9 lotes sem sucesso" com `Invalid body` em todos (falha de contrato, não de tempo), "2 de 4 lotes" e "1 de 8 lotes" sem resposta em 240 s ("o lote continua a correr e grava por si"). Se o `Invalid body` se repetir, uma auditoria semanal inteira fica sem dados.
-- **Acção:** Ver o payload que o fan-out envia a cada lote depois do último deploy do Tracker; separar no estado da auditoria "lote a correr" de "lote falhado" para que os timeouts de 240 s não contem como falha.
-- **Verificação:** zero `Invalid body` e nenhuma auditoria semanal com 100% de lotes falhados numa janela de 7 dias.
-
-- **Atualização 2026-11-23:** `[weekly-audit] fan-out` ausente da janela de 7 dias (16 a 23 nov). **Candidato a DONE**; fecha se a próxima janela também vier limpa, com pelo menos uma auditoria semanal a correr nela.
-
-- **Atualização 2026-11-30:** 1 ocorrência, 24 nov 17:25 UTC: "3 de 4 lotes sem sucesso", todos por "sem resposta em 240 s (o lote continua a correr e grava por si)". Sem `Invalid body`. No mesmo lote, Claude (4 timeouts de 180 s) e Perplexity (3 `429`). Não fecha: a acção de separar "a correr" de "falhado" continua por fazer.
+- **Atualização 2026-12-07:** `/radar` 2.300.831 B (igual a 30 nov); `/radar/mes/2026-11` 2.300.508 B; `/en/radar` continua 404. Os timeouts que coincidiam com o crescimento desapareceram (item TECH P1 fechado hoje), mas o peso não desceu.
 
 ### 2026-11-16 added: ENTITY: NAP: o texto diz "sedes em Lisboa e no Porto"; o JSON-LD só declara Lisboa
 - **Prioridade:** P2
@@ -144,6 +155,8 @@ _(Atualizado 30 novembro 2026: décima nona execução, décima segunda consecut
 - **Atualização 2026-11-23:** sem mudança. "Porto" aparece 12 vezes no HTML da homepage; o JSON-LD tem `addressLocality: Lisboa` uma vez e o Porto só como `City` em `areaServed`. O menu ganhou "Agência SEO no Porto" (#256), o que aumenta o peso da pergunta.
 
 - **Atualização 2026-11-30:** sem mudança (3.ª semana). `addressLocality: Lisboa`; Porto 12 vezes no HTML e só em `areaServed`. LR4 (agência de SEO B2B no Porto) devolve 42DM e Webcomum; `/agencia-seo-porto` não aparece.
+
+- **Atualização 2026-12-07:** sem mudança (4.ª semana). `addressLocality: Lisboa`; Porto 12 vezes no HTML e só em `areaServed`. V1 já diz "agências locais (Lisboa e Porto), como a destaque.ai".
 
 ### 2026-11-09 added: MEASUREMENT: Tracker: integração Microsoft Advertising falha no OAuth (IdentityTypeMismatch, 5 nov)
 - **Prioridade:** P3
@@ -165,6 +178,9 @@ _(Atualizado 30 novembro 2026: décima nona execução, décima segunda consecut
 - **Verificação:** GD4 e GP1 re-testados duas semanas depois.
 
 - **Atualização 2026-11-23:** 3.ª semana sem destaque.ai em GD4. Nomes da síntese: Buzzvel (Semantika), Conversion, Minuttia, uma agência brasileira com escritório em Portugal.
+
+- **Atualização 2026-12-07:** 4.ª semana sem destaque.ai em GD4: Buzzvel (Semantika), Team Lewis, uma agência de São Paulo com escritório em Portugal, GAM SEO.
+
 ### 2026-11-02 added: STRATEGIC: Bluesoft, revaliQ e AppLabx: nomes frequentes nas respostas, fora do peer set
 - **Prioridade:** P1
 - **Esforço:** 1h
@@ -176,6 +192,8 @@ _(Atualizado 30 novembro 2026: décima nona execução, décima segunda consecut
 - **Notes:** Liga-se ao item "Peer set desatualizado" de 27 jul.
 
 - **Atualização 2026-11-30:** a AISO Hub (Lisboa) passa à frente da destaque.ai em GD8 e volta em LR2, com uma avaliação no Clutch e um guia próprio de agências portuguesas (aisohub-website.pages.dev). A AppLabx continua a liderar GD1 com o próprio listicle; DC1 (destaque.ai contra AppLabx) não encontra nada sobre nenhuma das duas. Reach AI aparece via portugalglobal.pt (GD5, V2).
+
+- **Atualização 2026-12-07:** a **Semantika** (ferramenta da Buzzvel) aparece antes da destaque.ai em V1 e V2; a AISO Hub continua à frente em GD8 e volta em LR2. Novos nomes: Messagency e UniK SEO (GD1), BeRelevant.ai e Equinox Dynamics (GD8), Crowe Portugal (GD5). DC5 nomeia Bluesoft, Webtonic, Fullsix, Gigantic e Forrest para Lisboa e diz não ter encontrado comparação de agências de GEO.
 
 ### 2026-11-02 added: ENTITY: Menções em respostas de IA assentam em Clutch e Sortlist; o site próprio nunca é a fonte
 - **Prioridade:** P1
@@ -191,6 +209,8 @@ _(Atualizado 30 novembro 2026: décima nona execução, décima segunda consecut
 - **Atualização 2026-11-23:** 8/32 na síntese (GD1, GD3, GD5, GD6, GD7, GD8, V1, V5), todas via Clutch e Sortlist; 0 páginas próprias em 36 pesquisas. As respostas dizem "consultora de GEO em Lisboa, focada em B2B SaaS": é o texto dos directórios, não o posicionamento de 10 nov (ver item STRATEGIC novo). Sortlist ainda fora do `sameAs`.
 
 - **Atualização 2026-11-30:** 20.ª semana sem página própria como fonte em 36 pesquisas. As 6 menções vêm de clutch.co/profile/destaqueai, sortlist.com e sortlist.co.uk.
+
+- **Atualização 2026-12-07:** 21.ª semana sem página própria como fonte em 36 pesquisas. As 7 menções vêm de clutch.co/profile/destaqueai, sortlist.com e sortlist.co.uk; E2 junta a ZoomInfo.
 
 ### 2026-11-02 added: MEASUREMENT: Tracker: Supabase Auth com 429 em /middleware (6 ocorrências, 2 nov)
 - **Prioridade:** P3
@@ -217,6 +237,8 @@ _(Atualizado 30 novembro 2026: décima nona execução, décima segunda consecut
 
 - **Atualização 2026-11-30:** `/imprensa` passa a 17 peças, 4 de novembro sobre o estudo da Black Friday: Executive Digest (19 nov), Marketeer (21 nov), Forever Young (21 nov), e-konomista (23 nov). Lidas no JSON-LD da página, não abertas na origem. Nenhuma aparece no proxy; ECO, Expresso, Negócios ainda sem peça.
 
+- **Atualização 2026-12-07:** `/imprensa` passa a 18 peças com a Briefing (30 nov, artigo de opinião), que a recolha de imprensa do Tracker não apanhou (#294): convém ver porquê. O estudo "Os invisíveis" (6 dez) tem comunicado e contacto de imprensa; retomas por verificar na próxima execução.
+
 ### 2026-10-26 added: MEASUREMENT: Tracker: DeepSeek sem saldo e SerpApi/DataForSEO sem pesquisas em simultâneo
 - **Prioridade:** P1
 - **Esforço:** 1h
@@ -233,6 +255,8 @@ _(Atualizado 30 novembro 2026: décima nona execução, décima segunda consecut
 - **Atualização 2026-11-23:** 5.ª semana, melhor. DeepSeek ausente da janela (candidato a DONE outra vez). DataForSEO `Internal SE Server Error` 46 ocorrências (248 a 16 nov), 4 utilizadores, última 20 nov 11:19 UTC; `google_aio/dataforseo` 3 (SerpApi sem `page_token`, abortado). Tracker: 7 grupos de erro (41 a 16 nov). Mantém P1 por causa do Gemini (item de 10 ago).
 
 - **Atualização 2026-11-30:** DeepSeek ausente da janela pela 2.ª semana; DataForSEO `Internal SE Server Error` → SerpApi 11 ocorrências (46 a 23 nov), última 24 nov 17:35 UTC.
+
+- **Atualização 2026-12-07:** DeepSeek ausente pela 3.ª semana e Gemini `402` pela 2.ª. DataForSEO `Internal SE Server Error` → SerpApi 15 ocorrências (11 a 30 nov), última 30 nov 11:24 UTC, mais 2 `AbortError` e 1 `google_ai_mode/dataforseo (augmented)` abortado no mesmo lote. Não fecha: o critério pede zero.
 
 ### 2026-10-26 added: MEASUREMENT: Stripe webhook com assinatura recusada (1 ocorrência, 23 out)
 - **Prioridade:** P3
@@ -257,6 +281,8 @@ _(Atualizado 30 novembro 2026: décima nona execução, décima segunda consecut
 
 - **Atualização 2026-11-30:** GP 1 `.pt` em 9 (Marketeer, GP9); rotativos 7 de 10 em PT-BR. DC3 e GE3 não encontram `/blog/geo-vs-aeo-diferencas` nem `/blog/o-que-inclui-audit-tecnico-geo` (GE3 leu "auditoria de IA" como auditoria de sistemas de IA). PC4 sem fonte portuguesa de preço.
 
+- **Atualização 2026-12-07:** GP 1 `.pt` em 9 (Marketeer, GP9, só na lista); rotativos 8 de 10 em PT-BR, 2 `.pt` em cerca de 157 resultados (zaask.pt, PC2). PC1: "US$500 a 1.000" por auditoria de GEO, de um único consultor americano; PC2: médias da Zaask (80 a 1.500 EUR; 28,9 EUR/hora em Lisboa). DC5 sem comparação de agências de GEO em Lisboa. FS4 sem números por técnica.
+
 ### 2026-10-12 added: MEASUREMENT: Tracker: Perplexity sonar-pro com 402 (crédito) além dos 429
 - **Prioridade:** P1
 - **Esforço:** 30min
@@ -276,6 +302,8 @@ _(Atualizado 30 novembro 2026: décima nona execução, décima segunda consecut
 - **Verificação:** repetir a pesquisa de entidade e obter pelo menos uma fonte própria ou de directório.
 
 - **Atualização 2026-11-30:** E1 ("destaque.ai Periscopy Lisboa") devolve eventos da Web Summit e diz que "Periscopy" pode ser "a product, a team, or a misspelling". Sem item no Wikidata.
+
+- **Atualização 2026-12-07:** E1 continua a devolver eventos da Web Summit, sem nenhum dos nomes. E2 ("destaque.ai agência") resolve a marca pela primeira vez; "Periscopy" 0 em 12 pesquisas.
 
 ### 2026-10-12 added: CONTENT: Formato citável em falta para FS2/FS3/GE4 e GP7-9 (PT-PT, dados próprios, autor nomeado)
 - **Prioridade:** P2
@@ -711,6 +739,28 @@ _(Atualizado 30 novembro 2026: décima nona execução, décima segunda consecut
 - **Notes:** Expectável para empresa fundada em 2025: horizonte 3-4, não urgente. **Atualização 2026-09-14: primeira citação de imprensa PT verificável em 9 semanas de tentativas, ainda que não Tier-1.** A Marketeer construiu pelo menos dois artigos à volta do estudo próprio "mapa das empresas de Portugal" (marketeer.sapo.pt/as-marcas-portuguesas-que-a-ia-nomeia-e-as-que-realmente-recomenda/ e um segundo artigo relacionado), citando a distinção "nomeada" vs. "escolhida" (share of recommendation) por nome. Marketeer não é uma das seis publicações Tier-1 desta metodologia (essas continuam em zero), mas é prova real de que os estudos próprios geram cobertura de terceiros verificável. Data exata não confirmada de forma independente (a "3 de setembro" citada num commit interno não bate com o texto do artigo, que só situa o estudo subjacente em "final de agosto"). Ação recomendada: identificar 2-3 publicações adicionais de marketing/negócios para pitch direto usando os estudos como gancho, e confirmar a data exata da Marketeer.
 
 ## Items DONE (últimas 4 semanas, por rastreabilidade)
+
+### 2026-11-30 added: TECH: Radar com timeouts de 300 s no site e no Tracker; o site principal deixou de ter zero erros
+- **Prioridade:** P1
+- **Esforço:** 2-4h
+- **Origem:** auditoria semanal 2026-11-30 (`get_runtime_errors`, `destaque-ai` e `destaque-ai-tracker`, 7 dias)
+- **Estado:** DONE (2026-12-07): 0 timeouts de 300 s em `/radar*` (`destaque-ai`, 0 grupos de erro) e em `/api/public/radar*` (Tracker) na janela de 30 nov a 7 dez; o último era de 27 nov. Nenhum dos 3 deploys de produção da semana mexe no Radar, por isso a causa provável é carga e não correcção: se voltar, reabre-se com a mesma acção (limite de tempo curto e cache servida logo).
+- **Descrição:** Em `destaque-ai`, depois de 17 semanas sem erros de runtime: 18 `Task timed out after 300 seconds` em 12 rotas `/radar/setor/*.segments/_tree.segment.rsc` e `/radar/metodologia` (23 nov 12:59 a 25 nov 16:43 UTC, 2 utilizadores); 12 "Radar: a leitura falhou; fica a versão anterior em cache" (23 nov, em `generateMetadata`); 8 "llms.txt: a leitura do Radar falhou; fica a versão anterior em cache" (25 e 26 nov). No Tracker, `/api/public/radar` e `/api/public/radar/pedido`: 66 timeouts de 300 s, 23 utilizadores, último 27 nov 20:14 UTC. O fallback para cache funciona (todas as rotas 200 a 30 nov), mas cada falha prende uma função 5 minutos, e o HTML do `/radar` quase duplicou na mesma semana.
+- **Acção:** Limite de tempo curto (5-10 s) na leitura do Radar ao Tracker, com a cache servida logo e o refresco em segundo plano; medir porque `/api/public/radar` passa dos 300 s (consulta, volume do mês, arranque a frio); a `generateMetadata` não deve fazer a mesma leitura pesada que a página.
+- **Verificação:** zero timeouts de 300 s em `/radar*` e `/api/public/radar*` numa janela de 7 dias.
+
+### 2026-11-16 added: MEASUREMENT: Tracker: fan-out da auditoria semanal falha ("9 de 9 lotes, Invalid body" e timeouts de 240 s)
+- **Prioridade:** P1
+- **Esforço:** 2h
+- **Origem:** auditoria semanal 2026-11-16 (`get_runtime_errors`, `destaque-ai-tracker`, 7 dias)
+- **Estado:** DONE (2026-12-07): `[weekly-audit] fan-out` ausente da janela de 7 dias, que inclui o lote de auditoria de 30 nov 11:23 UTC (com 2 abortos do DataForSEO, tratados no item próprio). Zero `Invalid body` desde 16 nov. A separação "a correr"/"falhado" fica como melhoria, não como falha.
+- **Descrição:** `[weekly-audit] fan-out` em `/api/inngest`, 6 ocorrências de 11 nov 07:56 a 16 nov 07:15 UTC, 1 utilizador. Três assinaturas: "9 de 9 lotes sem sucesso" com `Invalid body` em todos (falha de contrato, não de tempo), "2 de 4 lotes" e "1 de 8 lotes" sem resposta em 240 s ("o lote continua a correr e grava por si"). Se o `Invalid body` se repetir, uma auditoria semanal inteira fica sem dados.
+- **Acção:** Ver o payload que o fan-out envia a cada lote depois do último deploy do Tracker; separar no estado da auditoria "lote a correr" de "lote falhado" para que os timeouts de 240 s não contem como falha.
+- **Verificação:** zero `Invalid body` e nenhuma auditoria semanal com 100% de lotes falhados numa janela de 7 dias.
+
+- **Atualização 2026-11-23:** `[weekly-audit] fan-out` ausente da janela de 7 dias (16 a 23 nov). **Candidato a DONE**; fecha se a próxima janela também vier limpa, com pelo menos uma auditoria semanal a correr nela.
+
+- **Atualização 2026-11-30:** 1 ocorrência, 24 nov 17:25 UTC: "3 de 4 lotes sem sucesso", todos por "sem resposta em 240 s (o lote continua a correr e grava por si)". Sem `Invalid body`. No mesmo lote, Claude (4 timeouts de 180 s) e Perplexity (3 `429`). Não fecha: a acção de separar "a correr" de "falhado" continua por fazer.
 
 ### 2026-11-16 added: TECH: 4 builds de produção em ERROR em 20 (9 a 16 nov), todos repetidos com sucesso
 - **Prioridade:** P3

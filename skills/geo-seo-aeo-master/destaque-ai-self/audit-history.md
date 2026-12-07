@@ -11,6 +11,41 @@ Cada execução produz uma entrada datada com:
 
 ## Entradas
 
+### 2026-12-07: Vigésima execução (vs. 30 nov; décima terceira semana consecutiva sem hiato)
+
+**Score global:** 75,5/100 (76 arredondado). **Δ vs. 30 nov: +0,6.**
+
+| Categoria | Score | Δ |
+|---|---|---|
+| SEO Técnico | 91 | +1 |
+| Performance / CWV | 65 | 0 |
+| SEO On-Page | 95 | 0 |
+| Schema | 97 | +1 |
+| Imagens | 76 | 0 |
+| GEO técnica | 95 | 0 |
+| Conteúdo & topical authority | 99 | +1 |
+| Entidade | 81 | +1 |
+| Autoridade & PR | 56 | +1 |
+| Social | 37 | 0 |
+| E-E-A-T | 75 | +1 |
+| Medição | 39 | +1 |
+
+**Items movidos para DONE:** 2: TECH P1 "Radar com timeouts de 300 s no site e no Tracker" (30 nov; 0 timeouts em `/radar*` e `/api/public/radar*` em 7 dias, sem correcção identificada nos commits) e MEASUREMENT P1 "fan-out da auditoria semanal falha" (16 nov; ausente com uma auditoria a correr a 30 nov, critério cumprido). **Candidato a DONE:** Gemini `402` (2.ª semana ausente; o item onde vive só fecha quando o DataForSEO também parar).
+
+**Items novos:** 3: MEASUREMENT P1 (ler os relatórios novos do Search Console, cliques e quota em respostas de IA, 1 dez), TECH/GEO P2 (`/radar/mes/2026-11` fora do sitemap e do `llms.txt`; `/engenharia-de-perguntas` fora do `llms.txt`), CONTENT P2 (botão "Adicionar aos favoritos" da Google no blog e nos estudos, mais o artigo sobre os relatórios do Search Console). **Actualizados:** Clutch/Sortlist (3.ª semana; V5 usa "pouco histórico" contra a empresa; E2 cita "cerca de 10 membros" do Sortlist), concorrentes (Semantika à frente em V1 e V2), `/radar` (2,30 MB, igual; arquivo de novembro com o mesmo peso), DataForSEO (11 → 15), imprensa (+1: Briefing), lacunas PT-PT (PC1 em USD, PC2 via Zaask, DC5 sem comparação), NAP (4.ª semana), `lastmod` `/en` (2.ª semana), Periscopy (E1 0; E2 resolve pela primeira vez).
+
+**Mudanças materiais:**
+- Site: 3 deploys de produção `READY` (#293–#295, 6 dez), contra 30 na semana anterior; 3 pré-visualizações `ERROR` e 10 canceladas no ramo do estudo, nenhuma em produção. Estudo "Os invisíveis: o comércio local nas respostas da IA" (7 páginas, 20 cidades, `Dataset`/`DataDownload`, `/datasets`); Briefing em `/imprensa` (18 peças). Sitemap 170 → 177 (`lastmod` 6 dez); `llms.txt` 47.051 → 48.863 B; TTFB mediana 296 → 262 ms (edge `iad1`, cache HIT); HTML 174.999 → 175.033 B; `/radar` 2.300.831 B (igual).
+- Erros: `destaque-ai` 8 → 0 grupos; Tracker 6 → 5 (DataForSEO 15, Supabase `refresh_token_not_found` 2, `/api/brain/jobs` 1 timeout, 2 abortados no lote de 30 nov); Radar, fan-out, Gemini, DeepSeek, Claude, Perplexity a 0.
+- Prompt-test (32 prompts + LR1, LR2 + E1, E2, proxy `WebSearch`, 08:09:33–08:09:50 UTC): 7/32 (22%); fixos 7/22 (32%) contra 6/22. GD 4/8 (GD3, GD5, GD6, GD8; GD6 volta), V 3/5 (V1, V2, V5), GP 0/9 (10.ª semana), LR 0/2, rotativos 0/10 (GE2, GE4, GE5, DC2, DC5, FS1, FS2, FS4, PC1, PC2). Fonte sempre Clutch/Sortlist; nenhuma página própria em 36 pesquisas (21.ª semana). E2 encontra a empresa pela primeira vez. Sem menção negativa ou alucinada; reservas "pouco histórico" (GD3) e "pouco histórico para um processo de M&A" (V5), ambas verdadeiras. Protocolo de crise não accionado. Desambiguação: GD2 (consultoria de IA geral), GD7 (geoespacial), LR1 (geotecnia), LR2 (operador económico autorizado), V3 (outsourcing de software), V4 ("geolocalização").
+- Mercado: Search Console com cliques/CTR do AIO e AI Mode e grupos de consultas (1 dez, alerta do fundador); Favoritos da Google; cartão de navegação do AI Mode nas pesquisas por marca; `429` no `robots.txt` tratado como `5xx`; unidades do DMA no AIO/AI Mode no EEE; Sonnet 5 marcado "Legacy".
+- models.md: verificação leve (7 dias desde 30 nov; Tier 1 lido directamente, todas 200); nenhum default mudou.
+- Não verificável: PSI (429), Wikidata (limite de pedidos), Knowledge Panel, cartão de navegação do AI Mode, GBP, Bing Places, GSC, GA4, BWT.
+
+**Reconciliação playbooks:** sem edições.
+
+---
+
 ### 2026-11-30: Décima nona execução (vs. 23 nov; décima segunda semana consecutiva sem hiato)
 
 **Score global:** 74,9/100 (75 arredondado). **Δ vs. 23 nov: +0,2.**
