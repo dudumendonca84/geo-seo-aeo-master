@@ -211,3 +211,11 @@ Uma linha por execução semanal: data, dimensões cobertas, candidatos descober
 - Anomalias: (1) ChatGPT, Gemini, Grok não verificados — SoV apenas /5 (Claude). (2) A descida da destaque.ai em 11-24 (2/5) reverteu para 4/5 — confirmado como oscilação de uma semana. (3) P4 com composição idêntica pela 2.ª semana (Marketing Gabriel, AISO Hub, Equinox, UniK); destaque.ai ausente de P4 pela 3.ª semana. (4) Pesquisas D2 por 3HASH e Studio.351 devolveram só ruído/sem resultados.
 - Engines (Dimensão 1): chatgpt ✗ (sem acesso) · claude ✓ (web search) · gemini ✗ (sem acesso) · grok ✗ (sem acesso)
 - Report: competitor-monitor/reports/2026-12-01.md
+
+## 2026-12-08
+- Dimensões cobertas: D0 (descoberta), D1 (5 prompts fixos, Claude augmented /5), D2, D3, D4.
+- Candidatos descobertos: Messagency (Vila Nova de Gaia, consultora GEO com plataforma MessGEO, `peer` provisório) e Reach AI (Lisboa, clientes no estrangeiro, `adjacent_consultancy`) adicionados. Em observação: LemonPixel Digital (Lisboa, só perfis de diretório). Mantêm-se fora: AppLabx, Claneo, DevCommX, SEO.com. Mercado passa a 31 concorrentes rastreados.
+- SoV history: 9 linhas adicionadas (destaque.ai 4/5, AISO Hub 2/5, Marketing Gabriel 2/5, Equinox Dynamics 2/5, Messagency 1/5, TEAM LEWIS 1/5, Bluesoft 1/5, revaliQ 1/5, SEOLabs 1/5)
+- Anomalias: (1) ChatGPT, Gemini, Grok não verificados — SoV apenas /5 (Claude). (2) Messagency entra em pos1 de P2 na semana da descoberta, destaque.ai desce para pos2 — snapshot, confirmar nas próximas semanas. (3) destaque.ai ausente de P4 pela 4.ª semana; UniK SEO sai de P4, DevCommX (não rastreado) entra. (4) GoodFirms devolve 403 ao WebFetch — Messagency e LemonPixel verificadas só por snippets de pesquisa. (5) Pesquisas D2 por 3HASH e AISO Hub (notícias) devolveram ruído.
+- Engines (Dimensão 1): chatgpt ✗ (sem acesso) · claude ✓ (web search) · gemini ✗ (sem acesso) · grok ✗ (sem acesso)
+- Report: competitor-monitor/reports/2026-12-08.md
