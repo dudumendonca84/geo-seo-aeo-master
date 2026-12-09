@@ -8,6 +8,14 @@ Each entry: date, version, trigger, source, sections changed in `SKILL.md` or ot
 
 ---
 
+## 2026-12-09: O item 1 do playbook do ChatGPT passa a pedir a resposta escrita, com fonte
+
+- **Trigger:** passagem diária por motor. A 8 Dez 2026 a Ahrefs publicou uma comparação de ~3 mil páginas encontradas pelo ChatGPT para ~760 perguntas (GPT-6 Luna, Out a Nov 2026): 54% das citadas respondem à pergunta, contra 22% das ignoradas; a resposta no topo da página e o schema não separam ([Ahrefs](https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/), leitura direta a 9 Dez 2026).
+- **O que muda:** `references/engine_playbooks.md`, bloco `### chatgpt` (PT e EN), item 1 do Faz: acrescenta "com a resposta escrita por extenso e não só o tema tratado" e a fonte. `references/frameworks.md` §5 (secção nova sobre páginas citadas contra ignoradas) e `references/benchmarks.md` §58.
+- **O que não muda:** a ordem dos itens, nenhum cabeçalho, chave ou tabela lidos pelo Tracker ou pelo Deck Builder. Estudo correlacional: não sobe nenhuma alavanca nova, só dá fonte a uma que já lá estava.
+
+---
+
 ## 2026-12-02: Cliques do AI Overviews e AI Mode passam a ser first-party; Favoritos entram nos playbooks da Google
 
 - **Trigger:** nova telemetria first-party (trigger listado em `SKILL.md` § Methodology evolution). A 1 Dez 2026 a Google pôs cliques e CTR nos relatórios de IA generativa do Search Console, a nível global, e começou a mostrar grupos de consultas com quota de impressões (em faixas de 20 pontos, rollout gradual) ([Search Central](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights), leitura direta). No mesmo dia juntou Preferred Sources e Follows em Favoritos, que passam a valer no AI Overviews e no AI Mode em todas as línguas ([documentação](https://developers.google.com/search/docs/appearance/favorites), leitura direta).

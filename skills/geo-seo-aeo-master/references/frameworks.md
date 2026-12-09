@@ -345,6 +345,13 @@ As unidades que a Google criou na Europa por causa do Digital Markets Act passar
 
 O que explica: no EEE, uma parte dos resultados dentro de uma resposta de IA da Google não vem do ranking orgânico mas destas unidades reguladas, com elegibilidade própria. Para um cliente B2B SaaS raramente se aplica (não são verticais de software); para um cliente de viagens, alojamento, retalho ou negócio local em Portugal, é uma via de presença no AIO e no AI Mode que fica fora do conteúdo e do schema, e mais um motivo para nunca recomendar a exclusão das funcionalidades de IA generativa sem pesar o que se perde.
 
+
+### O que separa a página citada da ignorada no ChatGPT (Ahrefs, 8 Dez 2026)
+
+A Ahrefs comparou cerca de 3 mil páginas que o ChatGPT encontrou para cerca de 760 perguntas (GPT-6 Luna, Outubro e Novembro de 2026) e separou as que citou das que leu e deixou cair ([Ahrefs, 8 Dez 2026](https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/), leitura direta a 9 Dez 2026). Responder à pergunta separa: 54% das citadas respondem, contra 22% das ignoradas; das ignoradas, 61% tratam o tema sem responder e 17% nem são do tema. Numa lista de resultados, a melhor resposta é citada 71% das vezes, contra 48% da página média da mesma lista. A recência pesa (64% das citadas atualizadas nos últimos 12 meses, contra 50%), e os URLs citados são em média 458 dias mais recentes do que os resultados da Google para a mesma pergunta. O que NÃO separou: a resposta no topo da página (25% contra 27% das correspondências nos primeiros 10% do texto) e o schema (+2,2% de citações, sem significância estatística).
+
+O que explica: depois de recuperar, o ChatGPT escolhe pela correspondência entre a pergunta e uma resposta explícita, não pela posição da resposta na página nem pela marcação. A instabilidade é a outra metade: 59% das citações desaparecem no dia seguinte e cerca de 75% das perdidas voltam em 20 dias, por isso uma captura isolada do Tracker é uma amostra e a leitura útil é a frequência ao longo de semanas. Páginas novas: só 0,87% foram citadas pelo ChatGPT, com mediana de 76 dias, contra 28 dias até ao top 100 da Google. Caveats: correlação, não causa (páginas recentes podem simplesmente cobrir melhor o tema); mercado e língua não indicados na maior parte das análises; a diferença do ano no título assenta em cerca de 1 em 6 páginas. Números em benchmarks.md §58.
+
 ---
 
 ## 6. The Princeton GEO paper
