@@ -594,7 +594,10 @@ motivo (§8.8).
    formas curtas "Gaia" e "Famalicão", meses, reguladores como a CMVM,
    ativos genéricos como a Bitcoin, siglas do setor como ETF e PPR) [décima
    primeira revisão: "Qual o melhor hospital privado em Matosinhos?" era
-   recusada]. As siglas da própria medição ("IA", "AI", "LLM", "GEO",
+   recusada]. Desde 2026-12-10 a geografia de Portugal é a mesma lista do
+   ponto 10 (concelhos, regiões, ilhas, localidades e os nomes noutras
+   línguas): "no Ribatejo" e "na Grande Lisboa" passavam o ponto 10 e eram
+   recusados aqui. As siglas da própria medição ("IA", "AI", "LLM", "GEO",
    "AEO", "API", "URL", "PDF", "NFC", "QR") são vocabulário e não nomes:
    passam a regra do dicionário e a da maiúscula quando escritas como sigla
    e soltas; ao lado de outra palavra com maiúscula fazem parte de um nome
@@ -830,27 +833,51 @@ motivo (§8.8).
     mercado** [2026-12-10], pela regra do §8.4 (com a medição que a
     justifica). O lugar lê-se só na pergunta, e não no enquadramento da
     persona: a mesma pergunta mede-se também na linha de base, sem
-    enquadramento. Conta como lugar:
-    - o nome do país, em qualquer das línguas da casa, e o gentílico
-      ("portuguesa", "Portuguese"), em qualquer caixa, salvo quando é a
-      língua ("curso de português", "em português", "learn Portuguese",
-      "língua portuguesa");
-    - a sigla em maiúsculas depois de uma preposição ("em PT"), e não
-      "PT-BR" nem "um bom PT no ginásio";
-    - uma cidade, uma região ou uma ilha escrita como nome: com maiúscula,
-      fora do início da frase, e sem outra palavra com maiúscula colada
-      que a faça pedaço de outro nome ("Porto Alegre", "Porto Seguro",
-      "Marco Gouveia"); uma preposição antes não conta ("Em Lisboa, qual
-      é...?"). Em Portugal são os 308 concelhos da CAOP (os mesmos do ponto
-      9), as formas curtas ("Gaia", "Famalicão"), as regiões (Algarve,
-      Alentejo, Minho, Trás-os-Montes, Douro, Ribatejo, as Beiras, a Grande
-      Lisboa, o Grande Porto, a Madeira, os Açores) e os nomes noutras
-      línguas ("Lisbon", "Oporto", "Azores"). Vários concelhos são palavras
-      comuns ("Tomar", "Chaves", "Paredes", "Guarda"), e é a maiúscula que
-      os separa;
+    enquadramento. Errar para o lado de aceitar mede a pergunta com o Brasil
+    na resposta; errar para o lado de recusar custa uma volta ao gerador. Por
+    isso o que é ambíguo pede mais prova. Conta como lugar:
+    - o nome do país, em qualquer das línguas da casa, em qualquer caixa e
+      posição;
+    - o gentílico ("portuguesa", "Portuguese"), em qualquer caixa, salvo
+      quando é a língua ("curso de português", "em português", "suporta
+      português", "inglês-português", "Português ou espanhol", "língua
+      portuguesa", "learn Portuguese", "Brazilian Portuguese") ou a origem de
+      uma coisa que se compra em qualquer sítio ("comida portuguesa",
+      "restaurante português", "Portuguese wine");
+    - a sigla em maiúsculas depois de "em", "no", "na", "para", "in" ou "en"
+      ("em PT"), e não "PT-BR" nem "sessão de PT";
+    - se a pergunta nomeia outro país da mesma língua (Brasil, Angola,
+      Moçambique, e os gentílicos deles), o gentílico e a sigla deixam de
+      bastar: só o país ou um lugar;
+    - um lugar da lista dos lugares de Portugal do Tracker, a mesma da
+      guarda dos nomes do ponto 9: os 308 concelhos da CAOP, as formas
+      curtas ("Gaia", "Famalicão"), as regiões (Algarve, Alentejo, Minho,
+      Trás-os-Montes, Douro, Ribatejo, as Beiras, Oeste, a Grande Lisboa, o
+      Grande Porto, a Serra da Estrela, a Madeira, os Açores), as ilhas (São
+      Miguel, Terceira, Pico, Faial, São Jorge, Graciosa, Flores, Corvo, Santa
+      Maria, Porto Santo), localidades conhecidas que não são concelho
+      (Estoril, Carcavelos, Ericeira, Costa da Caparica, Comporta, Fátima,
+      Vilamoura, Quarteira, Sagres) e os nomes noutras línguas ("Lisbon",
+      "Oporto", "Azores"). Um nome que não é palavra de dicionário
+      ("Lisboa", "Matosinhos", "Vila Nova de Gaia") conta em qualquer caixa e
+      posição, porque o autocompletar escreve "hospital privado lisboa"; um
+      nome feito só de palavras de dicionário ("Porto", "Tomar", "Chaves",
+      "Guarda", "Terceira", "Castelo Branco") conta só com maiúscula e fora
+      do início da frase ("Tomar creatina..." não é a cidade). Com
+      maiúscula, não conta colado a outra palavra com maiúscula que o faça
+      pedaço de outro nome ("Porto Alegre", "Porto Seguro", "Braga
+      Parques"), salvo quando essa palavra é o início da frase ("Which
+      Lisbon hospitals...?", "Visitar Lisboa..."), uma preposição ou um
+      artigo ("Em Lisboa"), ou um acidente geográfico a seguir ("Douro
+      Valley", "Lisbon Airport");
+    - os nomes que, sozinhos, são mais uma marca ou um apelido do que o
+      lugar (Avis, Sagres, Santana, Almeida, Moura, Gouveia, Resende, Serpa,
+      Oeste) contam só depois de "em", "no", "na", "in" ou "perto de":
+      "alternativas à Avis" é a empresa;
     - não contam os nomes que, sozinhos, apontam para outro país:
-      "Nordeste" (lê-se o do Brasil), "Cuba", "Lagos", "Santa Cruz" e "São
-      Vicente". "Santa Cruz da Graciosa" conta.
+      "Nordeste" (lê-se o do Brasil), "Cuba", "Lagos", "Santa Cruz", "São
+      Vicente" e "Santa Maria" (a cidade do Rio Grande do Sul). O nome
+      inteiro conta ("Santa Cruz da Graciosa", "Ilha de Santa Maria").
     Uma pergunta branded fica de fora, e a que nomeia a marca sem estar
     marcada volta pelo ponto 2. Hoje só o mercado de Portugal tem a lista
     dos lugares no Tracker: nos outros a regra do §8.4 vale para quem
