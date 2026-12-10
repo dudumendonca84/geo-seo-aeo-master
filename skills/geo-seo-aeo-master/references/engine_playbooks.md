@@ -122,6 +122,13 @@ avalia com os dados de integração que já tem). Condição desconhecida =
 mostrar o item na mesma, sem o marcador (fail-open). A regra vive aqui na
 skill; o código só avalia.
 
+**Três línguas, a mesma ordem.** O bloco português manda; o (EN) e o (ES),
+no fim deste ficheiro, espelham-no item a item, porque o Tracker grava a ação
+que o cliente adota pela posição na lista. Um item que entra, sai ou muda de
+lugar muda nos três no mesmo commit, e o validador acusa a diferença
+(Contrato 6c). O espanhol é de Espanha e trata por tú, com os rótulos
+«Cómo decide:» e «Haz:».
+
 Cada alteração de substância regista-se no `methodology-changelog.md`.
 Estatísticas só com fonte: sem estudo, dizê-lo. Qualquer routine que edite
 este ficheiro corre `node scripts/validate-skill-tables.mjs` antes de commit:
@@ -292,8 +299,8 @@ Faz: a presença aqui depende do mesmo índice do Bing que o Copilot usa: o que 
 
 Espelho inglês do bloco acima, para clientes cujo `locale` é `en`. Mesmas
 chaves, mesma ordem, mesma substância: o que muda é a língua, não o método.
-Quando uma alavanca mudar em cima, muda aqui também: duas versões que
-divergem são pior do que uma só.
+Quando uma alavanca mudar em cima, muda aqui e no bloco (ES) também: duas
+versões que divergem são pior do que uma só.
 
 ### chatgpt
 
@@ -452,3 +459,173 @@ meta: revisto 2026-12-10 · externo: Dec 10: Bing AI Overviews show a search box
 How it decides: it is the Copilot answer that appears above Bing's search results, Microsoft's counterpart to Google's AI Overviews. It answers from the Bing index, the same one Copilot uses, and cites the pages that index treats as eligible for the answer. {{fontes}}
 
 Do: presence here depends on the same Bing index that Copilot uses: what you do for Copilot (healthy indexing on Bing, AI preferences on your pages) applies to this block as well.
+
+## Deck Builder/Tracker playbooks (ES)
+
+Espelho espanhol (es-ES) do bloco português, para clientes cujo `locale` é `es-ES`. Mesmas
+chaves, mesma ordem, o mesmo número de itens em cada «Haz:», mesma substância: o que muda é a
+língua, não o método. O índice N de um item é a mesma ação nas três línguas (o «Adotar» do
+Tracker grava o título pela posição), por isso um item que entra, sai ou muda de lugar em
+cima muda aqui e no bloco EN no mesmo commit. Espanhol de Espanha e não da América Latina, a
+tratar por tú no imperativo dessa forma («Publica», «Mantén», «Conecta»), nunca por usted;
+os cabeçalhos são «Cómo decide:» e «Haz:», que é o que o Tracker procura
+(o glossário da skill, secções 2 e 6). A linha `meta:` deste bloco regista só a revisão do espanhol; o
+histórico das mudanças de cada motor vive no bloco português.
+
+### chatgpt
+
+meta: revisto 2026-12-10 · externo: bloco ES escrito a partir do PT e do EN de 10 Dez; histórico no bloco PT · interno: sem base
+
+Cómo decide: mezcla la memoria de entrenamiento con la búsqueda web, y solo activa la búsqueda en una parte de las preguntas [fonte: ~34.5% of queries, Semrush clickstream, Feb 2026]. Cuando busca, no visita tu sitio en ese momento: lee la copia que OpenAI guardó en su propio índice, recogida antes por el rastreador `OAI-SearchBot` [fonte: OpenAI crawler documentation; 20-site experiment, Seiden et al., CCS 2026; Peec AI, Sep 2026]. Los resultados de Bing y de Google sirven sobre todo para que ChatGPT descubra qué direcciones tener en cuenta, y el peso de cada uno no está medido [fonte: OpenAI, 2024; Peec AI, Sep 2026, single source]. El posicionamiento orgánico no es un requisito: el 28,3 % de sus páginas más citadas no tiene ninguna visibilidad orgánica [fonte: Ahrefs, Q1 2026]. Una página modificada solo entra en las respuestas cuando `OAI-SearchBot` vuelve a ella, y OpenAI no tiene ninguna forma documentada de pedir esa visita [fonte: como-os-motores-leem.md, 8 Nov 2026]. {{fontes}}
+
+Haz:
+1. Responde en tu sitio a las preguntas comparativas de la categoría, una pregunta por sección, con la respuesta escrita y no solo el tema tratado. {{perguntas:direct_comparison}} Abre la vía de la búsqueda en semanas. [fonte: Ahrefs, Dec 2026: 54% of pages ChatGPT cites answer the question, against 22% of pages it reads and skips]
+2. Permite `OAI-SearchBot` en el robots.txt y en el cortafuegos, sirve el texto en el HTML sin depender de JavaScript y mantén el `lastmod` del sitemap igual al último cambio real de cada página. La copia de OpenAI es la que entra en la respuesta. Bloquear `ChatGPT-User` no saca el sitio de las respuestas con búsqueda web, y permitirlo no lo mete.
+3. Conecta Bing Webmaster Tools e IndexNow: cuentan para Copilot y posiblemente para que ChatGPT descubra páginas nuevas. {{skip:bwt-connected}}
+4. Publica documentación y datos verificables, con nivel institucional: en el modo de razonamiento, ChatGPT pasa citas del contenido de usuarios a fuentes institucionales, con solo un 25,6 % de dominios en común entre los dos modos [fonte: Semrush via Search Engine Land, Jul 2026].
+5. Consigue presencia en fuentes duraderas: prensa, listas de «los mejores», Wikipedia cuando cumplas los requisitos. Alimenta la memoria de entrenamiento, en meses.
+6. Mantén actualizada una versión en inglés de las páginas principales: aumenta la presencia en las respuestas, pero una página en inglés desactualizada rinde peor que no tenerla [fonte: Search Engine Land, Aug 2026]. {{skip:en-site}}
+7. Usa el mismo nombre de marca y la misma descripción en todas las fuentes.
+8. Separa desde ya lo orgánico de lo pagado: los anuncios de ChatGPT ya se ven en Portugal, debajo de la respuesta y señalados, en los planes Free y Go. La compra todavía no es autoservicio para anunciantes portugueses: pasa por el equipo de anuncios de OpenAI o por una agencia asociada, y las fuentes no coinciden en cuándo se abre. Mide la base orgánica antes de que exista lo pagado; si no, no hay forma de leer qué ha hecho la inversión. [fonte: OpenAI, Aug 2026; international and Portuguese press, Sep 2026, with diverging readings on the self-serve opening]
+9. En las preguntas locales, ChatGPT muestra un mapa de empresas. El mapa se dibuja con Mapbox, pero en los competidores comprobados las valoraciones coinciden con las de Google y las categorías usan los nombres de Google, en inglés; no está documentado qué base de datos alimenta el mapa. Una ficha de la marca sin valoración, o con otra distinta, junto a competidores valorados es señal de que el mapa está leyendo la ficha de otra empresa. En el único caso observado, la causa era la dirección: el sitio declaraba la dirección del asesor contable, la ficha de Google no mostraba ninguna y el mapa asoció la marca a la empresa de taxis registrada en el mismo número. Por orden: comprueba la ficha de Google (categorías adicionales, duplicados); en ChatGPT, abre la ficha de la marca y mira qué empresa muestra el panel (el 27 de noviembre el panel tenía un botón «Reivindicar esta empresa»; todavía no se sabe qué hace ese camino en Portugal); no pongas en la ficha de Google una dirección donde la marca no recibe clientes (las normas de Google no lo aceptan); y haz que el sitio declare como sede la dirección donde la marca está de verdad. [fonte: ChatGPT page recordings in Periscopy, 17 and 24 Nov 2026, and the card panel opened on 27 Nov: "Auto Táxis Para Sempre, Lda.", R. Luís de Freitas Branco 42, with destaque.ai's description below it]
+
+### claude
+
+meta: revisto 2026-12-10 · externo: bloco ES escrito a partir do PT e do EN de 10 Dez; histórico no bloco PT · interno: sem base
+
+Cómo decide: sobre todo memoria de entrenamiento en el modo base; con la búsqueda web activada prefiere fuentes institucionales y documentación clara. Cita el periodismo de referencia con más frecuencia que los demás motores [fonte: 5W Citation Source Index, Jun 2026; directional]. Claude (claude.ai) y Claude Code, la versión de Claude para programación, son motores de respuesta distintos, no lo mismo en superficies diferentes: Claude usa la búsqueda web en el 93 % de las respuestas, la versión para programación solo en el 13 %, y las marcas citadas para el mismo prompt solo coinciden en torno al 20 % entre los dos [fonte: Profound, Aug 24 2026, corroborated by Search Engine Journal, Aug 31 2026]. Con búsqueda web, Claude lee el índice de Brave y no visita el sitio en el momento de la respuesta, y Brave no recoge lo que `Googlebot` no puede recoger [fonte: Anthropic subprocessor list, Mar 2025; Brave crawler page; Seiden et al., CCS 2026]. Lo que sigue vale para el Claude que usa el público (claude.ai); optimizar para él no garantiza visibilidad en la versión para programación. {{fontes}}
+
+Haz:
+1. Mantén la entidad coherente: sameAs en el schema y descripciones estables en todas las plataformas.
+2. Escribe páginas que expliquen lo que hace la marca con un lenguaje llano y factual, sin promesas infladas.
+3. Publica contenido técnico citable: documentación, datos, comparativas verificables.
+4. Consigue cobertura en periodismo de referencia: es el perfil de fuente que más cita este motor.
+5. No des por hecho que una buena presencia en Claude se traslada a Claude Code, la versión de Claude para programación: allí la búsqueda web se activa en muchas menos respuestas, y la visibilidad se mide por separado.
+6. No bloquees `Googlebot` en ninguna página que quieras que se vea en Claude, porque Brave sigue los mismos permisos. Después de cambiar una página importante, pide a Brave una lectura nueva con su formulario para enviar páginas.
+
+### gemini
+
+meta: revisto 2026-12-10 · externo: bloco ES escrito a partir do PT e do EN de 10 Dez; histórico no bloco PT · interno: sem base
+
+Cómo decide: está conectado al ecosistema de Google; lo que Google indexa y entiende bien alimenta a Gemini, y los motores generativos de Google favorecen el contenido propiedad de Google [fonte: Grossman et al., SIGIR 2026]. {{fontes}}
+
+Haz:
+1. Cuida el SEO clásico: estar entre los 10 primeros resultados orgánicos en las preguntas comparativas es la puerta de entrada.
+2. Completa el schema.org del sitio y mantén actualizado el Perfil de Empresa de Google de cada ubicación.
+3. Construye presencia en YouTube: es el dominio más citado en las respuestas de IA de Google [fonte: 22.9% of AI Overviews citations, Ahrefs, Sep 2026; was 20.9% in Jun 2026].
+4. Declara la autoría: autores con nombre y credenciales en las páginas clave.
+5. Mide aquí la visibilidad con herramientas de terceros: las menciones de la marca dentro de las respuestas de Gemini no aparecen ni en Search Console ni en GA4 [fonte: Search Engine Land, Aug 2026].
+
+### grok
+
+meta: revisto 2026-12-10 · externo: bloco ES escrito a partir do PT e do EN de 10 Dez; histórico no bloco PT · interno: sem base
+
+Cómo decide: tira del índice web y, según la propia documentación del proveedor, da un peso poco habitual a la conversación en X y a las señales recientes. En una categoría medida dos semanas seguidas, la consultoría de visibilidad en IA en Portugal, Grok no citó ni x.com ni twitter.com en ninguna respuesta con búsqueda web [fonte: measurement of 10 and 17 Aug 2026]: la palanca de X no está demostrada en todas las categorías. xAI no publica de dónde viene su búsqueda; en un experimento con 20 sitios, Grok usó contenido recogido por `Googlebot` y por agentes de navegador sin nombre [fonte: Seiden et al., CCS 2026]. {{fontes}}
+
+Haz:
+1. Mantén en X una presencia activa y citable, reaccionando rápido a los temas de la categoría: es una palanca general de marca, aunque la cita directa no esté confirmada.
+2. Haz que el sitio respalde lo que afirmas en redes: cada afirmación con su página.
+3. Publica a menudo: aquí lo reciente cuenta más que en otros motores.
+4. No cuentes con X como un canal de citas garantizado en Grok: da prioridad al sitio, bien indexado en Google, y a fuentes indexadas frente a una presencia en X creada solo para buscar la cita directa.
+
+### deepseek
+
+meta: revisto 2026-12-10 · externo: bloco ES escrito a partir do PT e do EN de 10 Dez; histórico no bloco PT · interno: sem base
+
+Cómo decide: memoria de entrenamiento con mucho peso de las fuentes en inglés.
+
+Haz:
+1. Publica una versión en inglés de las páginas clave de la marca y mantenla actualizada: una página en inglés desactualizada rinde peor que no tenerla, porque los modelos la tratan como la versión de referencia [fonte: Search Engine Land, Aug 2026]. {{skip:en-site}}
+2. Entra en directorios internacionales y en listas de la categoría.
+3. Usa en las fuentes en inglés un nombre de marca sin ambigüedad lingüística.
+
+### mistral
+
+meta: revisto 2026-12-10 · externo: bloco ES escrito a partir do PT e do EN de 10 Dez; histórico no bloco PT · interno: sem base
+
+Cómo decide: memoria de entrenamiento con buena cobertura europea y, desde agosto de 2026, también búsqueda: el modelo puede buscar, abrir y leer documentos enteros antes de responder, en lugar de recibir solo fragmentos ya recortados. En la prueba del propio proveedor, la precisión sube del 26,7 % al 86 % con la búsqueda activada [fonte: mistral.ai/news/agentic-search, Aug 20, 2026; provider data]. {{fontes}}
+
+Haz:
+1. Trabaja las palancas de memoria: una entidad coherente, prensa duradera y presencia en fuentes europeas de la categoría; siguen contando para el modo base.
+2. Mantén contenido comparativo y un buen posicionamiento en Google: cuenta para Le Chat y para los demás motores que buscan en la web.
+3. Escribe páginas que aguanten una lectura completa: con la búsqueda activada, el modelo abre y lee el documento entero antes de responder, así que la respuesta directa tiene que confirmarla el resto de la página, no solo el primer párrafo.
+
+### llama
+
+meta: revisto 2026-12-10 · externo: bloco ES escrito a partir do PT e do EN de 10 Dez; histórico no bloco PT · interno: sem base
+
+Cómo decide: funciona solo con memoria de entrenamiento; ningún proveedor que aloja Llama ofrece búsqueda propia. Se mueve en meses, al ritmo de los ciclos de entrenamiento.
+
+Haz:
+1. Trabaja la entidad: Wikidata, Wikipedia cuando cumplas los requisitos y descripciones coherentes en todas las plataformas.
+2. Consigue menciones en fuentes abiertas que alimentan los conjuntos de entrenamiento.
+
+Nota: este motor es el modelo Llama, no el asistente Meta AI al que da vida en WhatsApp. El asistente trae su propio sistema, su propia búsqueda y sus propias salvaguardas, y hoy ninguna API lo mide.
+
+### perplexity
+
+meta: revisto 2026-12-10 · externo: bloco ES escrito a partir do PT e do EN de 10 Dez; histórico no bloco PT · interno: sem base
+
+Cómo decide: siempre busca en la web y cita fuentes explícitas. Lee su propio índice, recogido por `PerplexityBot`, donde un modelo decide cuándo volver a visitar cada página [fonte: Perplexity Research, Sep 25 2025]. YouTube encabeza sus citas [fonte: 32.4%, Ahrefs, Jun 2026], las comunidades pesan mucho (Reddit, en torno al 47 % en algunos estudios de categoría; orientativo) y los portales de investigación primaria y la prensa sectorial pesan más que en otros motores [fonte: 5W, Jun 2026]. {{fontes}}
+
+Haz:
+1. Ten presencia, y consigue menciones, en las comunidades relevantes: Reddit y los foros de la categoría.
+2. Publica vídeos en YouTube y datos originales que merezca la pena citar.
+3. Pon el nombre de la marca dentro del fragmento citable: el 52 % de las citas de Perplexity enlaza a la fuente sin nombrar la marca en el texto de la respuesta [fonte: Writesonic via Search Engine Land, Jul 2026].
+4. Mantén las páginas rápidas y legibles para los robots, con PerplexityBot permitido en el robots.txt.
+
+### google_aio
+
+meta: revisto 2026-12-10 · externo: bloco ES escrito a partir do PT e do EN de 10 Dez; histórico no bloco PT · interno: sem base
+
+Cómo decide: el bloque de respuesta de IA en la parte superior de Google. Los 10 primeros resultados orgánicos suman el 38 % de las citas [fonte: Ahrefs, Mar 2026; was 76% in Jul 2025]: el puesto ayuda, pero la estructura citable de la página pesa cada vez más. Desde mayo de 2026 incluye citas de debates (Reddit, foros, blogs) directamente en la respuesta. En las preguntas locales y urgentes tiende a mostrar el bloque local (el mapa) en lugar del bloque de IA. Desde finales de agosto de 2026, en las consultas en las que los sistemas de Google deciden que es más útil, el bloque se despliega solo hasta su estado completo, parecido al Modo IA, sin que el usuario pulse «Mostrar más», y con el cuadro para preguntar ya abierto: empuja los resultados orgánicos más abajo en la página; Google confirma que el despliegue se cancela si el usuario ya ha empezado a desplazarse más allá del bloque, para no perder el punto de lectura [fonte: Search Engine Land/Search Engine Roundtable, 27 Aug 2026]. {{fontes}}
+
+Haz:
+1. Abre cada página clave con un párrafo de respuesta directa que se pueda citar por sí solo.
+2. Mantén sano el SEO clásico, el schema completo y las fichas de Google actualizadas por ubicación, para las preguntas locales.
+3. Mantén activado en Search Console el control de las funciones de IA generativa de la búsqueda y no restrinjas los fragmentos (`nosnippet`, `max-snippet`) en las páginas que quieras que se citen: eso decide la entrada en el bloque, y solo cuentan las páginas indexadas y aptas para mostrar un fragmento. Google-Extended en el robots.txt regula el entrenamiento y los demás productos de IA de Google y, según Google, no afecta a la presencia en los AI Overviews ni en el Modo IA [fonte: Google, 24 Nov 2026].
+4. Ten presencia en las comunidades de la categoría: el bloque ahora cita debates [fonte: Google, May 2026].
+5. No te apoyes en listas autopromocionales: en el 69 % de los casos, el AIO cita la marca sin recomendarla [fonte: Lily Ray, Jun 2026], y manipular las citas de IA es spam según la política de Google desde junio de 2026.
+6. Estructura el contenido instructivo o comparativo en pasos separados y comprobables: desde el 19 o 20 de agosto de 2026, el AIO (no solo el Modo IA) puede mostrar una «interfaz generativa» (diseños visuales interactivos, cuestionarios) en las preguntas que se prestan a ello; el contenido en pasos claros tiene más opciones de alimentar esa presentación que la prosa seguida [fonte: Search Engine Journal, Aug 2026].
+7. Pide a tus lectores que añadan el sitio a sus favoritos de Google (con el botón para añadir a favoritos o con el enlace profundo que documenta Google): desde el 1 de diciembre de 2026, para quien te ha marcado como favorito, tu contenido tiene más probabilidades de aparecer como enlace de apoyo en los AI Overviews y en el Modo IA, con una etiqueta de favorito, en todos los idiomas en los que existen esas funciones. Solo cuentan dominios y subdominios, no subcarpetas, y el sitio tiene que estar incluido en las funciones de IA generativa de la búsqueda en Search Console [fonte: Google, Dec 1, 2026].
+8. Usa la tarjeta de IA generativa del informe Insights de Search Console (grupos de consultas con su cuota de impresiones) para ver en qué temas ya apareces y dónde tu cuota es baja o el tema no está; cubre esos huecos con contenido de experiencia propia, no con contenido genérico [fonte: Google, Dec 1, 2026; gradual rollout].
+
+### google_ai_mode
+
+meta: revisto 2026-12-10 · externo: bloco ES escrito a partir do PT e do EN de 10 Dez; histórico no bloco PT · interno: sem base
+
+Cómo decide: el modo de búsqueda conversacional de Google; responde a casi todas las preguntas y cita a nivel de fragmento. En el 80 % de las citas, la respuesta está en la primera frase del fragmento extraído, y la mediana del fragmento citado ronda las 117 palabras [fonte: Pillarbase, 15.7M citations, Jul 2026]. En las preguntas comerciales aparecen anuncios dentro de la respuesta [fonte: 29% of cases; over half on high-CPC keywords; SE Ranking, Jun 2026]. {{fontes}}
+
+Haz:
+1. Todo lo que vale para los AI Overviews de Google.
+2. Abre cada sección con la respuesta en la primera frase y mantén fragmentos autónomos de unas 120 palabras.
+3. Cuenta con anuncios dentro de la respuesta en las preguntas comerciales: la cita orgánica no sustituye a la presencia pagada.
+4. En los temas en desarrollo (noticias de última hora, eventos en directo), el Modo IA muestra desde finales de agosto de 2026 un carrusel horizontal de enlaces a artículos (fuentes preferidas) entre secciones de la respuesta: la cobertura reciente y con autoridad tiene aquí otra vía de exposición, además de la cita en el texto [fonte: Google/Robby Stein via X, ~25 Aug 2026; desktop first, mobile "coming soon"]. Desde el 1 de diciembre de 2026, las fuentes preferidas se llaman favoritos y la elección del usuario también cuenta en las respuestas del Modo IA, en todos los idiomas: ver el punto 7 de los AI Overviews de Google [fonte: Google, Dec 1, 2026].
+5. Cubre los subtemas de la pregunta, no solo la pregunta principal: desde el 12 de noviembre de 2026, el modelo por defecto del Modo IA es Gemini 4 Hydrogen, en todos los idiomas del Modo IA, y Google dice que la expansión de consultas (query fan-out) hace ahora búsquedas simultáneas sobre todos los subtemas relevantes y lleva a los usuarios a una variedad de enlaces útiles más amplia que antes. Una página que responde bien a un subtema concreto tiene ahora más opciones de que la citen, aunque no se posicione para la pregunta principal [fonte: Google, Nov 12, 2026].
+
+### copilot
+
+meta: revisto 2026-12-10 · externo: bloco ES escrito a partir do PT e do EN de 10 Dez; histórico no bloco PT · interno: sem base
+
+Cómo decide: el chat de Microsoft; busca en el índice de Bing. Microsoft está unificando el Copilot de consumo con el Copilot empresarial (M365) en una sola superficie: la frontera entre «asistente personal» y «productividad empresarial» que hoy separa este bloque de M365 Copilot se está difuminando, sin ningún cambio confirmado en cómo busca y cita [fonte: PYMNTS, Jul 29, 2026]. Microsoft describe ahora la indexación y el «AI grounding» como sistemas explícitamente separados: una página puede seguir indexada en Bing y aun así quedar fuera de la respuesta de Copilot, lo que explica caídas de citas que no corresponden a ninguna caída de indexación [fonte: Microsoft, "Evolving role of the index: from ranking pages to supporting answers", May 6, 2026]. {{fontes}}
+
+Haz:
+1. Mantén sana la indexación en Bing: Bing Webmaster Tools conectado e IndexNow activado. {{skip:bwt-connected}}
+2. Publica contenido comparativo claro, con la autoridad declarada en el sitio.
+3. Conecta el informe «AI Performance» de Bing Webmaster Tools y usa Citation Share y Compare para medir el efecto en la tasa de citación de cada cambio de contenido o de schema [fonte: Jun 2026]. Es la única telemetría de primera mano sobre citas de IA. {{skip:bwt-connected}}
+4. Mantén actualizada una versión en inglés de las páginas principales: el efecto en la presencia en las respuestas de IA también se nota en Copilot [fonte: Search Engine Land, Aug 2026]. {{skip:en-site}}
+5. Antes del 1 de febrero de 2027, revisa las páginas que llevan `NoArchive` o `NoCache`: dejan de contar como preferencias de IA y las sustituyen `ai-training` y `ai-grounding` (meta de `Bingbot` o `X-Robots-Tag`). Para salir de los servicios de grounding de terceros sin dejar Copilot, usa `ai-grounding:disallowextended`; `ai-grounding:disallow` saca la página de las respuestas de Copilot [fonte: Bing, Oct 30, 2026].
+
+### meta_ai
+
+meta: revisto 2026-12-10 · externo: bloco ES escrito a partir do PT e do EN de 10 Dez; histórico no bloco PT · interno: sem base
+
+Meta AI (WhatsApp, Instagram, meta.ai) responde a partir de Llama con su propia búsqueda y no tiene API pública: lo que se mide es lo que ve una persona en una sesión real, con las fuentes que muestra la página, y lo que aparece en las respuestas es lo que Meta indexa de la web abierta. Aparecer aquí es tener la marca bien nombrada en las páginas que lee Meta: las tuyas, las fichas de directorios, Wikipedia cuando existe y la prensa. Cuando la respuesta no muestra fuentes, la señal que cuenta es el nombre en el texto. El rastreador que lee esas páginas para las respuestas es `Meta-WebIndexer`: Meta dice que dejarlo entrar por el robots.txt es lo que le permite citar y enlazar la página. Es independiente de `Meta-ExternalAgent`, que sirve para el entrenamiento, y se puede bloquear uno sin el otro.
+
+### copilot_bing
+
+meta: revisto 2026-12-10 · externo: bloco ES escrito a partir do PT e do EN de 10 Dez; histórico no bloco PT · interno: sem base
+
+Cómo decide: es la respuesta de Copilot que aparece encima de los resultados de búsqueda de Bing, el equivalente de Microsoft a los AI Overviews de Google. Responde a partir del índice de Bing, el mismo que usa Copilot, y cita las páginas que ese índice considera aptas para la respuesta. {{fontes}}
+
+Haz: la presencia aquí depende del mismo índice de Bing que usa Copilot: lo que haces para Copilot (indexación sana en Bing, preferencias de IA en tus páginas) vale también para este bloque.

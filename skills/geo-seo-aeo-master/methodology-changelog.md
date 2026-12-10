@@ -8,6 +8,14 @@ Each entry: date, version, trigger, source, sections changed in `SKILL.md` or ot
 
 ---
 
+## 2026-12-10: Os playbooks dos motores e o cérebro passam a escrever em espanhol de Espanha
+
+- **Trigger:** o produto Periscopy passou a servir clientes em `es-ES` (10 Dez 2026, PR #1259 do Tracker), e três coisas que a skill escreve ficavam noutra língua: o «Cómo mejorar» de cada motor lia o bloco inglês, e a narrativa e as oportunidades de negócio não tinham instrução para o espanhol.
+- **O que muda:** `references/engine_playbooks.md` ganha o bloco `## Deck Builder/Tracker playbooks (ES)`, espelho do português e do inglês (13 motores, os mesmos itens pela mesma ordem), em espanhol de Espanha a tratar por tú, com os rótulos «Cómo decide:» e «Haz:». `references/narrative_templates.md` § 6 (regra 5) e `references/business_opportunities.md` § 6 e § 7 passam a dizer as quatro línguas do cliente, com o `es-ES` em espanhol de Espanha e tú. `scripts/validate-skill-tables.mjs` ganha o Contrato 6c: os blocos (EN) e (ES) têm as chaves e o número de itens do português. `INTERFACES.md` (Contrato 6) e `daily-agent/daily-prompt.md` dizem os blocos por língua e os rótulos.
+- **O que não muda:** o método, as alavancas e as fontes de cada motor; o bloco português e o inglês ficam como estavam. O Tracker reconhece «Haz:» e «Cómo decide:» a partir do PR que acompanha este (antes disso, o bloco (ES) aparece como texto corrido, sem a lista nem o botão de adotar): fundir primeiro o do Tracker.
+
+---
+
 ## 2026-12-10: Cliques do AI Overviews e AI Mode passam a ler-se pela API do Search Console
 
 - **Trigger:** nova telemetria first-party (trigger listado em `SKILL.md` § Methodology evolution). A 9 Dez 2026 a Google acrescentou à Search Analytics API o parâmetro `scope: generativeAi`: cliques, impressões e CTR das funcionalidades de IA generativa (AI Overviews, AI Mode, Discover generativo) por página, com histórico desde 18 Mai 2026, sem posição média e sem consultas ([Search Central](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms), leitura direta).

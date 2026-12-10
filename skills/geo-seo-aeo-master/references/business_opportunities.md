@@ -139,7 +139,7 @@ sem procura, sem mudança ou sem direito a ganhar.
    recusa em `numeros` um número sem endereço (secção 2). O `numero` fica
    «tamanho não medido ainda» e a `nota` diz que fonte o mediria («número
    de seguradoras com ramo Doença autorizadas, lista da ASF»); no destino
-   `cliente`, as duas frases vão nas três línguas, como o resto. Na ordem
+   `cliente`, as duas frases vão nas quatro línguas, como o resto. Na ordem
    da secção 4, um cartão com o tamanho por medir vai depois dos que o têm
    medido, e entre eles conta a tendência e o resto dos critérios. Um tamanho grande e errado é pior do que
    nenhum: é o primeiro número que um diretor confere, e o cartão perde o
@@ -775,7 +775,7 @@ cada entrada: `acao`, `coberta` (com `accao`, o id da ação aberta) ou
 Vai para aqui o que tem prova e ações concretas e falha só por não ser
 oportunidade de negócio (porta 1 ou porta 2, ou é uma tática). Uma tese de
 mercado sem medição da marca não vai: não há ação de plano que saia dela.
-A língua é a do cliente; não precisa das três, porque quem a lê é o
+A língua é a do cliente; não precisa das quatro, porque quem a lê é o
 cérebro.
 
 ### Antes de devolver, relê cada cartão contra estas dez perguntas
@@ -887,7 +887,18 @@ ordem de peso:
 A do guia da casa (`references/escrita.md`): português de Portugal com o
 Acordo de 1990, "você", sem travessões, números antes de adjetivos, frases
 curtas. A língua é a do cliente (`lingua` no contexto); quando o relatório
-se lê em várias, cada texto pode vir em `{pt, en, fr}`.
+se lê em várias, cada texto pode vir em `{pt, en, fr, es}`.
+
+Cada língua escreve-se na língua, e não se converte a partir do português
+(`references/glossario.md`): o `en` em inglês britânico; o `fr` em francês de
+França, a tratar por vous, com espaço inseparável antes de `: ; ? ! %` e
+dentro de « »; o `es` em **espanhol de Espanha e nunca da América Latina, a
+tratar por tú** («Revisa», «Publica», «tu marca»; nunca usted nem ustedes),
+com o vocabulário de Espanha (ordenador, móvil, coste, informe, enlace), `¿` e
+`¡` a abrir, os acentos todos, «solo» sem acento, percentagem com espaço
+(`24 %`), milhares com ponto e quatro algarismos sem separador (`1894`), e os
+nomes da interface entre « » sem espaço (`«Plan»`). Os nomes das fontes, das
+marcas e dos órgãos de imprensa ficam como os escreve o dono.
 
 ## 7. Destino `cliente`: o ecrã «Oportunidades de negócio»
 
@@ -942,9 +953,12 @@ cruzar com a medição e com as propostas de valor, e a virar ações no
   caracteres (o servidor aceita até 70). Começa onde o número acaba
   ("27,6% contra 22,3%" → "Continente contra Pingo Doce, 1.º semestre de
   2026"). A `nota` continua a existir, para o relatório.
-- **Três línguas sempre.** Cada texto vem em `{pt, en, fr}`, incluindo o
-  `titulo_curto`, a `legenda` e a `refutacao`: o ecrã lê-se nas três. Uma
-  cadeia simples só no destino `relatorio`.
+- **Quatro línguas sempre.** Cada texto vem em `{pt, en, fr, es}`, incluindo
+  o `titulo_curto`, a `legenda` e a `refutacao`: o ecrã lê-se nas quatro (o
+  `es` em espanhol de Espanha, a tratar por tú, secção 6). Uma cadeia simples
+  só no destino `relatorio`. A porta do Tracker exige `pt`, `en` e `fr`; um
+  cartão sem `es` ainda entra, e o ecrã em espanhol mostra o inglês, mas
+  escreve-se sempre.
 
 ### A lista é a mesma de uma semana para a outra
 

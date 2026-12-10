@@ -4,7 +4,7 @@ Reference for `geo-seo-aeo-master`. Used by the Tracker (`askWithSkill('generate
 
 These are not boilerplate. They are *structural skeletons*: the data fills them. The editorial voice is enforced via the principles in `SKILL.md` §115 (Economist register, no hype). The templates here are about *what to say in what order*, not phrasing.
 
-Last refresh: 23 Sep 2026 (§ 2c brand perception added).
+Last refresh: 10 Dec 2026 (§ 6 rule 5: the four client languages, with Spain Spanish and tú for `es-ES`). Before: 23 Sep 2026 (§ 2c brand perception added).
 
 ---
 
@@ -375,7 +375,7 @@ These apply to every block above:
 2. **No marketing adjectives.** *Excellent*, *revolutionary*, *game-changer*, *next-level*, *unlock*, *leverage*, *the future is here*. Banned.
 3. **Numbers with units and dates.** *"TTFB 173-225 ms (mediana de 5 corridas, Maio 2026)"* not *"rápido"*.
 4. **Citations for any non-trivial claim.** Inline link or footnote.
-5. **PT-PT for client-facing prose**; EN preserved for technical identifiers, tool names, paper titles.
+5. **The client's language for client-facing prose** (`locale`: `pt-PT`, `en`, `fr-FR` or `es-ES`); EN preserved for technical identifiers, tool names, paper titles. Each language is written in that language, never converted word for word from the Portuguese (`references/glossario.md`). `pt-PT`: "você", Acordo de 1990. `en`: British spelling. `fr-FR`: France French, "vous", a non-breaking space before `: ; ? ! %` and inside « ». `es-ES`: **Spain Spanish, never Latin American; address the reader as tú** in the imperative of that form ("Publica", "Revisa", "Mantén"), never usted, and vosotros for the plural; Spain vocabulary (ordenador, móvil, coste, informe, enlace), opening `¿` and `¡`, every accent, "solo" without an accent, a space before the percent sign (`24 %`), a decimal comma, thousands with a dot and four digits without a separator (`1894`), interface names in « » with no inner space (`«Plan»`), and the method terms of the glossary (tasa de citación, cuota de voz, competidor, búsqueda web). Engine quotes stay as the engine wrote them.
 6. **Honest about uncertainty.** *"Vendor data, treat as directional"*, *"PT-PT-specific evidence is thin"*.
 7. **No invented statistics.** If a number doesn't have a source in `benchmarks.md`, omit it.
 8. **No speculation about competitor strategy.** Describe their movements; do not narrate their intent.
@@ -410,4 +410,4 @@ The template skeleton above is filled deterministically where data is structured
 
 These templates evolve with feedback from real client work. The first two months of destaque.ai self-audit will be the calibration period; templates may tighten after.
 
-Last refresh: 23 Sep 2026 (§ 2c brand perception added).
+Last refresh: 10 Dec 2026 (§ 6 rule 5: the four client languages, with Spain Spanish and tú for `es-ES`). Before: 23 Sep 2026 (§ 2c brand perception added).
