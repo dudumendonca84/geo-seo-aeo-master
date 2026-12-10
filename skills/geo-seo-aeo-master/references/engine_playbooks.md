@@ -501,7 +501,7 @@ Haz:
 3. Publica contenido técnico citable: documentación, datos, comparativas verificables.
 4. Consigue cobertura en periodismo de referencia: es el perfil de fuente que más cita este motor.
 5. No des por hecho que una buena presencia en Claude se traslada a Claude Code, la versión de Claude para programación: allí la búsqueda web se activa en muchas menos respuestas, y la visibilidad se mide por separado.
-6. No bloquees `Googlebot` en ninguna página que quieras que se vea en Claude, porque Brave sigue los mismos permisos. Después de cambiar una página importante, pide una lectura nueva con el formulario de envío de Brave.
+6. No bloquees `Googlebot` en ninguna página que quieras que se vea en Claude, porque Brave sigue los mismos permisos. Después de cambiar una página importante, pide a Brave una lectura nueva con su formulario para enviar páginas.
 
 ### gemini
 
