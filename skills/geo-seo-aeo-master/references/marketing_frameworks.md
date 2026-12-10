@@ -2,8 +2,8 @@
 
 > **Quando se lê.** Sempre que o pedido for posicionamento, copy, página de venda,
 > oferta, captação de leads ou prospeção (destaque.ai, Periscopy ou proposta a um
-> cliente). Pedido do founder a 10 Dez 2026: *"aplique rigorosamente estes 7
-> frameworks de acordo com a etapa da tarefa"*.
+> cliente). Pedido do founder: *"aplique rigorosamente estes 7
+> frameworks de acordo com a etapa da tarefa"* (10 de dezembro de 2026).
 >
 > **Ordem de precedência.** Os frameworks dizem *o que* pensar e em que ordem. As
 > regras da casa dizem *como* se escreve, e ganham sempre que os dois chocarem:
@@ -40,8 +40,8 @@ produto.
 **Onde a casa corrige o framework.** Cada atributo leva prova: um número medido,
 um estudo publicado, um caso (`benchmarks.md`, os estudos do site, o Radar). Um
 atributo sem prova não entra no posicionamento. Para a destaque.ai, a categoria
-e o segmento já escritos vivem em `SKILL.md` § ICP e em `glossario.md`; parte-se
-deles e não de uma folha em branco.
+e o segmento já escritos vivem em `SKILL.md` § ICP; parte-se deles e não de uma
+folha em branco.
 
 ## 2. Building a StoryBrand (Donald Miller): clareza da mensagem (SB7)
 
@@ -57,10 +57,12 @@ O cliente é o herói, a marca é o guia.
 7. **Sucesso.** Como a empresa fica depois.
 
 **Onde a casa corrige o framework.** A chamada direta diz exatamente o que
-acontece («Peça a auditoria gratuita», «Marque 20 minutos»), nunca «Compre
-agora» nem urgência de vendedor. O fracasso descreve-se com um número medido
-(«em 56% das respostas nenhum assistente a recomenda»), não com medo. A
-autoridade é a prova, não a autodescrição.
+acontece, na forma «você» de `escrita.md` («Peça a auditoria gratuita», «Marque
+20 minutos»), nunca «Compre agora» nem urgência de vendedor. O fracasso descreve
+o mecanismo medido, com o número e a fonte (por exemplo, o estudo do SaaS B2B
+português: a 56% das 45 empresas nenhum assistente recomenda), nunca «se não
+agir, perde»: é o princípio 9 do `SKILL.md` (propor, nunca mandar). A autoridade
+é a prova, não a autodescrição.
 
 ## 3. Made to Stick (Chip e Dan Heath): mensagens que ficam (SUCCESs)
 
@@ -113,13 +115,17 @@ as recomendações de cada nível apontam para ações de `gap_action_mapping.md
 3. **Métricas.** Taxa de resposta positiva e reuniões qualificadas por semana.
 
 **Onde a casa corrige o framework.** O Claude escreve rascunhos e nunca envia
-(regra do founder). A deliverability manda: depois da lista do Spamhaus (Dez
-2026), lotes abaixo de 100 por dia e a regra de parar por devoluções do
-`PROCESSO-MENSAL.md` do Radar. Um email de primeira abordagem leva um dado real
+(regra do founder). A entregabilidade manda: o envio segue a rampa de
+`destaque-ai-ops/commercial/radar-outreach/PROCESSO-MENSAL.md` (40, depois 60,
+depois 80, até 100 por dia, e 150 só quando tudo corre limpo), e para um dia se
+as devoluções passarem de 3% ou voltar um 554. Depois de o domínio ter estado na
+lista DBL do Spamhaus (saiu a 9 de dezembro de 2026, segundo o founder), a tarefa
+diária do Radar confirma que continua fora antes de escrever. Um email de primeira abordagem leva um dado real
 sobre a marca da pessoa (o número dela no Radar), que é o que justifica a
-mensagem; um cold email sem dado é spam com boas maneiras. Os rascunhos do Radar
-de novembro são mais longos do que cinco linhas: encurtá-los é uma decisão do
-founder, não uma correção automática.
+mensagem; um cold email sem dado é spam com boas maneiras. Um rascunho novo fica
+nas três a cinco linhas, com a linha do dado contada dentro delas. Os rascunhos do
+Radar de novembro são mais longos: encurtar esses é uma decisão do founder, não
+uma correção automática.
 
 ## 7. $100M Offers (Alex Hormozi): ofertas irresistíveis
 
@@ -132,7 +138,7 @@ espera × esforço e sacrifício)`.
 4. Uma garantia forte (incondicional ou condicional ao resultado) e escassez ou
    urgência reais.
 
-**Onde a casa corrige o framework.** Escassez e urgência só quando são verdade
+**Onde a casa corrige o framework.** A urgência segue o princípio 9 do `SKILL.md` (propor, nunca mandar). Escassez e urgência só quando são verdade
 (vagas reais de um mês, um preço que acaba numa data escrita), nunca contadores
 inventados. Uma garantia é um compromisso comercial: propõe-se ao founder, não
 se escreve numa página sem ele aprovar. Preços e planos vêm do back-office
