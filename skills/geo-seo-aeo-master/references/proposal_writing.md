@@ -141,11 +141,14 @@ prático. Nunca se força a mistura com um exemplo sem base.
 
 ---
 
-## 3. As três línguas
+## 3. As quatro línguas
 
-O mesmo relatório abre em português, inglês e francês, pelo endereço
-(`/relatorio/`, `/report/`, `/rapport/`). Por isso **cada texto vem em
-`{pt, en, fr}`**, e um texto a que falte uma língua não entra.
+O mesmo relatório abre em português, inglês, francês e espanhol, pelo
+endereço (`/relatorio/`, `/report/`, `/rapport/`, `/informe/`). Por isso
+**cada texto vem em `{pt, en, fr, es}`**. Um texto a que falte o `pt`, o
+`en` ou o `fr` não entra; o `es` escreve-se sempre, e a porta do Tracker
+ainda o aceita em falta (o relatório em espanhol mostra então esse bloco
+inteiro em inglês).
 
 - **Português de Portugal**, com o Acordo de 1990, a tratar o leitor por
   "você" (`escrita.md` § 7). O Tracker passa o português pelo "você" e pelo
@@ -158,9 +161,14 @@ O mesmo relatório abre em português, inglês e francês, pelo endereço
 - **Francês de França**, com o espaço inseparável antes de `?`, `!`, `:`
   e `;` e por dentro das aspas « ». O Tracker não o troca por um espaço
   normal.
-- **Nomes de marcas, de motores e de domínios** ficam iguais nas três.
+- **Espanhol de Espanha e nunca da América Latina**, a tratar o leitor por
+  tú («Revisa», «tu marca», nunca usted), com o vocabulário de Espanha
+  (ordenador, móvil, coste, informe, enlace), `¿` e `¡` a abrir, os acentos
+  todos, percentagem com espaço (`24 %`) e os termos do método de
+  `glossario.md` § 4 (tasa de citación, cuota de voz, competidor).
+- **Nomes de marcas, de motores e de domínios** ficam iguais nas quatro.
 - **Sem travessões** em nenhuma língua, nem o longo nem o médio.
-- As três versões dizem o mesmo. Não se acrescenta numa língua o que a
+- As quatro versões dizem o mesmo. Não se acrescenta numa língua o que a
   outra não diz.
 
 ---
@@ -188,20 +196,20 @@ O mesmo relatório abre em português, inglês e francês, pelo endereço
 ```json
 {
   "porque_acontece": {
-    "numero": { "pt": "11 de 15", "en": "11 of 15", "fr": "11 sur 15" },
-    "nota": { "pt": "...", "en": "...", "fr": "..." },
-    "texto": { "pt": "...", "en": "...", "fr": "..." }
+    "numero": { "pt": "11 de 15", "en": "11 of 15", "fr": "11 sur 15", "es": "11 de 15" },
+    "nota": { "pt": "...", "en": "...", "fr": "...", "es": "..." },
+    "texto": { "pt": "...", "en": "...", "fr": "...", "es": "..." }
   },
-  "posicionamento": { "pt": "...", "en": "...", "fr": "..." },
+  "posicionamento": { "pt": "...", "en": "...", "fr": "...", "es": "..." },
   "estacionamento": {
-    "frase": { "pt": "...", "en": "...", "fr": "..." },
+    "frase": { "pt": "...", "en": "...", "fr": "...", "es": "..." },
     "texto": null,
     "exemplos": [
       {
         "prompt_id": "uuid de uma pergunta do contexto",
-        "titulo": { "pt": "...", "en": "...", "fr": "..." },
-        "pergunta": { "pt": "...", "en": "...", "fr": "..." },
-        "decide": { "pt": "...", "en": "...", "fr": "..." },
+        "titulo": { "pt": "...", "en": "...", "fr": "...", "es": "..." },
+        "pergunta": { "pt": "...", "en": "...", "fr": "...", "es": "..." },
+        "decide": { "pt": "...", "en": "...", "fr": "...", "es": "..." },
         "funciona": false
       }
     ]
@@ -220,7 +228,8 @@ A porta está em `destaque-ai-tracker/src/lib/reports/escrito-da-proposta.ts`
 (`escritoDoCerebro`). Um campo que falha sai sozinho, com o motivo, e o
 resto fica:
 
-1. as três línguas presentes e não vazias;
+1. o `pt`, o `en` e o `fr` presentes e não vazios (o `es`, quando vem, passa
+   por todas as verificações seguintes);
 2. o teto de caracteres de cada campo (§ 1);
 3. nenhum travessão;
 4. as tabelas de `escrita.md` (tiques, Brasil → Portugal, grafia anterior

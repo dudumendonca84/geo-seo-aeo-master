@@ -199,8 +199,9 @@ const countTableRows = (section) =>
 // (`parsePlaybookItems`, "a ordem é o contrato entre línguas"). Um bloco (EN)
 // ou (ES) com um item a mais ou a menos num motor faz o botão «Adotar» gravar
 // a ação errada na língua do cliente, sem erro nenhum. Cada bloco de língua
-// tem de ter as mesmas chaves do português e o mesmo número de itens
-// numerados em cada uma.
+// tem de ter as mesmas chaves do português, o mesmo número de itens
+// numerados em cada uma, e os mesmos marcadores `{{…}}` no item da mesma
+// posição (um `{{skip:en-site}}` que muda de item esconde a ação errada).
 {
   const name = "Contrato 6c · playbooks nas outras línguas";
   const body = read(`${SKILL}/references/engine_playbooks.md`);
@@ -215,7 +216,10 @@ const countTableRows = (section) =>
       const sec = next < 0 ? rest : rest.slice(0, next);
       const out = {};
       const partes = sec.split(/^###[ \t]+(\w+)[ \t]*$/m);
-      for (let i = 1; i < partes.length; i += 2) out[partes[i]] = (partes[i + 1].match(/^\d+\.\s/gm) ?? []).length;
+      // Por chave, a lista dos itens numerados, cada um com os seus marcadores.
+      for (let i = 1; i < partes.length; i += 2) {
+        out[partes[i]] = (partes[i + 1].match(/^\d+\.\s.*$/gm) ?? []).map((item) => (item.match(/\{\{[^}]*\}\}/g) ?? []).join(" "));
+      }
       return out;
     };
     const pt = bloco("## Deck Builder/Tracker playbooks");
@@ -223,13 +227,16 @@ const countTableRows = (section) =>
     for (const lingua of ["EN", "ES"]) {
       const b = bloco(`## Deck Builder/Tracker playbooks (${lingua})`);
       if (!b) { falhas.push(`bloco (${lingua}) ausente`); continue; }
-      for (const [k, n] of Object.entries(pt ?? {})) {
+      for (const [k, itens] of Object.entries(pt ?? {})) {
         if (!(k in b)) falhas.push(`(${lingua}) sem '### ${k}'`);
-        else if (b[k] !== n) falhas.push(`(${lingua}) ${k}: ${b[k]} itens, o português tem ${n}`);
+        else if (b[k].length !== itens.length) falhas.push(`(${lingua}) ${k}: ${b[k].length} itens, o português tem ${itens.length}`);
+        else itens.forEach((m, i) => {
+          if (b[k][i] !== m) falhas.push(`(${lingua}) ${k}, item ${i + 1}: marcadores «${b[k][i] || "nenhum"}», o português tem «${m || "nenhum"}»`);
+        });
       }
       for (const k of Object.keys(b)) if (!(k in (pt ?? {}))) falhas.push(`(${lingua}) tem '### ${k}' que o português não tem`);
     }
-    check(name, falhas.length === 0, falhas.length === 0 ? `EN e ES com as ${Object.keys(pt ?? {}).length} chaves e os itens do português` : falhas.slice(0, 8).join("; "));
+    check(name, falhas.length === 0, falhas.length === 0 ? `EN e ES com as ${Object.keys(pt ?? {}).length} chaves, os itens e os marcadores do português` : falhas.slice(0, 8).join("; "));
   }
 }
 

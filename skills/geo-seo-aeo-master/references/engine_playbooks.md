@@ -511,7 +511,7 @@ Cómo decide: está conectado al ecosistema de Google; lo que Google indexa y en
 
 Haz:
 1. Cuida el SEO clásico: estar entre los 10 primeros resultados orgánicos en las preguntas comparativas es la puerta de entrada.
-2. Completa el schema.org del sitio y mantén actualizado el Perfil de Empresa en Google de cada ubicación.
+2. Completa el schema.org del sitio y mantén actualizado el Perfil de Empresa de Google de cada ubicación.
 3. Construye presencia en YouTube: es el dominio más citado en las respuestas de IA de Google [fonte: 22.9% of AI Overviews citations, Ahrefs, Sep 2026; was 20.9% in Jun 2026].
 4. Declara la autoría: autores con nombre y credenciales en las páginas clave.
 5. Mide aquí la visibilidad con herramientas de terceros: las menciones de la marca dentro de las respuestas de Gemini no aparecen ni en Search Console ni en GA4 [fonte: Search Engine Land, Aug 2026].
