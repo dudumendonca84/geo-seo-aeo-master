@@ -333,6 +333,23 @@ não é `1`, e um com dezenas não é `5`.
   Tracker manda o mercado na pergunta, e a língua do cliente no relatório.
 - Mistura personas e fundo-de-funil. PT-PT para clientes PT. Para local, usa
   `local_recommendation` qualificada por cidade/zona.
+- **Uma pergunta não branded para um mercado de um só país diz o país, uma
+  região ou uma cidade dele** [2026-12-10]: "em Portugal", "no Porto", "no
+  Algarve", "as empresas portuguesas". Medido a 10 Dez 2026 nos 15 Radars:
+  as 8 perguntas em português sem «Portugal», «Lisboa», «Porto» ou outro
+  lugar receberam conteúdo do Brasil (preços em R$, fontes .com.br, marcas
+  brasileiras) em 56% das respostas do Grok, 44% do Claude e 21% do
+  Mistral, contra 25%, 29% e 6% nas perguntas com o lugar; o DeepSeek
+  respondeu com preços em R$ a 5 de 6. Amostra pequena, e a direção é a
+  mesma em quatro motores. O Claude, o Grok e o DeepSeek não leem o IP de
+  quem recolhe, portanto recolher a partir de Portugal (ou por uma VPN) não
+  resolve: é a pergunta que tem de levar o país. Vale também para as
+  perguntas que nascem da voz do cliente (§8.9): a cidade que o
+  autocompletar traz ("hospital privado lisboa") fica na pergunta, e
+  quando a voz não traz lugar acrescenta-se o país. Uma pergunta sobre a
+  língua ("curso de português") não diz o país. As branded ficam de fora,
+  porque a marca já diz de quem se fala. O Tracker recusa a pergunta sem
+  lugar (§8.7, ponto 10).
 - `persona_context` e `persona_followup` escrevem-se SEMPRE que há
   `persona`; sem os dois a pergunta corre num turno só. O contexto é uma
   frase na primeira pessoa que diz quem pergunta, com o que muda a resposta
@@ -809,6 +826,35 @@ motivo (§8.8).
      falhar, passar do prazo ou a resposta não se ler, TODAS as perguntas
      voltam ao gerador, e uma escrita na hora passa a reescrita à
      Routine.
+10. **Uma pergunta não branded sem o país, uma região ou uma cidade do
+    mercado** [2026-12-10], pela regra do §8.4 (com a medição que a
+    justifica). O lugar lê-se só na pergunta, e não no enquadramento da
+    persona: a mesma pergunta mede-se também na linha de base, sem
+    enquadramento. Conta como lugar:
+    - o nome do país, em qualquer das línguas da casa, e o gentílico
+      ("portuguesa", "Portuguese"), em qualquer caixa, salvo quando é a
+      língua ("curso de português", "em português", "learn Portuguese",
+      "língua portuguesa");
+    - a sigla em maiúsculas depois de uma preposição ("em PT"), e não
+      "PT-BR" nem "um bom PT no ginásio";
+    - uma cidade, uma região ou uma ilha escrita como nome: com maiúscula,
+      fora do início da frase, e sem outra palavra com maiúscula colada
+      que a faça pedaço de outro nome ("Porto Alegre", "Porto Seguro",
+      "Marco Gouveia"); uma preposição antes não conta ("Em Lisboa, qual
+      é...?"). Em Portugal são os 308 concelhos da CAOP (os mesmos do ponto
+      9), as formas curtas ("Gaia", "Famalicão"), as regiões (Algarve,
+      Alentejo, Minho, Trás-os-Montes, Douro, Ribatejo, as Beiras, a Grande
+      Lisboa, o Grande Porto, a Madeira, os Açores) e os nomes noutras
+      línguas ("Lisbon", "Oporto", "Azores"). Vários concelhos são palavras
+      comuns ("Tomar", "Chaves", "Paredes", "Guarda"), e é a maiúscula que
+      os separa;
+    - não contam os nomes que, sozinhos, apontam para outro país:
+      "Nordeste" (lê-se o do Brasil), "Cuba", "Lagos", "Santa Cruz" e "São
+      Vicente". "Santa Cruz da Graciosa" conta.
+    Uma pergunta branded fica de fora, e a que nomeia a marca sem estar
+    marcada volta pelo ponto 2. Hoje só o mercado de Portugal tem a lista
+    dos lugares no Tracker: nos outros a regra do §8.4 vale para quem
+    escreve, e o servidor ainda não a verifica.
 
 **Salta-se sem voltar:** uma pergunta igual, letra a letra, a outra que já
 existe ou a outra do mesmo pedido, e um item sem texto. Não há nada para
