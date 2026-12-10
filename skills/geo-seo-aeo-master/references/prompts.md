@@ -333,6 +333,23 @@ não é `1`, e um com dezenas não é `5`.
   Tracker manda o mercado na pergunta, e a língua do cliente no relatório.
 - Mistura personas e fundo-de-funil. PT-PT para clientes PT. Para local, usa
   `local_recommendation` qualificada por cidade/zona.
+- **Uma pergunta não branded para um mercado de um só país diz o país, uma
+  região ou uma cidade dele** [2026-12-10]: "em Portugal", "no Porto", "no
+  Algarve", "as empresas portuguesas". Medido a 10 Dez 2026 nos 15 Radars:
+  as 8 perguntas em português sem «Portugal», «Lisboa», «Porto» ou outro
+  lugar receberam conteúdo do Brasil (preços em R$, fontes .com.br, marcas
+  brasileiras) em 56% das respostas do Grok, 44% do Claude e 21% do
+  Mistral, contra 25%, 29% e 6% nas perguntas com o lugar; o DeepSeek
+  respondeu com preços em R$ a 5 de 6. Amostra pequena, e a direção é a
+  mesma em quatro motores. O Claude, o Grok e o DeepSeek não leem o IP de
+  quem recolhe, portanto recolher a partir de Portugal (ou por uma VPN) não
+  resolve: é a pergunta que tem de levar o país. Vale também para as
+  perguntas que nascem da voz do cliente (§8.9): a cidade que o
+  autocompletar traz ("hospital privado lisboa") fica na pergunta, e
+  quando a voz não traz lugar acrescenta-se o país. Uma pergunta sobre a
+  língua ("curso de português") não diz o país. As branded ficam de fora,
+  porque a marca já diz de quem se fala. O Tracker recusa a pergunta sem
+  lugar (§8.7, ponto 10).
 - `persona_context` e `persona_followup` escrevem-se SEMPRE que há
   `persona`; sem os dois a pergunta corre num turno só. O contexto é uma
   frase na primeira pessoa que diz quem pergunta, com o que muda a resposta
@@ -577,7 +594,10 @@ motivo (§8.8).
    formas curtas "Gaia" e "Famalicão", meses, reguladores como a CMVM,
    ativos genéricos como a Bitcoin, siglas do setor como ETF e PPR) [décima
    primeira revisão: "Qual o melhor hospital privado em Matosinhos?" era
-   recusada]. As siglas da própria medição ("IA", "AI", "LLM", "GEO",
+   recusada]. Desde 2026-12-10 a geografia de Portugal é a mesma lista do
+   ponto 10 (concelhos, regiões, ilhas, localidades e os nomes noutras
+   línguas): "no Ribatejo" e "na Grande Lisboa" passavam o ponto 10 e eram
+   recusados aqui. As siglas da própria medição ("IA", "AI", "LLM", "GEO",
    "AEO", "API", "URL", "PDF", "NFC", "QR") são vocabulário e não nomes:
    passam a regra do dicionário e a da maiúscula quando escritas como sigla
    e soltas; ao lado de outra palavra com maiúscula fazem parte de um nome
@@ -809,6 +829,59 @@ motivo (§8.8).
      falhar, passar do prazo ou a resposta não se ler, TODAS as perguntas
      voltam ao gerador, e uma escrita na hora passa a reescrita à
      Routine.
+10. **Uma pergunta não branded sem o país, uma região ou uma cidade do
+    mercado** [2026-12-10], pela regra do §8.4 (com a medição que a
+    justifica). O lugar lê-se só na pergunta, e não no enquadramento da
+    persona: a mesma pergunta mede-se também na linha de base, sem
+    enquadramento. Errar para o lado de aceitar mede a pergunta com o Brasil
+    na resposta; errar para o lado de recusar custa uma volta ao gerador. Por
+    isso o que é ambíguo pede mais prova. Conta como lugar:
+    - o nome do país, em qualquer das línguas da casa, em qualquer caixa e
+      posição;
+    - o gentílico ("portuguesa", "Portuguese"), em qualquer caixa, salvo
+      quando é a língua ("curso de português", "em português", "suporta
+      português", "inglês-português", "Português ou espanhol", "língua
+      portuguesa", "learn Portuguese", "Brazilian Portuguese") ou a origem de
+      uma coisa que se compra em qualquer sítio ("comida portuguesa",
+      "restaurante português", "Portuguese wine");
+    - a sigla em maiúsculas depois de "em", "no", "na", "para", "in" ou "en"
+      ("em PT"), e não "PT-BR" nem "sessão de PT";
+    - se a pergunta nomeia outro país da mesma língua (Brasil, Angola,
+      Moçambique, e os gentílicos deles), o gentílico e a sigla deixam de
+      bastar: só o país ou um lugar;
+    - um lugar da lista dos lugares de Portugal do Tracker, a mesma da
+      guarda dos nomes do ponto 9: os 308 concelhos da CAOP, as formas
+      curtas ("Gaia", "Famalicão"), as regiões (Algarve, Alentejo, Minho,
+      Trás-os-Montes, Douro, Ribatejo, as Beiras, Oeste, a Grande Lisboa, o
+      Grande Porto, a Serra da Estrela, a Madeira, os Açores), as ilhas (São
+      Miguel, Terceira, Pico, Faial, São Jorge, Graciosa, Flores, Corvo, Santa
+      Maria, Porto Santo), localidades conhecidas que não são concelho
+      (Estoril, Carcavelos, Ericeira, Costa da Caparica, Comporta, Fátima,
+      Vilamoura, Quarteira, Sagres) e os nomes noutras línguas ("Lisbon",
+      "Oporto", "Azores"). Um nome que não é palavra de dicionário
+      ("Lisboa", "Matosinhos", "Vila Nova de Gaia") conta em qualquer caixa e
+      posição, porque o autocompletar escreve "hospital privado lisboa"; um
+      nome feito só de palavras de dicionário ("Porto", "Tomar", "Chaves",
+      "Guarda", "Terceira", "Castelo Branco") conta só com maiúscula e fora
+      do início da frase ("Tomar creatina..." não é a cidade). Com
+      maiúscula, não conta colado a outra palavra com maiúscula que o faça
+      pedaço de outro nome ("Porto Alegre", "Porto Seguro", "Braga
+      Parques"), salvo quando essa palavra é o início da frase ("Which
+      Lisbon hospitals...?", "Visitar Lisboa..."), uma preposição ou um
+      artigo ("Em Lisboa"), ou um acidente geográfico a seguir ("Douro
+      Valley", "Lisbon Airport");
+    - os nomes que, sozinhos, são mais uma marca ou um apelido do que o
+      lugar (Avis, Sagres, Santana, Almeida, Moura, Gouveia, Resende, Serpa,
+      Oeste) contam só depois de "em", "no", "na", "in" ou "perto de":
+      "alternativas à Avis" é a empresa;
+    - não contam os nomes que, sozinhos, apontam para outro país:
+      "Nordeste" (lê-se o do Brasil), "Cuba", "Lagos", "Santa Cruz", "São
+      Vicente" e "Santa Maria" (a cidade do Rio Grande do Sul). O nome
+      inteiro conta ("Santa Cruz da Graciosa", "Ilha de Santa Maria").
+    Uma pergunta branded fica de fora, e a que nomeia a marca sem estar
+    marcada volta pelo ponto 2. Hoje só o mercado de Portugal tem a lista
+    dos lugares no Tracker: nos outros a regra do §8.4 vale para quem
+    escreve, e o servidor ainda não a verifica.
 
 **Salta-se sem voltar:** uma pergunta igual, letra a letra, a outra que já
 existe ou a outra do mesmo pedido, e um item sem texto. Não há nada para
