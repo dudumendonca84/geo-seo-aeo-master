@@ -194,6 +194,45 @@ const countTableRows = (section) =>
   }
 }
 
+// --- Contrato 6c: os blocos de outras línguas espelham o português (10 Dez 2026)
+// O Tracker grava o título de uma ação adotada pela POSIÇÃO do item no «Faz:»
+// (`parsePlaybookItems`, "a ordem é o contrato entre línguas"). Um bloco (EN)
+// ou (ES) com um item a mais ou a menos num motor faz o botão «Adotar» gravar
+// a ação errada na língua do cliente, sem erro nenhum. Cada bloco de língua
+// tem de ter as mesmas chaves do português e o mesmo número de itens
+// numerados em cada uma.
+{
+  const name = "Contrato 6c · playbooks nas outras línguas";
+  const body = read(`${SKILL}/references/engine_playbooks.md`);
+  if (!body) { check(name, false, "engine_playbooks.md não encontrado"); }
+  else {
+    // O cabeçalho português é prefixo dos outros: procura-se a linha inteira.
+    const bloco = (header) => {
+      const m = new RegExp(`^${header.replace(/[()/]/g, "\\$&")}[ \\t]*$`, "m").exec(body);
+      if (!m) return null;
+      const rest = body.slice(m.index + m[0].length);
+      const next = rest.search(/\n## (?!#)/);
+      const sec = next < 0 ? rest : rest.slice(0, next);
+      const out = {};
+      const partes = sec.split(/^###[ \t]+(\w+)[ \t]*$/m);
+      for (let i = 1; i < partes.length; i += 2) out[partes[i]] = (partes[i + 1].match(/^\d+\.\s/gm) ?? []).length;
+      return out;
+    };
+    const pt = bloco("## Deck Builder/Tracker playbooks");
+    const falhas = [];
+    for (const lingua of ["EN", "ES"]) {
+      const b = bloco(`## Deck Builder/Tracker playbooks (${lingua})`);
+      if (!b) { falhas.push(`bloco (${lingua}) ausente`); continue; }
+      for (const [k, n] of Object.entries(pt ?? {})) {
+        if (!(k in b)) falhas.push(`(${lingua}) sem '### ${k}'`);
+        else if (b[k] !== n) falhas.push(`(${lingua}) ${k}: ${b[k]} itens, o português tem ${n}`);
+      }
+      for (const k of Object.keys(b)) if (!(k in (pt ?? {}))) falhas.push(`(${lingua}) tem '### ${k}' que o português não tem`);
+    }
+    check(name, falhas.length === 0, falhas.length === 0 ? `EN e ES com as ${Object.keys(pt ?? {}).length} chaves e os itens do português` : falhas.slice(0, 8).join("; "));
+  }
+}
+
 // --- Contrato 5: search_modes augmentation (consumido por loadEngineAugmentation)
 // A tabela SOBREPÕE-SE ao fallback do código (`{...fallback, ...tabela}`), por
 // isso uma linha errada aqui não dá erro: duplica chamadas ao fornecedor e

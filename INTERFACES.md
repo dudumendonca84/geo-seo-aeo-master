@@ -236,6 +236,20 @@ secção "Como aparecer aqui").
 4. Keys desconhecidas ignoram-se em silêncio; keys em falta escondem a
    secção no cartão (sem fallback hardcoded: conteúdo editorial vive na skill)
 
+**Blocos por língua.** `## Deck Builder/Tracker playbooks (EN)` (clientes
+`en`) e `## Deck Builder/Tracker playbooks (ES)` (clientes `es-ES`, desde 10
+Dez 2026) espelham o português: mesmas chaves, mesma ordem e o mesmo número
+de itens em cada lista, porque o Tracker grava a ação adotada pela POSIÇÃO do
+item. O `validate-skill-tables.mjs` confere-o (Contrato 6c). O cabeçalho
+português é prefixo dos outros, e o parser procura a linha inteira
+(`indiceDaSeccao`). Sem bloco (ES), o Tracker lê o inglês.
+
+**Os rótulos que o Tracker reconhece:** a lista de ações abre com `Faz:`
+(PT), `Do:` (EN) ou `Haz:` (ES), e o parágrafo do mecanismo com `Como
+decide:`, `How it decides:` ou `Cómo decide:` (`CABECALHO_DO_FAZ` e
+`ROTULO_DO_MECANISMO` em `src/lib/skill/playbooks.ts`). Outro rótulo faz o
+cartão mostrar o texto corrido, sem a lista nem o botão de adotar.
+
 **Regras editoriais:** tom sóbrio, números só com fonte, ação concreta.
 Renomear as keys ou o header do bloco parte o parser: coordenar com PR no
 Tracker.
