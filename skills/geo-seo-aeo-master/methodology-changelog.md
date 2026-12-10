@@ -8,6 +8,15 @@ Each entry: date, version, trigger, source, sections changed in `SKILL.md` or ot
 
 ---
 
+## 2026-12-10: Cliques do AI Overviews e AI Mode passam a ler-se pela API do Search Console
+
+- **Trigger:** nova telemetria first-party (trigger listado em `SKILL.md` § Methodology evolution). A 9 Dez 2026 a Google acrescentou à Search Analytics API o parâmetro `scope: generativeAi`: cliques, impressões e CTR das funcionalidades de IA generativa (AI Overviews, AI Mode, Discover generativo) por página, com histórico desde 18 Mai 2026, sem posição média e sem consultas ([Search Central](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms), leitura direta).
+- **O que muda:** `references/metrics.md` (secção do AIO/AI Mode, ponto 7 da medição e "Google Search Console"): o que a 2 Dez estava escrito como "só na interface" passa a "na interface e na API". A linha de base de cliques do AIO/AI Mode pode ser recolhida automaticamente, sem exportações manuais.
+- **Por rever por uma pessoa (fora dos caminhos de routine):** `SKILL.md` § Audit workflow, no mesmo ponto já assinalado a 2 Dez: o acesso ao Search Console pedido no onboarding passa a servir também para recolha automática pelo Tracker.
+- **O que não muda:** nenhum cabeçalho, chave ou tabela lidos pelo Tracker ou pelo Deck Builder. A quota de impressões por grupo de consultas continua só na interface.
+
+---
+
 ## 2026-12-09: O item 1 do playbook do ChatGPT passa a pedir a resposta escrita, com fonte
 
 - **Trigger:** passagem diária por motor. A 8 Dez 2026 a Ahrefs publicou uma comparação de ~3 mil páginas encontradas pelo ChatGPT para ~760 perguntas (GPT-6 Luna, Out a Nov 2026): 54% das citadas respondem à pergunta, contra 22% das ignoradas; a resposta no topo da página e o schema não separam ([Ahrefs](https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/), leitura direta a 9 Dez 2026).
