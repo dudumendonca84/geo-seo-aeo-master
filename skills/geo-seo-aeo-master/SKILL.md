@@ -26,6 +26,7 @@ Canonical knowledge base for **destaque.ai** (Eduardo Mendonça, Portugal). The 
 | `references/competitor_filtering.md` | Four-question peer-competitor test + worked examples + sector heuristics. Used by the Visibility Tracker to classify brand mentions extracted from LLM responses into `peer` vs `adjacent_vendor` vs `adjacent_consultancy` vs `expert_individual` vs others. |
 | `references/alert_thresholds.md` | Severity bands (critical / notable / informational) and per-metric WoW thresholds (CR / SoV / position / sentiment) plus event-based and trend-based alerts. Used by the Visibility Tracker to decide which week-over-week changes warrant surfacing. |
 | `references/escrita.md` | The house writing craft: structure per type (article, study, case, LinkedIn, service page, FAQ), paragraph, sentence, punctuation, machine-writing tics to cut, PT-PT vs PT-BR, numbers, and the mandatory revision passes with before/after examples. Mandatory for any long-form prose. |
+| `references/marketing_frameworks.md` | The seven marketing, positioning and sales frameworks the founder asked for (Obviously Awesome, StoryBrand SB7, Made to Stick, Contagious, Scorecard Marketing, Predictable Revenue, $100M Offers), the order to apply them by task stage, and where the house rules correct each one. Mandatory for positioning, copy, sales pages, offers, lead capture and prospecting. |
 | `references/estudio.md` | The Tracker's Estúdio writer: what it receives, the six text types, the draft-and-revision passes, and what it returns. |
 | `references/narrative_templates.md` | Editorial structural skeletons for weekly Top-3, weekly Próximas ações, monthly digest, quarterly review, proposal copy. Used by the Visibility Tracker (and proposal flows) to keep narrative outputs in the SINAL voice. |
 | `references/search_modes.md` | Canonical declaration of SINAL's two audit modes (`knowledge` vs `augmented`) and the per-engine native tool/feature each consumer (Tracker, Deck Builder) must enable to put an engine into augmented mode. |
@@ -280,6 +281,7 @@ proposal decks are all held to this bar.
 - "What's happening this week?" → load `daily-agent/news-feed.md`.
 - "Run an audit on site X" → use the audit workflow below.
 - "Is llms.txt worth doing?" → `frameworks.md` (short version: publish it, do not promise it influences inference).
+- Positioning, copy, a sales page, an offer, lead capture or prospecting (destaque.ai, Periscopy or a client proposal) → load `marketing_frameworks.md` first and apply the framework for each stage, under the house rules; the text still goes through `escrita.md`.
 
 ## ICP / qualificação destaque.ai
 
