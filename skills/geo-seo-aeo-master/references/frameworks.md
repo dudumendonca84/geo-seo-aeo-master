@@ -216,13 +216,15 @@ Release `schemaorg/schemaorg#4854` ("Fixed bugs and documentation issues") remov
 
 ## 4. E-E-A-T (May 2026)
 
-Source: Google Search Quality Rater Guidelines, latest version 11 September 2025 ([raterhub PDF](https://guidelines.raterhub.com/searchqualityevaluatorguidelines.pdf), [overview](https://services.google.com/fh/files/misc/hsw-sqrg.pdf)).
+Source: Google Search Quality Rater Guidelines, latest version 10 December 2026 (previous: 11 September 2025) ([raterhub PDF](https://guidelines.raterhub.com/searchqualityevaluatorguidelines.pdf), [overview](https://services.google.com/fh/files/misc/hsw-sqrg.pdf)).
 
 Framework remains Experience, Expertise, Authoritativeness, Trustworthiness, with **Trust** as central ("the most important member of the E-E-A-T family"). Sept 2025 revision:
 
 - Renamed YMYL category "Society" → "Government, Civics & Society".
 - Added an explicit chapter on how raters should evaluate AI Overviews (the rated unit can now be an AI-synthesised answer, not just a page). First time AI-generated SERP features are formally part of the rater workflow.
 - Tightened guidance on scaled content abuse, expired-domain abuse and site-reputation abuse: all now explicitly cover AI-generated mass content.
+
+**December 2026 revision (10 Dec 2026, 189 pages, read directly from the change log in Appendix 2).** Clarified guidance on query interpretation and intent; added Needs Met guidance for **multi-part queries** (does a result satisfy every part of a question with more than one requirement) and a Highly Meets+ rating for results that nearly fully meet a query with two strong intents; simplified parts of the Needs Met guideline; added Page Quality guidance for **outdated content** (historical content can still rate High if clearly labelled as historical; outdated advice presented as current, e.g. medical, can rate Low or Lowest) and for **mildly misleading** main content ([raterhub PDF](https://guidelines.raterhub.com/searchqualityevaluatorguidelines.pdf); summary by [Search Engine Roundtable](https://www.seroundtable.com/google-search-quality-raters-guidelines-updated-42734.html)). Why it matters for GEO: multi-part questions are exactly the shape of conversational prompts, so the rubric now rewards a page that answers every requirement of a compound question, and visibly dated pages presented as current become a quality liability rather than neutral. The change log does not mention AI Overviews.
 
 ### Relevance to GEO
 
