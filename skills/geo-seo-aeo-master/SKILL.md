@@ -26,6 +26,7 @@ Canonical knowledge base for **destaque.ai** (Eduardo Mendonça, Portugal). The 
 | `references/competitor_filtering.md` | Four-question peer-competitor test + worked examples + sector heuristics. Used by the Visibility Tracker to classify brand mentions extracted from LLM responses into `peer` vs `adjacent_vendor` vs `adjacent_consultancy` vs `expert_individual` vs others. |
 | `references/alert_thresholds.md` | Severity bands (critical / notable / informational) and per-metric WoW thresholds (CR / SoV / position / sentiment) plus event-based and trend-based alerts. Used by the Visibility Tracker to decide which week-over-week changes warrant surfacing. |
 | `references/escrita.md` | The house writing craft: structure per type (article, study, case, LinkedIn, service page, FAQ), paragraph, sentence, punctuation, machine-writing tics to cut, PT-PT vs PT-BR, numbers, and the mandatory revision passes with before/after examples. Mandatory for any long-form prose. |
+| `references/marketing_frameworks.md` | The seven marketing, positioning and sales frameworks the founder asked for (Obviously Awesome, StoryBrand SB7, Made to Stick, Contagious, Scorecard Marketing, Predictable Revenue, $100M Offers), the order to apply them by task stage, and where the house rules correct each one. Mandatory for positioning, copy, sales pages, offers, lead capture and prospecting. |
 | `references/estudio.md` | The Tracker's Estúdio writer: what it receives, the six text types, the draft-and-revision passes, and what it returns. |
 | `references/narrative_templates.md` | Editorial structural skeletons for weekly Top-3, weekly Próximas ações, monthly digest, quarterly review, proposal copy. Used by the Visibility Tracker (and proposal flows) to keep narrative outputs in the SINAL voice. |
 | `references/search_modes.md` | Canonical declaration of SINAL's two audit modes (`knowledge` vs `augmented`) and the per-engine native tool/feature each consumer (Tracker, Deck Builder) must enable to put an engine into augmented mode. |
@@ -280,6 +281,7 @@ proposal decks are all held to this bar.
 - "What's happening this week?" → load `daily-agent/news-feed.md`.
 - "Run an audit on site X" → use the audit workflow below.
 - "Is llms.txt worth doing?" → `frameworks.md` (short version: publish it, do not promise it influences inference).
+- Positioning, copy, a sales page, an offer, lead capture or prospecting (destaque.ai, Periscopy or a client proposal) → load `marketing_frameworks.md` first and apply the framework for each stage, under the house rules; the text still goes through `escrita.md`.
 
 ## ICP / qualificação destaque.ai
 
@@ -437,6 +439,7 @@ When asked to audit a site, produce a document with the structure below. Tone is
 - DNS lookup, TCP connect, total download for a 1.x MB document.
 - LCP / INP / CLS if PageSpeed Insights API is reachable (state if rate-limited, do not fabricate).
 - Quick-wins (Brotli, resource hints, CDN PT-side, GTM as defer, image optimization).
+- Peso dos recursos da página inicial, lido e não estimado: bytes de JavaScript sem compressão (ficheiros dos `<script src>` mais o embutido), e peso e dimensões do logótipo do `Organization.logo`, da `og:image` e da imagem principal (a primeira pré-carregada). Um logótipo desenhado com algumas dezenas de píxeis de altura não precisa de 4000 px nem de 200 KB.
 
 ### 5. SEO on-page
 - Title (length, keyword coverage, brand position).
@@ -444,17 +447,23 @@ When asked to audit a site, produce a document with the structure below. Tone is
 - Heading hierarchy (H1 / H2 / H3 counts, anomalies).
 - `alt` coverage % (with 5 distinct missing examples).
 - Bilingual copy hygiene (PT/EN mixing in body when `hreflang` declares one language).
+- Subtítulos partidos por um elemento visual: um H2 ou H3 que começa por minúscula numa página onde os outros começam por maiúscula (um número grande num bloco à parte e o resto da frase no H2). Quem extrai o subtítulo sozinho lê meia frase.
+- Endereço na língua de outra versão: o último segmento de uma página `/en/` igual ao da versão `pt-PT` declarada no `hreflang`, com palavras portuguesas e nenhuma inglesa. Acusa-se só a versão cujo endereço está na língua da outra, nunca o original nem o alvo do `x-default`; um termo técnico igual nas duas línguas (`llms-txt-vs-robots-txt`) fica de fora.
+- Perguntas do `FAQPage` que não aparecem no texto da página, e um `Article`/`BlogPosting` sem `headline`, `author`, `datePublished`, `dateModified` ou `image`.
+- Open Graph completo, com `og:image:alt`, e `twitter:image:alt` quando há uma `twitter:image` própria.
 
 ### 6. SEO technical
 - `sitemap.xml` (index? bilingual? URL count and breakdown by template).
 - `robots.txt` (which AI crawlers explicitly allowed/disallowed; flag missing ClaudeBot, Google-Extended, Applebot-Extended, CCBot, Bytespider).
-- `hreflang` (correct? `x-default` present?).
+- `hreflang` (correct? `x-default` recomendado, não obrigatório; recíproco: abrir as versões noutras línguas e confirmar que apontam de volta, porque a Google ignora um par sem volta).
+- `sitemap.xml` por dentro: `lastmod` em falta e `lastmod` no futuro; as linhas `Sitemap:` do `robots.txt` respondem 200 com XML; os endereços do sitemap, o `rel=canonical` e o `og:url` usam o mesmo protocolo e o mesmo `www` onde a página inicial acaba.
+- Endereços internos que respondem 404: as pastas acima de páginas do sitemap que o sitemap não lista (`/radar/setor` quando só existe `/radar/setor/banca`) e as ligações da página inicial fora do sitemap. Uma ligação partida não é uma página que falte no sitemap.
 - JSON-LD schema (current types injected, with concrete missing-types list referencing the templates that need them).
 - Security headers (HSTS, X-Content-Type-Options, CSP, X-Frame-Options, Referrer-Policy, Permissions-Policy).
 - Compression and cache headers.
 
 ### 7. AI / LLM visibility (technical GEO)
-- `llms.txt` and `llms-full.txt` present? URLs declared vs. URLs in sitemap?
+- `llms.txt` and `llms-full.txt` present? URLs declared vs. URLs in sitemap? Um `/llms.txt` que responde 200 com uma página HTML (a página de erro do site, um falso 404) conta como ausente, e isso pesa na nota técnica; decide o corpo (`<!doctype`, `<html`, `<head`) e não o content-type, porque um Markdown servido por engano como `text/html` continua a ser um llms.txt. Por dentro: abre com um título `#`, e as ligações para o próprio site que o sitemap não lista não respondem 404.
 - Robots permission posture for OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Perplexity-User, GPTBot, Google-Extended, Meta-ExternalAgent. Inclusion in answers with search is decided by the **index crawlers** (`OAI-SearchBot`, `PerplexityBot`, `Googlebot`, `Bingbot`, and `Googlebot` again for Brave and therefore Claude), not by the user-triggered agents; check robots.txt and the firewall/CDN for those first. See `references/como-os-motores-leem.md`.
 - Is HTML server-rendered (LLMs read it without JS)?
 - **Multimodal grounding**: image `alt` quality + image schema (`ImageObject`), video schema (`VideoObject`) with transcripts, image CDN cache headers. Gemini 3.5 and GPT-5 cite images: image SEO is now a citation surface.

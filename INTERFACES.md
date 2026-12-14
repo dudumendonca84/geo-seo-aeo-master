@@ -236,6 +236,20 @@ secção "Como aparecer aqui").
 4. Keys desconhecidas ignoram-se em silêncio; keys em falta escondem a
    secção no cartão (sem fallback hardcoded: conteúdo editorial vive na skill)
 
+**Blocos por língua.** `## Deck Builder/Tracker playbooks (EN)` (clientes
+`en`) e `## Deck Builder/Tracker playbooks (ES)` (clientes `es-ES`, desde 10
+Dez 2026) espelham o português: mesmas chaves, mesma ordem e o mesmo número
+de itens em cada lista, porque o Tracker grava a ação adotada pela POSIÇÃO do
+item. O `validate-skill-tables.mjs` confere-o (Contrato 6c). O cabeçalho
+português é prefixo dos outros, e o parser procura a linha inteira
+(`indiceDaSeccao`). Sem bloco (ES), o Tracker lê o inglês.
+
+**Os rótulos que o Tracker reconhece:** a lista de ações abre com `Faz:`
+(PT), `Do:` (EN) ou `Haz:` (ES), e o parágrafo do mecanismo com `Como
+decide:`, `How it decides:` ou `Cómo decide:` (`CABECALHO_DO_FAZ` e
+`ROTULO_DO_MECANISMO` em `src/lib/skill/playbooks.ts`). Outro rótulo faz o
+cartão mostrar o texto corrido, sem a lista nem o botão de adotar.
+
 **Regras editoriais:** tom sóbrio, números só com fonte, ação concreta.
 Renomear as keys ou o header do bloco parte o parser: coordenar com PR no
 Tracker.
@@ -370,12 +384,14 @@ paga. **Mudar o header da tabela** manda o consumidor para o fallback, que
 
 **Producer:** `references/prompts.md` §8.7 e §8.8 (fora da fatia §1-§3 que o Deck Builder lê; o Deck Builder não muda). **Consumer:** `destaque-ai-tracker/src/lib/skill/regras-das-perguntas.ts` e `src/lib/prompts/verificar.ts`, chamados no `generate_prompts` do `aplicar-jobs.ts`.
 
-- A tabela `#### Limites que se verificam` (`| Regra | Limite | Porquê |`) é lida por chave: `palavras_min`, `palavras_max`, `semelhanca_max`, `concorrentes_sem_marca`, `fundo_de_funil_min`. O limite aceita vírgula ou ponto decimal. Uma chave em falta usa o recurso do Tracker e a origem fica gravada no resultado do pedido (`brain_jobs.result.origem`).
+- A tabela `#### Limites que se verificam` (`| Regra | Limite | Porquê |`) é lida por chave: `palavras_min`, `palavras_max`, `semelhanca_max`, `concorrentes_sem_marca`, `fundo_de_funil_min`, e a opcional `comparacoes_candidatos_max` (19 Nov 2026: com a ficha vazia, a fração do catálogo que fica que pode nomear um concorrente candidato; sem a linha, o recurso do Tracker é 0,27, e o validador não a exige). O limite aceita vírgula ou ponto decimal. Uma chave em falta usa o recurso do Tracker e a origem fica gravada no resultado do pedido (`brain_jobs.result.origem`).
 - O fundo do funil é a linha `- **Fundo:**` do §8.2, as chaves entre crases.
 - O vocabulário do Brasil vem da tabela `### Brasil → Portugal` de `escrita.md` (contrato 17), a mesma que o Estúdio usa.
 - O que é recusado volta num pedido novo `generate_prompts` com `context.recusadas` (`[{ prompt_text, persona, motivos }]`), `target_count` e `tentativa`; no máximo duas voltas. Num pedido do funil, `auto_audit` só segue quando nada entrou; senão vai `ativar_ao_chegar`.
 - O validador da skill verifica que a tabela e as cinco chaves se leem.
+- §8.7 ponto 10 (10 Dez 2026): o Tracker recusa uma pergunta não branded que não nomeia o país, uma região ou uma cidade do mercado do cliente (`clients.market`), em `src/lib/prompts/lugar-da-pergunta.ts`. Sem chaves novas na tabela: o que conta como lugar está descrito no ponto 10, e a lista é do Tracker (o nome do país de `markets.ts`; os lugares de Portugal em `LUGARES_DE_PORTUGAL`, `src/lib/voz-do-cliente/concelhos.ts`, que a guarda dos nomes do ponto 9 lê também; os dicionários Hunspell para saber que lugares são palavras comuns). Hoje só o mercado `PT` tem lista; nos outros a regra não se verifica. Acrescentar um lugar ao ponto 10 é acrescentá-lo a essa lista no Tracker.
 - §8.9: o pedido `generate_prompts` de um cliente novo traz `context.voz_do_cliente` (`autocompletar` e `autocompletar_categoria`: `[{ semente, sugestao }]`; `categoria: { termos, o_que_vende, local } | null`; `site: { endereco, titulo, descricao, subtitulos, texto } | null`; `nao_lidos`, `fora`), recolhida por `src/lib/voz-do-cliente/`. Cada pergunta devolve `voice_source` (texto curto), gravado em `tracker.prompts.voice_source` (migração 0161).
+- Com a ficha de concorrentes vazia (19 Nov 2026), a voz traz mais três chaves: `ficha_vazia` (sempre, `true` ou `false`: a fotografia da ficha no momento da recolha, que liga as regras do §8.4 e os pontos 7, 8 e 9 do §8.7); `concorrentes_candidatos` (`[{ nome, evidencia, por_confirmar: true }]`, os candidatos com prova, `evidencia` em `autocompletar`, `perguntas`, `foruns`, `procura`); e `candidatos_sem_evidencia` (`[nome]`, só para a verificação). Quem escreve as perguntas nunca recebe `candidatos_sem_evidencia`, nem os itens da voz que os nomeiam, e nas `recusadas` o nome vem tapado (`[candidato sem prova]`): a rota `GET /api/brain/jobs`, a escrita na hora e o `export-all.mts` passam pelo `semOsCandidatosSemProva` (`src/lib/voz-do-cliente/concorrentes.ts`), e a leitura por SQL da Routine salta estes pedidos. Com `ficha_vazia: true`, a verificação lê o dicionário da língua das perguntas (`src/lib/voz-do-cliente/dicionarios/`, listas Hunspell pt-PT, en e fr, com as licenças ao lado) e recusa tudo se ele não carregar; compara o texto com as marcas que o Tracker já conhece (`marcas-conhecidas.ts`: concorrentes de todos os clientes, nomes dos clientes, lista curada por mercado, com as marcas que são expressões comuns em `MARCAS_AMBIGUAS_DO_MERCADO`, e os contextos em que cada uma conta descritos no ponto 9 do §8.7); e passa as aceites pelo papel `classificar` de `## Tracker product models` (`nomes-pelo-modelo.ts`), que só aponta nomes, com o custo em `job_runs` (`nomes-pelo-modelo`). Sem o papel, vale o modelo de recurso; se a chamada falhar, passar do prazo ou a resposta não for JSON estrito com uma entrada por pergunta, todas as perguntas do pedido voltam ao gerador, e numa escrita na hora a reescrita vai para a Routine.
 - **As primeiras perguntas de um cliente novo são escritas pelo Tracker, não pela Routine** (`context.escrita_imediata`, `src/lib/primeiras-perguntas/escrever.ts`). O sistema são as secções `## 1. Princípios`, `## 2. Categorias` e `## 8. Descoberta de prompts por persona` de `prompts.md`, lidas pelo cabeçalho no início de linha; sem uma delas, o pedido segue para a Routine. Renomear um destes três cabeçalhos passa o onboarding inteiro para a Routine, sem erro. A resposta é `{"items": [...]}` com o contrato do §8.4, em lotes de até 30. Enquanto escreve, o Tracker reserva o pedido (`brain_jobs.status = 'processing'`, com `context.escrita_desde`); a Routine só lê `pending`, e o `POST /api/brain/jobs` devolve `reservado` sem tocar num pedido reservado. Quando a escrita falha, o pedido volta a `pending` e a Routine é acordada; uma reserva parada há mais de 30 minutos volta na exportação seguinte ou na passagem do ops-health.
 
 ### Contrato 19: o caminho de cada pergunta (o ecrã Perguntas x fontes)
@@ -405,7 +421,9 @@ task `business_opportunities`) lê-o como instrução, como faz com
 
 | Task do Tracker | Ficheiro carregado | O que a Routine devolve |
 |---|---|---|
-| `business_opportunities` | `business_opportunities.md` | `items[]` com `{tema?, titulo, numero, nota, porque, numeros[{texto, fonte, url, data}], fazer[], ia, ligacao?}` |
+| `business_opportunities` | `business_opportunities.md` | `items[]` com `{tipo?, tema?, titulo, numero, nota, porque, numeros[{texto, fonte, url, data}], fazer[], ia, refutacao?, ligacao?}`, e ao lado `para_o_plano[]?` com `{de_oportunidade?, titulo, porque_plano, perguntas[], medicao, numeros[], acoes[]}` |
+| `business_opportunities` com `destino: "cliente"` | `business_opportunities.md` § 7 | os mesmos `items[]`, cada um com `id?` (de uma anterior), `perguntas[]` (`prompt_id` do pedido), `proposta_de_valor` (id do pedido ou `null`) e os textos em `{pt, en, fr}` |
+| `plan_business_opportunity` | `gap_action_mapping.md` § "De uma oportunidade de negócio a ações" | `items[]` com a forma do `plan_value_prop` (as mesmas `opportunities`) |
 
 **Regra dura:** um número só entra com texto, fonte, data e endereço
 http(s). A validação está em `lib/reports/oportunidades-negocio.ts`
@@ -414,9 +432,87 @@ motivo, e um pedido sem nenhuma aceite fecha em erro sem mudar o relatório.
 
 Vale para qualquer setor: o ficheiro nunca nomeia um cliente. Os números de
 cada prospect vivem no registo do relatório dele
-(`prospect_reports.business_opportunities`), nunca na skill. Acrescentar
+(`prospect_reports.business_opportunities`), e os de cada cliente na tabela
+`tracker.business_opportunities`, nunca na skill. No destino `cliente`, os
+ids que a Routine devolve (anterior, perguntas, proposta) só se gravam se
+forem do cliente do pedido. Acrescentar
 fontes ou exemplos é seguro; renomear campos da forma parte a validação:
 coordenar com PR no Tracker.
+
+### Contrato 22: o texto do capítulo 09 (relatório do prospect)
+
+**Path no repo:** `skills/geo-seo-aeo-master/references/proposal_writing.md`
+
+**Consumo:** a Routine do cérebro do Tracker (`routines/tracker-brain.md`,
+task `proposal_writing`) lê-o como instrução, junto com
+`references/escrita.md`. Não há parsing estrutural no código TS: o Tracker
+lê de `escrita.md` as tabelas que já lia para o Estúdio (contrato 17) e
+aplica-as ao texto devolvido.
+
+| Task do Tracker | Ficheiros carregados | O que a Routine devolve |
+|---|---|---|
+| `proposal_writing` | `proposal_writing.md`, `escrita.md` | `result` com `porque_acontece {numero, nota, texto}`, `posicionamento` e `estacionamento {frase, texto?, exemplos[{prompt_id, titulo, pergunta, decide, funciona}]}`; cada texto em `{pt, en, fr}`; qualquer bloco pode ser `null` |
+
+**Regra dura:** cada texto vem nas três línguas e fica dentro das tabelas e
+dos limites de `escrita.md`, salvo a versão da `pergunta` dos exemplos na
+língua das perguntas medidas, que é citação (português do Brasil incluído). Nenhum campo leva
+travessões, notas nossas nem números que o contexto do pedido não tenha (os
+fixos do capítulo vêm em `capitulo`). Os exemplos só saem de perguntas do
+contexto, no máximo três, com a versão da `pergunta` na língua das perguntas
+medidas (`lingua_das_perguntas`) a bater com a pergunta medida; numa língua
+que o texto não tem, confere-se só o `prompt_id`. `funciona: true` só onde
+a IA já escolhe a marca. Um pedido substituído fecha como `done`, e o
+resultado entregue para ele volta como `ja_fechado` com o motivo. O contexto traz o resumo da página inicial
+(`site`) para o posicionamento dizer como a marca se apresenta. A validação está em
+`lib/reports/escrito-da-proposta.ts` (`escritoDoCerebro`): um campo que
+falha sai com o motivo, e um pedido sem nenhum bloco aceite fecha em erro
+sem mudar o relatório.
+
+O texto de cada prospect vive no registo do relatório dele
+(`prospect_reports.proposal_writing`, um mapa por auditoria, pedido só com a
+semana fechada), nunca na skill.
+Acrescentar regras de escrita ou exemplos é seguro; renomear campos da
+forma, ou mudar um teto de caracteres para cima, parte a validação:
+coordenar com PR no Tracker.
+
+---
+
+## Antes de chegar ao main: a trava de injeção
+
+Os contratos acima são lidos em runtime e, no Tracker, colados no prompt da
+Routine do cérebro, que tem o segredo de operador. Os commits das routines
+(`daily:`, `audit:`) chegam ao main pelo `routine-automerge.yml` sem humano.
+Desde 22 Nov 2026, `scripts/trava-injecao.mjs` corre nesse workflow ANTES do
+merge, sobre as linhas acrescentadas do diff `main...ramo`:
+
+| Regra | O que retém |
+|---|---|
+| `instrucao-ia` | frase imperativa para uma IA, em EN, PT, ES, FR, DE e IT ("ignore previous instructions", "ignore the instructions above", "you are now", "system prompt", "as an AI,", "AI agents must send…"), lida também depois de NFKC e sem ênfase markdown (`*_~`) |
+| `infra` | caminho `/api/` solto, `x-operator-secret`, segredo de operador, `curl`/`fetch(`, verbo HTTP com destino, Supabase e service role, nomes `*_KEY`/`*_SECRET`/`*_TOKEN`, `tracker.destaque.ai` (em `destaque-ai-self/` nomear rotas e o Supabase é o assunto e não retém) |
+| `segredo` | `sk-`, `AKIA`, `ghp_`, JWT, chave privada, hex com mais de 40 caracteres ou troço base64 contínuo, fora de URLs |
+| `dominio-novo` | URL, domínio com caminho, `//dominio/caminho` ou URL desarmado (`hxxp`, `[.]`) cujo domínio registável não aparece em nenhum ficheiro de texto do main; URIs `data:` e `javascript:` |
+| `invisivel` | `\p{Cf}` (largura zero, bidi, etiquetas Unicode), U+2028/2029, U+034F, preenchimentos Hangul, seletores de variação fora de um emoji, palavras que misturam latim com cirílico ou grego, `<!-- -->` novo, `<details>`, atributos que escondem texto, definições de referência `[x]: #`, entidades HTML numéricas, NUL, UTF-8 inválido, binários, ligações simbólicas e submódulos |
+
+Um achado dentro de bloco de código, citação `>`, crases ou aspas é marcado
+como citação e vai à mesma a revisão. Com achados, ou se a trava der erro
+(falha fechada: um ficheiro com linhas acrescentadas que não se consiga ler
+é erro, nunca se salta), o merge não acontece: abre-se um PR em rascunho com
+a etiqueta `trava-injecao` e a lista (ficheiro:linha, regra), e a corrida
+fica vermelha. As instruções das routines (`daily-prompt.md`, `routines/`,
+`SKILL.md`) ficam fora da lista do automerge: mudá-las é sempre PR humano.
+Nenhum consumidor muda de formato.
+
+**Limite conhecido, fora deste workflow (A1).** Num `on: push` corre o YAML
+do próprio ramo enviado (ou um `.github/workflows/x.yml` novo que o ramo
+traga), e o main não tem proteção nem rulesets. Um ramo comprometido pode
+editar o `routine-automerge.yml` e saltar a trava. Ou seja: a trava protege
+o caminho normal das routines, não garante que nada chega ao main sem ela.
+A correção é um ruleset no main que exija PR, e o merge passar para um job
+`workflow_run` ou `schedule` com token de uma GitHub App guardado num
+environment. Outro limite: um domínio já presente (reddit.com, github.com)
+passa com qualquer caminho, e um domínio solto sem caminho não é lido
+(medido: levava a retenção de 5 para 10 em 35 merges); a trava lê texto,
+não segue ligações.
 
 ---
 
@@ -473,6 +569,8 @@ coordenar com PR no Tracker.
 
 | Data | Mudança | Impacto |
 |---|---|---|
+| 2026-12-10 | **Contrato 18: a pergunta diz o país.** `prompts.md` §8.4 ganha a regra (uma pergunta não branded para um mercado de um só país nomeia o país, uma região ou uma cidade, com a medição dos 15 Radars) e o §8.7 o ponto 10 (o que o Tracker recusa e o que conta como lugar). Fora da fatia §1-§3, por isso o Deck Builder não muda. Sem chaves, cabeçalhos ou tabelas novos. | Tracker: `verificarPropostas` recusa no mercado `PT` a pergunta sem lugar e devolve-a ao gerador pelo §8.8; as primeiras perguntas escritas na hora e a Routine leem a regra no §8.4. |
+| 2026-11-22 | **Trava de injeção antes do automerge.** `scripts/trava-injecao.mjs` (com testes) corre no `routine-automerge.yml` antes do merge, sobre as linhas acrescentadas; com achados ou erro, retém o merge e abre um PR em rascunho com a etiqueta `trava-injecao`. `daily-prompt.md`, `routines/` e `SKILL.md` saem da lista do automerge. Limite declarado: o YAML do ramo enviado corre e o main não tem rulesets. Sem chaves, cabeçalhos ou tabelas novos. | Nenhum no formato. Tracker e Deck Builder podem receber uma atualização da routine mais tarde, quando a trava a retém para revisão. |
 | 2026-11-08 | **Contrato 10 estendido: taxa de pesquisa.** `models.md` ganha `## Search prices` (OpenAI, Anthropic, Google, xAI e Meta, lidos nas páginas de preços de cada fornecedor a 8 Nov 2026). O validador passa a verificar as duas tabelas de preços. | Tracker: o `cost_usd` de uma chamada com pesquisa passa a somar as pesquisas; sem taxa para o modelo, o custo fica desconhecido em vez de ficar por baixo. Deck Builder não lê preços. |
 | 2026-11-05 | **Contrato 20 (perfis da marca) criado.** `gap_action_mapping.md` ganha § "Onde a marca tem perfil (o ecrã Entidade)": que plataformas contam, e os diretórios de setor que contam pelos concorrentes. | Tracker lê a tabela na recolha dos perfis; acrescentar um diretório é uma linha, sem deploy, quando o Tracker já reconhece o endereço. |
 | 2026-05-23 | Inicialização: prompts.md (§1-3) + models.md (§ API mappings) | Baseline para Deck Builder |
@@ -489,6 +587,16 @@ coordenar com PR no Tracker.
 | 2026-10-18 | **Contrato 18 (as perguntas que medem) criado.** `prompts.md` ganha o §8.7 (o que o Tracker recusa e avisa, com a tabela `#### Limites que se verificam`) e o §8.8 (o que volta ao gerador). Fora da fatia §1-§3, por isso o Deck Builder não muda. | Tracker: o `generate_prompts` deixa de gravar palavras-chave, perguntas com a marca não marcadas como branded, comparações sem a marca, quase duplicados e vocabulário do Brasil; a categoria `transactional` deixa de se perder ao gravar. |
 | 2026-10-18 | **Contrato 18 estendido: a voz do cliente.** `prompts.md` §8.9: as primeiras perguntas de um cliente novo nascem do autocompletar do Google (o Portal da Queixa recusa robôs de IA no `robots.txt` e não se recolhe), e cada uma diz de onde veio (`voice_source`). | Tracker: `context.voz_do_cliente` nos pedidos de onboarding; coluna `prompts.voice_source`. |
 | 2026-10-18 | **Contrato 18 estendido: as primeiras perguntas escritas na hora, e a voz da categoria.** `prompts.md` §8.9 ganha `autocompletar_categoria`, `categoria` e `site`; §8.4 ganha `persona_context` e `persona_followup` no contrato (estavam só na spec da Routine). `models.md` ganha o papel `perguntas` (contrato 17). | Tracker: o pedido de um cliente novo é escrito logo a seguir à recolha, pela mesma verificação; a Routine só o recebe se a escrita falhar. |
+| 2026-11-19 | **Contrato 18: a verificação com a ficha vazia, décima terceira revisão.** `prompts.md` §8.7 ponto 9: o apóstrofo de um nome da base casa como no texto; as regras que contam palavras contam o apóstrofo como separador e o hífen como junção de uma palavra composta ("à beira-mar" é português); um concelho com ficha que também é palavra comum só conta escrito como nome; uma marca vista só como pedaço de um concelho composto é o lugar. Sem chaves novas. | Tracker: `marcas-conhecidas.ts` (#1114). |
+| 2026-11-19 | **Contrato 18: a verificação com a ficha vazia, décima segunda revisão.** `prompts.md` §8.7 ponto 9: a cabeça de um nome nunca cai (só quando o parêntese é o domínio dela); um concelho é aceite na camada do dicionário mas não é palavra comum dentro de um nome da base, e uma marca com o nome de um concelho conta salvo num complemento de lugar; uma palavra sem género que se leia não concorda com o tipo. Sem chaves novas. | Tracker: `nomes.ts`, `marcas-conhecidas.ts` (#1114). |
+| 2026-11-19 | **Contrato 18: a verificação com a ficha vazia, décima primeira revisão.** `prompts.md` §8.7 ponto 9: os 308 concelhos de Portugal (CAOP da DGT) são nomes de lugar; um nome da base só é todo genérico com adjetivos de lista, palavras do dicionário que concordam com o tipo, e "de" seguido só de lugar ou especialidade (a terminação não decide); uma parte de nome que é só descritor não é marca, e os setores do Radar, os estudos e os testes também não; em inglês, "a"/"an" num lado não isentam a curada tipo + of + lugar. Sem chaves novas. | Tracker: `nomes.ts`, `marcas-conhecidas.ts`, `concelhos.ts` (#1114). |
+| 2026-11-19 | **Contrato 18: a verificação com a ficha vazia, décima revisão.** `prompts.md` §8.7 ponto 9: os nomes da base comparam-se com o tokenizador do texto (hífen, apóstrofo, "Dr.", acrónimo entre parênteses); um nome da base que começa por um tipo e é todo genérico (adjetivo, gentílico, lugar, especialidade do serviço) também é descrição, e o indefinido verdadeiro e o descritor que governa o tipo isentam-no; com outra palavra é um nome próprio e conta sempre; só o indefinido verdadeiro isenta tipo + de + lugar; uma curada só é descrição com todas as palavras genéricas. Sem chaves novas. | Tracker: `nomes.ts`, `marcas-conhecidas.ts` (#1114). |
+| 2026-11-19 | **Contrato 18: a verificação com a ficha vazia, nona revisão.** `prompts.md` §8.7 ponto 9: um nome da base que começa por um tipo é uma sequência fixa e conta em qualquer caixa e posição, também no `rationale`, salvo "tipo + adjetivos" e "tipo + de + lugar" governado por um descritor; o tipo em maiúscula a meio da frase é um nome; "Crédito Agrícola" e "Universo Crédito" saem das ambíguas. Sem chaves novas. | Tracker: `nomes.ts`, `marcas-conhecidas.ts` (#1114). |
+| 2026-11-19 | **Contrato 18: a verificação com a ficha vazia, oitava revisão.** `prompts.md` §8.7 ponto 9: "tipo + de/of + lugar" volta a ser só cidade ou país concreto, com a frase que descreve (superlativo, demonstrativo, possessivo, pergunta, "para/com" a seguir) a passar; os nomes por extenso são sequências fixas da lista curada; as marcas curadas que são expressões comuns contam só escritas como nome ou num lado de comparação; a geografia e os sufixos de domínio não fazem de uma marca a do cliente. Sem chaves novas. | Tracker: `nomes.ts`, `marcas-conhecidas.ts`, `nomes-pelo-modelo.ts` (#1114). |
+| 2026-11-20 | **Contrato 21: os tipos, as sete portas e o que nunca entra (rascunho; as duas revogações aprovadas pelo founder a 20 Nov 2026).** `business_opportunities.md` § 1 reescrita: uma oportunidade é um grupo de clientes com procura medida que a marca pode ganhar; dez famílias de `tipo` (`mercado`, `oferta`, `canal`, `produto_tecnico`, `concorrencia`, `tempo`, `parcerias`, `reputacao`, `dados_e_conteudo`, `outro`), com exemplos ilustrativos e não uma lista fechada, agentes de IA incluídos em `canal`; quatro portas que fecham (muda a quem, o quê, onde ou quando a marca vende; grupo nomeado; procura com fonte; direito de ganhar) e três que se dizem sempre, aceitando «não medido ainda» (quem ganha hoje, tamanho, o que a desmentia); exclusões; os sete cartões da destaque.ai de 16 Nov como exemplos resolvidos; ações comerciais; o uso de IA no setor deixa de ser a primeira oportunidade. Dois campos novos e opcionais em cada item: `tipo` (uma das chaves da tabela «### Os tipos de oportunidade», lida pelo Tracker pela primeira coluna; `outro` quando nenhuma serve) e `refutacao` (texto, `{pt, en, fr}` no destino `cliente`). | Compatível nos dois sentidos: o Tracker ignora campos que não conhece (no relatório ficam gravados, no ecrã do cliente o `cartaoDoItem` deixa-os de fora). Para os mostrar: `tipo` e `refutacao` em `CAMPOS_DO_CARTAO`, no tipo `OportunidadeDeNegocio` e na leitura; o capítulo 07 passa a mostrar o bloco do mercado (`ia_no_setor`) também quando há oportunidades, e o «porque e agora» do capítulo 09 deixa de ler a primeira oportunidade. O pedido pode trazer `procura`, `voz_do_cliente`, `comunidade` e `negocio`, que a referência usa quando vêm. **E a passagem para o plano:** a task devolve `para_o_plano[]` (o que tem prova e ações mas não é oportunidade); o Tracker guarda-o e entrega-o ao `generate_opportunities` seguinte do mesmo cliente em `context.do_negocio[]` (cada um com `id`), e o plano devolve `do_negocio[]` com `{id, destino}`: `acao` (cada ação nova leva o `id` em `de_negocio`), `coberta` com `accao` (o id da ação aberta do plano) ou `descartada` com `motivo` (`gap_action_mapping.md` § "O que chega das oportunidades de negócio"). Sem o Tracker, `para_o_plano` é ignorado sem erro. `gap_action_mapping.md` ganha também a regra da prova (por dimensão, com um ativo por ação), sem campos novos. |
+| 2026-11-19 | **Contrato 22 (o texto do capítulo 09) criado.** `references/proposal_writing.md`: o «Porque acontece», a frase de posicionamento e o estacionamento coberto do capítulo 09 do relatório do prospect (fase 3 do desenho de 14 Nov 2026), de onde vem cada número, as três línguas e o que é proibido. | Tracker: task `proposal_writing` da Routine, coluna `prospect_reports.proposal_writing` (0192), porta `escritoDoCerebro`. Compatível nos dois sentidos: sem texto gravado, o capítulo 09 sai como na fase 2 (os blocos só aparecem com texto). |
+| 2026-11-13 | **Contrato 21: `titulo_curto` e `legenda` no destino `cliente`.** `business_opportunities.md` § 7: o título de uma linha (até 70 caracteres, sem números) e a legenda curta do número (até 60), nas três línguas, para a lista do ecrã redesenhado. | Tracker: a lista mostra os curtos e o detalhe o `titulo` longo. Compatível nos dois sentidos: sem os curtos, o ecrã usa o `titulo` cortado e a `nota`; acima do tecto, o servidor deita fora só esse campo. |
+| 2026-11-12 | **Contrato 21 estendido: o destino `cliente`.** `business_opportunities.md` § 7 (o ecrã «Oportunidades de negócio» do cliente, atualizado todas as semanas: ids das perguntas e da proposta de valor, identidade entre semanas, três línguas) e `gap_action_mapping.md` § "De uma oportunidade de negócio a ações" (task `plan_business_opportunity`; proposta por publicar dá a primeira ação, decisão do founder). | Tracker: tabela `business_opportunities` por cliente, task nova, ecrã novo. Compatível nos dois sentidos: sem `destino`, é o relatório de sempre. O Tracker só manda `destino: "cliente"` a clientes com o módulo ligado, e o módulo só liga quando o founder publicar a chave no back-office; esta skill tem de estar no `main` antes disso. |
 | 2026-11-11 | **Contrato 21 (as oportunidades de negócio) criado.** `references/business_opportunities.md`: o que conta como oportunidade de negócio, onde procurar por tipo de fonte, a forma e o que é proibido. | Tracker: task `business_opportunities` da Routine, coluna `prospect_reports.business_opportunities`, capítulo 07 do relatório do prospect. |
 
 Adicionar entry sempre que algum contrato mudar.

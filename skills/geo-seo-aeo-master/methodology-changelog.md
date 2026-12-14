@@ -8,6 +8,113 @@ Each entry: date, version, trigger, source, sections changed in `SKILL.md` or ot
 
 ---
 
+## 2026-12-10: Os playbooks dos motores e o cérebro passam a escrever em espanhol de Espanha
+
+- **Trigger:** o produto Periscopy passou a servir clientes em `es-ES` (10 Dez 2026, PR #1259 do Tracker), e três coisas que a skill escreve ficavam noutra língua: o «Cómo mejorar» de cada motor lia o bloco inglês, e a narrativa e as oportunidades de negócio não tinham instrução para o espanhol.
+- **O que muda:** `references/engine_playbooks.md` ganha o bloco `## Deck Builder/Tracker playbooks (ES)`, espelho do português e do inglês (13 motores, os mesmos itens pela mesma ordem), em espanhol de Espanha a tratar por tú, com os rótulos «Cómo decide:» e «Haz:». `references/narrative_templates.md` § 6 (regra 5) e `references/business_opportunities.md` § 6 e § 7 passam a dizer as quatro línguas do cliente, com o `es-ES` em espanhol de Espanha e tú. `scripts/validate-skill-tables.mjs` ganha o Contrato 6c: os blocos (EN) e (ES) têm as chaves e o número de itens do português. `INTERFACES.md` (Contrato 6) e `daily-agent/daily-prompt.md` dizem os blocos por língua e os rótulos.
+- **O que não muda:** o método, as alavancas e as fontes de cada motor; o bloco português e o inglês ficam como estavam. O Tracker reconhece «Haz:» e «Cómo decide:» a partir do PR que acompanha este (antes disso, o bloco (ES) aparece como texto corrido, sem a lista nem o botão de adotar): fundir primeiro o do Tracker.
+
+---
+
+## 2026-12-10: Cliques do AI Overviews e AI Mode passam a ler-se pela API do Search Console
+
+- **Trigger:** nova telemetria first-party (trigger listado em `SKILL.md` § Methodology evolution). A 9 Dez 2026 a Google acrescentou à Search Analytics API o parâmetro `scope: generativeAi`: cliques, impressões e CTR das funcionalidades de IA generativa (AI Overviews, AI Mode, Discover generativo) por página, com histórico desde 18 Mai 2026, sem posição média e sem consultas ([Search Central](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms), leitura direta).
+- **O que muda:** `references/metrics.md` (secção do AIO/AI Mode, ponto 7 da medição e "Google Search Console"): o que a 2 Dez estava escrito como "só na interface" passa a "na interface e na API". A linha de base de cliques do AIO/AI Mode pode ser recolhida automaticamente, sem exportações manuais.
+- **Por rever por uma pessoa (fora dos caminhos de routine):** `SKILL.md` § Audit workflow, no mesmo ponto já assinalado a 2 Dez: o acesso ao Search Console pedido no onboarding passa a servir também para recolha automática pelo Tracker.
+- **O que não muda:** nenhum cabeçalho, chave ou tabela lidos pelo Tracker ou pelo Deck Builder. A quota de impressões por grupo de consultas continua só na interface.
+
+---
+
+## 2026-12-09: O item 1 do playbook do ChatGPT passa a pedir a resposta escrita, com fonte
+
+- **Trigger:** passagem diária por motor. A 8 Dez 2026 a Ahrefs publicou uma comparação de ~3 mil páginas encontradas pelo ChatGPT para ~760 perguntas (GPT-6 Luna, Out a Nov 2026): 54% das citadas respondem à pergunta, contra 22% das ignoradas; a resposta no topo da página e o schema não separam ([Ahrefs](https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/), leitura direta a 9 Dez 2026).
+- **O que muda:** `references/engine_playbooks.md`, bloco `### chatgpt` (PT e EN), item 1 do Faz: acrescenta "com a resposta escrita por extenso e não só o tema tratado" e a fonte. `references/frameworks.md` §5 (secção nova sobre páginas citadas contra ignoradas) e `references/benchmarks.md` §58.
+- **O que não muda:** a ordem dos itens, nenhum cabeçalho, chave ou tabela lidos pelo Tracker ou pelo Deck Builder. Estudo correlacional: não sobe nenhuma alavanca nova, só dá fonte a uma que já lá estava.
+
+---
+
+## 2026-12-02: Cliques do AI Overviews e AI Mode passam a ser first-party; Favoritos entram nos playbooks da Google
+
+- **Trigger:** nova telemetria first-party (trigger listado em `SKILL.md` § Methodology evolution). A 1 Dez 2026 a Google pôs cliques e CTR nos relatórios de IA generativa do Search Console, a nível global, e começou a mostrar grupos de consultas com quota de impressões (em faixas de 20 pontos, rollout gradual) ([Search Central](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights), leitura direta). No mesmo dia juntou Preferred Sources e Follows em Favoritos, que passam a valer no AI Overviews e no AI Mode em todas as línguas ([documentação](https://developers.google.com/search/docs/appearance/favorites), leitura direta).
+- **O que muda:** `references/metrics.md` §5 e "Measurement tools" (a linha de base de cliques do AIO/AI Mode deixa de ser estimada; a quota de impressões por grupo de consultas complementa o Tracker sem o substituir). `references/engine_playbooks.md`, bloco `### google_aio` (PT e EN), itens 7 (Favoritos) e 8 (usar os grupos de consultas para achar buracos de conteúdo), e item 4 do `### google_ai_mode`. `references/frameworks.md` §5 (Favoritos como camada por utilizador na escolha de fontes) e `references/benchmarks.md` §57.
+- **Por rever por uma pessoa (fora dos caminhos de routine):** `SKILL.md` § Audit workflow devia pedir, no onboarding, acesso ao Search Console para ler cliques e CTR das funcionalidades de IA e o cartão de grupos de consultas; e a auditoria devia verificar se o site aparece na ferramenta de Favoritos. O post não fala da Search Analytics API: se o Tracker quiser ler estes números de forma automática, tem de esperar pela documentação da API.
+- **O que não muda:** nenhum cabeçalho, chave ou tabela lidos pelo Tracker ou pelo Deck Builder.
+
+---
+
+## 2026-11-25: O Google-Extended deixa de ser alavanca do AI Overviews
+
+- **Trigger:** passagem diária por motor. A 24 Nov 2026 a Google atualizou duas páginas: [gen-ai-controls](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) ("Google-Extended status is not used as a ranking signal in Search and doesn't affect a site's inclusion in Search"; na tabela, ficar no AI Overviews e no AI Mode e limitar treino noutros produtos faz-se com "Disallow Google-Extended") e [Google-Extended](https://developers.google.com/crawling/docs/google-extended) (o grounding coberto é "aside from Search and other Search services"; a presença no AI Overviews e no AI Mode é da opção de IA generativa do Search Console). Lidas diretamente a 25 Nov. No mesmo dia, [Attribution and factuality in Search generative AI features](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality): só entram como links páginas indexadas e elegíveis para snippet.
+- **O que muda:** `references/engine_playbooks.md`, bloco `### google_aio` (PT e EN), item 3 do Faz. Dizia "Permita o Google-Extended no robots.txt: sites que o bloqueiam são significativamente menos recuperados pelo AI Overviews" com base em Grossman et al. (SIGIR 2026), uma associação. Passa a mandar manter ligada a opção de IA generativa do Search Console e não restringir o snippet nas páginas que se quer ver citadas, e diz que o Google-Extended governa o treino e os outros produtos de IA da Google. O `google_ai_mode` herda pelo item 1. `references/frameworks.md` §2 (nota a seguir ao parágrafo do Grossman) e §5 (secção nova sobre a atribuição), `references/benchmarks.md` §27 (caveat) e `references/models.md` (Google: core updates pré-anunciados e docs novas).
+- **Por rever por uma pessoa (fora dos caminhos de routine):** `SKILL.md` § Audit workflow continua a pedir para assinalar o `Google-Extended` em falta no robots.txt, o que está certo como higiene de treino, mas não deve ser lido como risco de visibilidade no AIO; e a auditoria devia perguntar ao cliente se a opção de IA generativa do Search Console está ligada e procurar `nosnippet`/`max-snippet` restritivos nas páginas-chave.
+- **O que não muda:** nenhum cabeçalho, chave ou tabela lidos pelo Tracker ou pelo Deck Builder.
+
+---
+
+## 2026-11-23: Meta AI ganha o robô das respostas, e a Amazon passa a ter listas de IPs
+
+- **Trigger:** passagem diária pelos robôs. A documentação Meta Web Crawlers (atualizada a 21 Mai 2026) nomeia o `Meta-WebIndexer` como o robô que lê a web para as respostas da Meta AI ("helps us cite and link to your content in Meta AI's responses"), mais o `Meta-ExternalFetcher` e o `Meta-ExternalAds`; a página Amazonbot documenta o `Amzn-SearchBot` e o `Amzn-User` e três listas de IPs. Nada disto estava na skill.
+- **O que muda:** `references/engine_playbooks.md` bloco `### meta_ai` (PT e EN): uma frase sobre o `Meta-WebIndexer` ser o robô das respostas, independente do de treino. `references/frameworks.md` (tabela "Other AI crawlers"), `references/models.md` (secção Meta) e `references/como-os-motores-leem.md` §5.3 (linhas Meta e Amazon). Na auditoria técnica, o robots.txt lê-se também para `Meta-WebIndexer` e `Amzn-SearchBot`.
+- **O que não muda:** nenhum cabeçalho, chave ou tabela lidos pelo Tracker ou pelo Deck Builder; a verificação por IP no código (`lib/crawl/`) não lê esta tabela e fica para o Tracker decidir.
+
+---
+
+## 2026-11-22: O que as routines escrevem passa por uma trava antes do main
+
+- **Trigger:** revisão de segurança do caminho de absorção. O daily-agent lê Reddit e a web e escreve em `references/` e `daily-agent/`; o `routine-automerge.yml` leva isso ao main sem humano; o Tracker lê `references/` com cache de 1 h e cola o texto no prompt da Routine do cérebro, que tem o segredo de operador. Uma frase plantada numa página lida pelo agente podia virar instrução a um agente com poderes de operador.
+- **O que muda:** `scripts/trava-injecao.mjs` corre no workflow antes do merge, sobre as linhas acrescentadas, com cinco regras (`instrucao-ia`, `infra`, `segredo`, `dominio-novo`, `invisivel`). Com achados, ou com erro da trava, o merge não acontece: o ramo fica, abre-se um PR em rascunho com a etiqueta `trava-injecao` e a lista dos achados. Nada se apaga. `daily-agent/daily-prompt.md` passa a dizê-lo ao agente.
+- **Medido antes de ligar:** nos 35 merges automáticos de 23 Out a 22 Nov 2026, a trava teria retido 5, todos pela regra `dominio-novo` e todos legítimos (`internetcollective.org`, `rohitai.com`, `fullpress.it`, `agent.bot.goog` citado da documentação da Google, e três domínios citados pelos motores no auto-diagnóstico de 16 Nov). As outras quatro regras: zero achados. Nesse auto-diagnóstico havia também rotas `/api/` do Tracker e o Supabase, que são o assunto do ficheiro: em `destaque-ai-self/` a regra `infra` deixa passar esses nomes e continua a reter segredos, comandos e verbos HTTP.
+- **Revisão independente (mesmo dia):** a leitura do diff passou a ser por ficheiro e pelas contagens do `@@` (uma linha "+++ x" desviava o resto), um ficheiro com linhas acrescentadas que não se leia é erro, e um NUL, um binário, uma ligação simbólica ou UTF-8 inválido são achados. Regras novas: FR, DE e IT, NFKC, homóglifos, mais invisíveis, URLs desarmados e `data:`. `daily-prompt.md`, `routines/` e `SKILL.md` saem da lista do automerge. Medido outra vez: 5 retidos em 35, os mesmos.
+- **Limite declarado:** o workflow que corre num push é o do ramo enviado, e o main não tem rulesets; um ramo comprometido pode saltar a trava. A correção (ruleset e merge num job com token de GitHub App) fica fora deste PR. Ver `INTERFACES.md`.
+- **O que não muda:** nenhum ficheiro, cabeçalho ou tabela lidos pelo Tracker ou pelo Deck Builder.
+
+---
+
+## 2026-11-20: O que conta como oportunidade de negócio, e a prova de cada ação do plano
+
+- **Trigger:** o ecrã «Oportunidades de negócio» da destaque.ai mostrava «Quem compra serviços B2B já pergunta primeiro à IA», com avaliações no Clutch e páginas novas como ações. Founder: é tese de mercado e trabalho do plano; *"não só isso, mas também segmento não explorado, etc, tem que ser mais profundo"*.
+- **O que muda:** `references/business_opportunities.md` § 1 reescrita. Uma oportunidade é um grupo de clientes com procura medida que a marca pode ganhar e ainda não ganha. Dez famílias de oportunidade, ilustrativas e não fechadas (`mercado`, `oferta`, `canal` com os agentes de IA, `produto_tecnico`, `concorrencia`, `tempo`, `parcerias`, `reputacao`, `dados_e_conteudo`, `outro`), com exemplos de retalho, saúde e serviços B2B e a regra de misturar famílias, sete portas, das quais quatro fecham (muda a quem, o quê, onde ou quando a marca vende, porque partir das perguntas onde a marca está ausente é análise de lacunas, ou seja, plano; grupo nomeado; procura com fonte; direito de ganhar) e três se dizem sempre, aceitando «não medido ainda» (quem ganha hoje, tamanho, refutação), dois testes (troca de nome, sem IA), ações comerciais com a visibilidade só como apoio, as exclusões, e os sete cartões da destaque.ai de 16 Nov 2026 como exemplos resolvidos (1 real, 2 metade, 3 plano, 1 recusa). O uso de IA no setor deixa de ser a primeira oportunidade (revoga a regra de 11 Nov 2026) e passa a contexto. `gap_action_mapping.md` § "De uma oportunidade de negócio a ações" ganha a regra 5.
+- **Portas:** quatro fecham (muda a quem, o quê, onde ou quando; grupo nomeado; procura com fonte; direito de ganhar) e três dizem-se sempre, com «não medido ainda» permitido (quem ganha hoje, tamanho, refutação). Exemplos aprovados pelo founder (white label, concursos públicos, Black Friday, PRR, associações setoriais, diagnóstico do tráfego perdido).
+- **Plano:** `gap_action_mapping.md` ganha a regra da prova (a prova depende da dimensão da ação; um ativo exato por ação; proibida só a ação sem prova e sem ativo) e recebe em `context.do_negocio` o que as oportunidades de negócio devolvem como plano, para nada se perder. Medido nas 48 ações abertas de três clientes, sem os nomear: 37 cumprem, 9 para reescrever, 2 saem.
+- **O que não muda:** os campos que o Tracker valida. Entram opcionais: `tipo`, `refutacao` e `para_o_plano` nas oportunidades, `do_negocio` e `de_negocio` no plano; ver Contrato 21 em `INTERFACES.md`.
+
+---
+
+## 2026-11-19: A auditoria técnica passa a ler o peso dos recursos, o hreflang recíproco e o sitemap por dentro
+
+- **Trigger:** o Grok leu o destaque.ai a 17 Nov 2026 e apontou o que a Saúde do site do Periscopy não via: o logótipo PNG de 195 KB com 4119×960 px no JSON-LD, 838 KB de JavaScript na página inicial, o H2 partido à volta do «20%», 4 de 165 endereços do sitemap sem `lastmod`, a `og:image` sem `og:image:alt`, uma rota que respondia 404 e 35 artigos `/en/` com o endereço em português. Founder: *"nós vendemos SEO, vem um bot e faz coisas que você não achou?"*.
+- **O que muda:** `SKILL.md` § Audit workflow, nas secções 4 (Performance), 5 (SEO on-page), 6 (SEO technical) e 7 (llms.txt): peso do JavaScript e das imagens principais, subtítulos partidos, endereço na língua de outra versão, perguntas do `FAQPage` fora do texto, campos do `Article`, `og:image:alt` e `twitter:image:alt`, `hreflang` recíproco, `lastmod` em falta e no futuro, linhas `Sitemap:` do `robots.txt`, protocolo e `www` misturados, endereços internos que respondem 404, e o `llms.txt` por dentro.
+- **Onde se mede:** a Saúde do site do Periscopy (tracker, PRs #1110 e #1115), como sinais fora da nota, salvo o `llms_txt` (ver a seguir).
+- **Muda a nota técnica num caso (decisão do founder, 19 Nov 2026):** um `/llms.txt` que responde 200 com uma página HTML conta como ausente no check `llms_txt`, que pesa na nota. Medido nesse dia num scan novo do k2med.com (o único dos seis clientes com `llms_txt` presente que serve HTML em `/llms.txt`): nota do site de 79 para 72, nota dos checks técnicos de 89 para 80. Os outros sinais desta entrada ficam fora da nota.
+- **O que não muda:** nenhuma tabela, cabeçalho ou chave lidos pelo Tracker ou pelo Deck Builder. Os limites de peso (JavaScript acima de 500 KB sem compressão, logótipo acima de 100 KB ou de 2000 px, outras imagens acima de 500 KB) são nossos e assim ficam ditos ao cliente: não há número publicado por um motor.
+
+---
+
+## 2026-11-15: A ordem de ataque do plano e um só denominador na leitura
+
+- **Trigger:** revisão do founder ao relatório da Lusíadas Saúde (versão 2 do capítulo 09 do relatório do prospect).
+- **O que muda:** `references/gap_action_mapping.md` ganha «A ordem de ataque: o que vem primeiro»: um facto errado da IA sobre a marca é a primeira ação, a média das fichas do Google abaixo de 4,0 entra no plano, e uma ação de efeito perto de zero (o `llms.txt`) não está entre as seis primeiras. `references/narrative_templates.md` §2b': o denominador da semana não conta as respostas-sentinela (`[sem AI Overview]`), a mesma base da capa do relatório.
+- **O que não muda:** nada sai do plano por prioridade; nenhum cabeçalho, chave ou tabela lidos pelo Tracker ou pelo Deck Builder.
+
+---
+
+## 2026-11-15: Sai a tabela «Conversão por setor (relatório)»
+
+- **Trigger:** decisão do founder. O capítulo 09 do relatório do prospect deixou de mostrar euros (tracker #1080), e a tabela ficou sem leitor. Founder, 15 Nov 2026: *"tira"*.
+- **O que muda:** `references/benchmarks.md` perde a secção `## Conversão por setor (relatório)` (taxas da Ruler Analytics para a IA e para a saúde, contrato com `src/lib/skill/conversao.ts`, ficheiro apagado no tracker #1080).
+- **O que não muda:** a secção 54 (tráfego e conversão de IA contra o Google orgânico) e o `## Deck Builder core stats` ficam iguais. Nenhum outro leitor no Tracker nem no Deck Builder.
+
+---
+
+## 2026-11-13: O modelo do AI Mode muda para o Gemini 4 Hydrogen, e o Deck Builder acompanha
+
+- **Trigger:** novo modelo passa a default num produto de pesquisa com IA (gatilho de `SKILL.md` § Methodology evolution). A Google tornou o Gemini 4 Hydrogen o modelo por defeito do AI Mode a 12 Nov 2026, global e em todas as línguas do AI Mode, e usa-o nas perguntas mais difíceis do AI Overviews.
+- **Fonte:** [blog.google, Search, 12 Nov 2026](https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade/) e [blog.google, modelo](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/), lidos diretamente; "new default model in AI Mode & being used for your hardest questions in AI Overviews" (Robby Stein no X, via [SE Roundtable](https://www.seroundtable.com/google-search-gemini-4-hydrogen-42526.html), secundária); notas de migração e preços no AI Studio, lidos diretamente.
+- **O que muda:** `references/models.md`: linha do Hydrogen na tabela Google, produtos AI Mode e AIO, `## Token prices` e `## Search prices` com `gemini-4-hydrogen`, e `## Deck Builder API mappings` `gemini` `production` de `gemini-3.5-flash` para `gemini-4-hydrogen`, com caveat. `references/model_cutoffs.md`: linha `gemini-4-hydrogen` a `unknown`. `engine_playbooks.md`, PT e EN: `google_ai_mode` ganha o passo 5 (cobrir subtemas, pelo fan-out alargado). `frameworks.md` §5: nota sobre o fan-out.
+- **O que não muda (de propósito):** `## Tracker buyer defaults` continua no `gemini-3.5-flash`. Mudar o modelo que o Tracker mede a meio do core update de Novembro parte a série semanal, e o Hydrogen conta o pensamento no `max_output_tokens` (um teto baixo devolve respostas cortadas). Decisão do founder, depois de conferir o teto de saída no código do Tracker e do Deck Builder.
+
+---
+
 ## 2026-11-11: A auditoria passa a ler as preferências de IA da Bing (ai-training, ai-grounding)
 
 - **Trigger:** novo sinal oficial de um fornecedor que muda o que se verifica numa página. A Bing publicou a 30 Out 2026 preferências separadas de treino e de grounding, e o agente diário só o apanhou a 11 Nov.

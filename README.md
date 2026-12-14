@@ -1,6 +1,8 @@
 # geo-seo-aeo-master
 
-**O método SINAL da [destaque.ai](https://www.destaque.ai)**, empresa portuguesa de software de GEO (Generative Engine Optimization), sediada em Lisboa e a trabalhar com marcas de todo o país. É a base de conhecimento com que a destaque.ai mede e melhora a presença de marcas nas respostas dos assistentes de IA (ChatGPT, Claude, Gemini, Grok, DeepSeek, Mistral, Perplexity, Meta AI, Google AI Overviews, Google AI Mode e Microsoft Copilot), publicada aberta para quem quiser verificar o método em vez de confiar nele. A medição semanal corre no [Periscopy](https://tracker.destaque.ai); os estudos e os dados estão em [destaque.ai/estudo](https://www.destaque.ai/estudo) e [destaque.ai/datasets](https://www.destaque.ai/datasets).
+**O método SINAL da [destaque.ai](https://www.destaque.ai)**, uma Tech Marketing Agency portuguesa, de consultoria e software, que põe as marcas no Google e nas respostas dos assistentes de inteligência artificial. Foi fundada por Eduardo Mendonça e tem sedes em Lisboa e no Porto. É a base de conhecimento com que a destaque.ai mede e melhora a presença de marcas nas respostas dos assistentes de IA (ChatGPT, Claude, Gemini, Grok, DeepSeek, Mistral, Perplexity, Meta AI, Google AI Overviews, Google AI Mode e Microsoft Copilot), publicada aberta para quem quiser verificar o método em vez de confiar nele. A medição semanal corre no [Periscopy](https://tracker.destaque.ai); os estudos e os dados estão em [destaque.ai/estudo](https://www.destaque.ai/estudo) e [destaque.ai/datasets](https://www.destaque.ai/datasets).
+
+> **Guia aberto:** [rastreadores de IA e o `robots.txt`](./rastreadores-de-ia.md): os agentes da OpenAI, da Anthropic, do Perplexity, da Google, da Apple e da Meta, confirmados na documentação oficial, e três `robots.txt` prontos a copiar.
 
 > **Para Claude Code sessions trabalhando neste repo ou em `destaque-ai-deck-builder`:** lê primeiro [`INTERFACES.md`](./INTERFACES.md) para entender os contratos cross-repo.
 
@@ -121,6 +123,10 @@ A **Claude Code Web Routine** named `geo-seo-news-daily` runs every day at **08:
 5. Logs the run in `skills/geo-seo-aeo-master/daily-agent/execution-log.md`.
 6. **Only on Fridays:** generates three drafts in `skills/geo-seo-aeo-master/daily-agent/drafts/YYYY-MM-DD-weekly.md` — LinkedIn (~200 words), blog (~1500 words), Twitter thread (~10 tweets).
 7. Commits and pushes the changes directly to `main`. The next time Claude Code starts (with auto-update on), the marketplace pulls the new news entry into installed skill.
+
+### Trava de injeção antes do main
+
+O que o daily-agent escreve chega ao main sem humano (`.github/workflows/routine-automerge.yml`) e o Tracker cola `references/` no prompt de um agente com segredo de operador. Por isso, antes do merge, `scripts/trava-injecao.mjs` lê as linhas acrescentadas do diff e procura cinco coisas: instruções dirigidas a uma IA (EN, PT, ES, FR, DE e IT), chamadas à nossa infraestrutura (rotas `/api/`, segredos, `curl`, verbos HTTP, nomes de variáveis), padrões de chaves e blocos base64/hex longos, URLs para domínios que o repositório ainda não tem, e texto invisível ou escondido (largura zero, bidi, comentários HTML, `<details>`). Com um achado, ou com um erro da própria trava, o merge não acontece: o ramo fica, abre-se um PR em rascunho com a etiqueta `trava-injecao` e a lista dos achados (ficheiro:linha, regra), e uma pessoa decide. Nada se apaga. As instruções das routines (`daily-prompt.md`, `routines/`, `SKILL.md`) já não entram por automerge. Limite: o workflow que corre é o do ramo enviado e o main não tem rulesets, portanto um ramo comprometido pode saltar a trava; ver `INTERFACES.md` § trava de injeção. Testes: `node --test scripts/*.test.mjs` (correm também no `validate-skill`).
 
 ### Routine setup
 

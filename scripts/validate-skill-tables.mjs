@@ -148,6 +148,98 @@ const countTableRows = (section) =>
   }
 }
 
+// --- Contrato 6b: o bloco dos motores é texto PARA O CLIENTE (5 Dez 2026)
+// O Tracker mostra cada `### <motor>` no relatório do prospect e nas telas do
+// produto. Um relatório enviado a um banco mostrou, tal como estavam aqui,
+// uma nota de operação ("Medição suspensa; não voltar a ligar sem
+// confirmação do fornecedor"), dois concorrentes da destaque.ai como
+// exemplo, o nome de um alerta interno com o ficheiro e a secção, e
+// negrito em markdown. Nada impedia: o contrato dizia "prosa client-facing"
+// e ninguém o conferia. Fora das linhas `meta:` e das marcas `[fonte: …]`,
+// que o Tracker tira antes de mostrar, nada disto passa.
+{
+  const name = "Contrato 6b · texto para o cliente nos playbooks";
+  const body = read(`${SKILL}/references/engine_playbooks.md`);
+  if (!body) { check(name, false, "engine_playbooks.md não encontrado"); }
+  else {
+    const linhas = body.split("\n");
+    const blocos = [];
+    let dentro = false;
+    for (const [i, l] of linhas.entries()) {
+      if (/^##[ \t]/.test(l)) dentro = /^##[ \t]+Deck Builder\/Tracker playbooks/.test(l);
+      else if (dentro) blocos.push({ n: i + 1, l });
+    }
+    const PROIBIDO = [
+      [/\*\*/, "negrito em markdown"],
+      [/`[a-z0-9]+_[a-z0-9_]+`/, "identificador interno entre crases"],
+      [/\.md\b/, "nome de ficheiro .md"],
+      [/§/, "referência a secção (§)"],
+      [/\[sem /, "sentinela interna"],
+      [/Periscopy (acusa|flags)/i, "nota sobre o produto"],
+      [/não voltar a ligar|do not switch it back on|fornecedor por email|provider over email/i, "nota de operação"],
+      // Nota de revisão sobre o próprio bloco (o EN do mistral dizia «This
+      // block's previous text ... is no longer correct: corrected today»).
+      [/corrected today|corrigido hoje|this block's previous text|o texto anterior deste bloco|texto anterior deste bloco/i, "nota de revisão do bloco"],
+      // A chave de um motor em minúsculas no meio da prosa («o mesmo do
+      // copilot»): ao cliente escreve-se o nome do produto.
+      [/\b(?:o mesmo do|the same as) (?:copilot|chatgpt|claude|gemini|grok|perplexity|deepseek|mistral|llama)\b/, "chave interna de motor na prosa"],
+    ];
+    const falhas = [];
+    for (const { n, l } of blocos) {
+      if (/^\s*meta:/i.test(l)) continue;
+      const texto = l.replace(/\[fonte:[^\]]*\]/gi, "").replace(/\{\{[^}]*\}\}/g, "");
+      for (const [re, motivo] of PROIBIDO) if (re.test(texto)) falhas.push(`linha ${n}: ${motivo}`);
+    }
+    check(name, falhas.length === 0, falhas.length === 0 ? `${blocos.length} linhas sem texto interno` : falhas.slice(0, 8).join("; "));
+  }
+}
+
+// --- Contrato 6c: os blocos de outras línguas espelham o português (10 Dez 2026)
+// O Tracker grava o título de uma ação adotada pela POSIÇÃO do item no «Faz:»
+// (`parsePlaybookItems`, "a ordem é o contrato entre línguas"). Um bloco (EN)
+// ou (ES) com um item a mais ou a menos num motor faz o botão «Adotar» gravar
+// a ação errada na língua do cliente, sem erro nenhum. Cada bloco de língua
+// tem de ter as mesmas chaves do português, o mesmo número de itens
+// numerados em cada uma, e os mesmos marcadores `{{…}}` no item da mesma
+// posição (um `{{skip:en-site}}` que muda de item esconde a ação errada).
+{
+  const name = "Contrato 6c · playbooks nas outras línguas";
+  const body = read(`${SKILL}/references/engine_playbooks.md`);
+  if (!body) { check(name, false, "engine_playbooks.md não encontrado"); }
+  else {
+    // O cabeçalho português é prefixo dos outros: procura-se a linha inteira.
+    const bloco = (header) => {
+      const m = new RegExp(`^${header.replace(/[()/]/g, "\\$&")}[ \\t]*$`, "m").exec(body);
+      if (!m) return null;
+      const rest = body.slice(m.index + m[0].length);
+      const next = rest.search(/\n## (?!#)/);
+      const sec = next < 0 ? rest : rest.slice(0, next);
+      const out = {};
+      const partes = sec.split(/^###[ \t]+(\w+)[ \t]*$/m);
+      // Por chave, a lista dos itens numerados, cada um com os seus marcadores.
+      for (let i = 1; i < partes.length; i += 2) {
+        out[partes[i]] = (partes[i + 1].match(/^\d+\.\s.*$/gm) ?? []).map((item) => (item.match(/\{\{[^}]*\}\}/g) ?? []).join(" "));
+      }
+      return out;
+    };
+    const pt = bloco("## Deck Builder/Tracker playbooks");
+    const falhas = [];
+    for (const lingua of ["EN", "ES"]) {
+      const b = bloco(`## Deck Builder/Tracker playbooks (${lingua})`);
+      if (!b) { falhas.push(`bloco (${lingua}) ausente`); continue; }
+      for (const [k, itens] of Object.entries(pt ?? {})) {
+        if (!(k in b)) falhas.push(`(${lingua}) sem '### ${k}'`);
+        else if (b[k].length !== itens.length) falhas.push(`(${lingua}) ${k}: ${b[k].length} itens, o português tem ${itens.length}`);
+        else itens.forEach((m, i) => {
+          if (b[k][i] !== m) falhas.push(`(${lingua}) ${k}, item ${i + 1}: marcadores «${b[k][i] || "nenhum"}», o português tem «${m || "nenhum"}»`);
+        });
+      }
+      for (const k of Object.keys(b)) if (!(k in (pt ?? {}))) falhas.push(`(${lingua}) tem '### ${k}' que o português não tem`);
+    }
+    check(name, falhas.length === 0, falhas.length === 0 ? `EN e ES com as ${Object.keys(pt ?? {}).length} chaves, os itens e os marcadores do português` : falhas.slice(0, 8).join("; "));
+  }
+}
+
 // --- Contrato 5: search_modes augmentation (consumido por loadEngineAugmentation)
 // A tabela SOBREPÕE-SE ao fallback do código (`{...fallback, ...tabela}`), por
 // isso uma linha errada aqui não dá erro: duplica chamadas ao fornecedor e

@@ -11,6 +11,183 @@ Cada execução produz uma entrada datada com:
 
 ## Entradas
 
+### 2026-12-14: Vigésima primeira execução (vs. 7 dez; décima quarta semana consecutiva sem hiato)
+
+**Score global:** 76,1/100 (76 arredondado). **Δ vs. 7 dez: +0,6.**
+
+| Categoria | Score | Δ |
+|---|---|---|
+| SEO Técnico | 91 | 0 |
+| Performance / CWV | 67 | +2 |
+| SEO On-Page | 95 | 0 |
+| Schema | 98 | +1 |
+| Imagens | 76 | 0 |
+| GEO técnica | 95 | 0 |
+| Conteúdo & topical authority | 99 | 0 |
+| Entidade | 82 | +1 |
+| Autoridade & PR | 56 | 0 |
+| Social | 37 | 0 |
+| E-E-A-T | 78 | +3 |
+| Medição | 39 | 0 |
+
+**Items movidos para DONE:** 1: STRATEGIC P2 "Schema declara alcance (ES/EN/pt-BR) que o site não cobre" (13 jul; o site publicou `/es`, `/fr` e `/br`, #296–#302). **Candidatos a DONE:** redireccionamento por país (7 testes sem redireccionamento; falta IP europeu real) e Gemini `402` (3.ª semana ausente; falta confirmação de recarga automática).
+
+**Items novos:** 4: TECH/GEO P2 (59 de 234 URLs sem `lastmod`; `llms.txt` com 12 `/es` e 0 `/fr`/`/br`; absorve o item P3 das 4 legais `/en`), ENTITY P2 (reclamar o perfil no Business Hub do ChatGPT por DNS), STRATEGIC P3 (Messagency à frente em GD7; Reach AI em GD5), MEASUREMENT P3 (cron `ops-health` com timeout de 60 s). **Actualizados:** Search Console (2.ª semana sem números; API com `scope: generativeAi` desde 9 dez e GA4 desde 10 dez), `/radar/mes/2026-11` (2.ª semana fora do sitemap), Clutch/Sortlist (4.ª semana), `/radar` (2,30 MB → 662.649 B, alvo 500 KB), NAP (5.ª semana, agora em cinco línguas), Wikidata (ORCID e 10 DOIs do fundador como base), Gemini.
+
+**Mudanças materiais:**
+- Site: 41 deploys, 12 de produção `READY` (#290, #296–#306), 1 pré-visualização `ERROR` corrigida. Espanhol, francês e português do Brasil publicados com páginas legais e `hreflang` recíproco; assinatura do autor em todos os estudos e página `/autor/eduardo-mendonca` (`ProfilePage`, ORCID, 10 DOIs Zenodo). Sitemap 177 → 234; `llms.txt` 48.863 → 52.194 B; `/radar` 2.300.831 → 662.649 B; TTFB mediana 262 → 383 ms (edge `iad1`, cache HIT, dentro do ruído); HTML 175.033 → 179.687 B.
+- Erros: `destaque-ai` 0 grupos (2.ª semana); Tracker 5 → 2 (DataForSEO 14, `ops-health` 2); Supabase, `/api/brain/jobs`, Radar, Gemini, DeepSeek, Claude, Perplexity a 0.
+- Prompt-test (32 prompts + LR1, LR2 + E1, E2, proxy `WebSearch`, 08:10:06–08:10:44 UTC): 7/32 (22%), fixos 7/22 (32%), iguais a 7 dez. GD 5/8 (GD3, GD5, GD6, GD7, GD8), V 2/5 (V1, V5), GP 0/9 (11.ª semana), LR 0/2, rotativos 0/10 (GE1, GE6, DC3, DC4, DC6, FS3, FS7, LR4, PC3, PC4; 9 em PT-BR, 0 `.pt` em 175 ligações). 1.ª em GD3, GD5, GD6, GD8, V1, V5 (passa a Semantika em V1 e a AISO Hub em GD8); 2.ª em GD7 atrás da Messagency. Fonte sempre Clutch/Sortlist; nenhuma página própria em 36 pesquisas (22.ª semana). E2 reconhece a empresa (2.ª semana); E1 nada. Sem menção negativa ou alucinada; "consultora pequena" (V5) sem fonte e a especulação de E1 ("may be a Portuguese or Brazilian media or marketing product") registadas, protocolo de crise não accionado. Desambiguação: GD1 (geoespacial), GD2 (consultoria de IA geral), LR1 (auditoria financeira), LR2 (operador económico autorizado), V3 (outsourcing de software), V4 (sem consultor de GEO).
+- Mercado: API do Search Console com dados de IA (9 dez, alerta do fundador); métricas de IA no GA4 (10 dez); Quality Rater Guidelines (10 dez); Business Hub do ChatGPT com verificação por domínio; GPT-6.3 Astra (11 dez, não default); escrita paga na cache do Gemini 4 a partir de 12 jan 2027; estudo da Ahrefs sobre citações no ChatGPT (8 dez); spam update de dezembro concluído a 9 dez, core de dezembro ainda sem início confirmado.
+- models.md: verificação leve (7 dias desde 7 dez; Tier 1 lido directamente); nenhum default mudou.
+- Não verificável: PSI (`429`, 7.ª semana), Wikidata (`429`), Knowledge Panel, cartão de navegação do AI Mode, Business Hub, GBP, Bing Places, pai.pt, GSC, GA4, BWT.
+
+**Reconciliação playbooks:** sem edições.
+
+---
+
+### 2026-12-07: Vigésima execução (vs. 30 nov; décima terceira semana consecutiva sem hiato)
+
+**Score global:** 75,5/100 (76 arredondado). **Δ vs. 30 nov: +0,6.**
+
+| Categoria | Score | Δ |
+|---|---|---|
+| SEO Técnico | 91 | +1 |
+| Performance / CWV | 65 | 0 |
+| SEO On-Page | 95 | 0 |
+| Schema | 97 | +1 |
+| Imagens | 76 | 0 |
+| GEO técnica | 95 | 0 |
+| Conteúdo & topical authority | 99 | +1 |
+| Entidade | 81 | +1 |
+| Autoridade & PR | 56 | +1 |
+| Social | 37 | 0 |
+| E-E-A-T | 75 | +1 |
+| Medição | 39 | +1 |
+
+**Items movidos para DONE:** 2: TECH P1 "Radar com timeouts de 300 s no site e no Tracker" (30 nov; 0 timeouts em `/radar*` e `/api/public/radar*` em 7 dias, sem correcção identificada nos commits) e MEASUREMENT P1 "fan-out da auditoria semanal falha" (16 nov; ausente com uma auditoria a correr a 30 nov, critério cumprido). **Candidato a DONE:** Gemini `402` (2.ª semana ausente; o item onde vive só fecha quando o DataForSEO também parar).
+
+**Items novos:** 3: MEASUREMENT P1 (ler os relatórios novos do Search Console, cliques e quota em respostas de IA, 1 dez), TECH/GEO P2 (`/radar/mes/2026-11` fora do sitemap e do `llms.txt`; `/engenharia-de-perguntas` fora do `llms.txt`), CONTENT P2 (botão "Adicionar aos favoritos" da Google no blog e nos estudos, mais o artigo sobre os relatórios do Search Console). **Actualizados:** Clutch/Sortlist (3.ª semana; V5 usa "pouco histórico" contra a empresa; E2 cita "cerca de 10 membros" do Sortlist), concorrentes (Semantika à frente em V1 e V2), `/radar` (2,30 MB, igual; arquivo de novembro com o mesmo peso), DataForSEO (11 → 15), imprensa (+1: Briefing), lacunas PT-PT (PC1 em USD, PC2 via Zaask, DC5 sem comparação), NAP (4.ª semana), `lastmod` `/en` (2.ª semana), Periscopy (E1 0; E2 resolve pela primeira vez).
+
+**Mudanças materiais:**
+- Site: 3 deploys de produção `READY` (#293–#295, 6 dez), contra 30 na semana anterior; 3 pré-visualizações `ERROR` e 10 canceladas no ramo do estudo, nenhuma em produção. Estudo "Os invisíveis: o comércio local nas respostas da IA" (7 páginas, 20 cidades, `Dataset`/`DataDownload`, `/datasets`); Briefing em `/imprensa` (18 peças). Sitemap 170 → 177 (`lastmod` 6 dez); `llms.txt` 47.051 → 48.863 B; TTFB mediana 296 → 262 ms (edge `iad1`, cache HIT); HTML 174.999 → 175.033 B; `/radar` 2.300.831 B (igual).
+- Erros: `destaque-ai` 8 → 0 grupos; Tracker 6 → 5 (DataForSEO 15, Supabase `refresh_token_not_found` 2, `/api/brain/jobs` 1 timeout, 2 abortados no lote de 30 nov); Radar, fan-out, Gemini, DeepSeek, Claude, Perplexity a 0.
+- Prompt-test (32 prompts + LR1, LR2 + E1, E2, proxy `WebSearch`, 08:09:33–08:09:50 UTC): 7/32 (22%); fixos 7/22 (32%) contra 6/22. GD 4/8 (GD3, GD5, GD6, GD8; GD6 volta), V 3/5 (V1, V2, V5), GP 0/9 (10.ª semana), LR 0/2, rotativos 0/10 (GE2, GE4, GE5, DC2, DC5, FS1, FS2, FS4, PC1, PC2). Fonte sempre Clutch/Sortlist; nenhuma página própria em 36 pesquisas (21.ª semana). E2 encontra a empresa pela primeira vez. Sem menção negativa ou alucinada; reservas "pouco histórico" (GD3) e "pouco histórico para um processo de M&A" (V5), ambas verdadeiras. Protocolo de crise não accionado. Desambiguação: GD2 (consultoria de IA geral), GD7 (geoespacial), LR1 (geotecnia), LR2 (operador económico autorizado), V3 (outsourcing de software), V4 ("geolocalização").
+- Mercado: Search Console com cliques/CTR do AIO e AI Mode e grupos de consultas (1 dez, alerta do fundador); Favoritos da Google; cartão de navegação do AI Mode nas pesquisas por marca; `429` no `robots.txt` tratado como `5xx`; unidades do DMA no AIO/AI Mode no EEE; Sonnet 5 marcado "Legacy".
+- models.md: verificação leve (7 dias desde 30 nov; Tier 1 lido directamente, todas 200); nenhum default mudou.
+- Não verificável: PSI (429), Wikidata (limite de pedidos), Knowledge Panel, cartão de navegação do AI Mode, GBP, Bing Places, GSC, GA4, BWT.
+
+**Reconciliação playbooks:** sem edições.
+
+---
+
+### 2026-11-30: Décima nona execução (vs. 23 nov; décima segunda semana consecutiva sem hiato)
+
+**Score global:** 74,9/100 (75 arredondado). **Δ vs. 23 nov: +0,2.**
+
+| Categoria | Score | Δ |
+|---|---|---|
+| SEO Técnico | 90 | −1 |
+| Performance / CWV | 65 | 0 |
+| SEO On-Page | 95 | 0 |
+| Schema | 96 | +1 |
+| Imagens | 76 | 0 |
+| GEO técnica | 95 | 0 |
+| Conteúdo & topical authority | 98 | 0 |
+| Entidade | 80 | 0 |
+| Autoridade & PR | 55 | +2 |
+| Social | 37 | 0 |
+| E-E-A-T | 74 | +1 |
+| Medição | 38 | 0 |
+
+**Items movidos para DONE:** 1: TECH "4 builds de produção em ERROR em 20" (16 nov; 0 `ERROR` em 30 deploys de 23 a 29 nov, depois de 6 em 34). **Candidatos a DONE:** Gemini `402` (ausente da janela 23 a 30 nov; não se fecha sem confirmação de recarga automática, pelo historial de fechos prematuros).
+
+**Items novos:** 4: TECH P1 (Radar com timeouts de 300 s no site e no Tracker: 18 + 12 + 8 erros em `destaque-ai`, 66 timeouts e 23 utilizadores em `/api/public/radar`), TECH P3 (4 páginas legais `/en` sem `lastmod` no sitemap), TECH P3 (redireccionamento por país: excluir robôs antes de publicar es/fr/br), CONTENT P2 (peça PT-PT sobre a doc da Google de 24 nov: como o AIO e o AI Mode escolhem links; Google-Extended). **Actualizados:** `/radar` 1,31 → 2,30 MB (sobe a P2); Clutch/Sortlist (GD5 já diz "sem avaliações"); Wikidata (verificado: sem item); imprensa (+4 peças); concorrentes (AISO Hub à frente em GD8); fan-out (1 ocorrência, sem `Invalid body`); DataForSEO (46 → 11); NAP (3.ª semana).
+
+**Mudanças materiais:**
+- Site: 30 deploys `READY` (#261–#291), 0 `ERROR`. Inglês reescrito em 5 lotes com trava no build; erros factuais corrigidos nas duas línguas; páginas legais EN; estrutura de cinco línguas e redireccionamento por país (não observado dos EUA nem com Googlebot); `Organization.logo` quadrado; Radar só mensal com arquivo `/radar/mes/2026-10`; `/imprensa` 13 → 17 peças. Sitemap 165 → 170 (`lastmod` 28 nov; 4 URLs sem `lastmod`); `llms.txt` 46.753 → 47.051 B; TTFB mediana 551 → 296 ms (edge `iad1`, cache HIT); HTML 170.090 → 174.999 B; `/radar` 1.309.400 → 2.300.831 B.
+- Erros: `destaque-ai` 0 → 8 grupos (Radar: 18 timeouts de 300 s, 23 a 25 nov; leituras falhadas com fallback para cache, incluindo o `llms.txt`); Tracker 7 → 6 grupos (`/api/public/radar` 66 timeouts, 23 utilizadores; DataForSEO 11; Claude 4 timeouts; Perplexity 3 `429`; fan-out 1; Gemini 0).
+- Prompt-test (32 prompts + LR1, LR2 + entidade + imprensa, proxy `WebSearch`, 08:10:15–08:10:37 UTC): 6/32 (19%); fixos 6/22 (27%) contra 8/22. GD 3/8 (GD3, GD5, GD8; saem GD1, GD6, GD7), V 3/5 (V1, V2, V5; V2 volta), GP 0/9, LR 0/2, rotativos 0/10 (DC1, GE1, GE3, DC3, LR3, LR4, FS5, FS6, FS7, PC4). Fonte sempre Clutch/Sortlist; nenhuma página própria em 36 pesquisas. Sem menção negativa ou alucinada ("fundada em 2025" correcto); reservas "histórico curto" (GD3) e "sem avaliações" no Sortlist (GD5). Protocolo de crise não accionado. Desambiguação: GD6, GD7 (geoespacial), V4 (geotecnia), LR1 (auditoria financeira), LR2 (AEO alfandegário), GE3 (auditoria de sistemas de IA), E2 ("Destaques" do Google Notícias). DC1 (branded contra AppLabx): nada encontrado sobre nenhuma das duas.
+- Entidade: Wikidata respondeu (primeira vez desde 2 nov): zero itens para "destaque.ai" e "Periscopy".
+- Mercado: core update de novembro concluído a 24 nov; dezembro pré-anunciado sem data; doc da Google sobre atribuição no AIO/AI Mode e Google-Extended (24 nov); Salesforce Palmata; Ahrefs França −24,4% de CTR com AIO.
+- models.md: refresh feito (10 dias desde 20 nov), leitura directa das fontes Tier 1; nenhum default mudou.
+- Não verificável: PSI (429), Knowledge Panel, GBP, Bing Places, GSC, GA4, BWT.
+
+**Reconciliação playbooks:** sem edições.
+
+---
+
+### 2026-11-23: Décima oitava execução (vs. 16 nov; décima primeira semana consecutiva sem hiato)
+
+**Score global:** 74,7/100 (75 arredondado). **Δ vs. 16 nov: +0,5.**
+
+| Categoria | Score | Δ |
+|---|---|---|
+| SEO Técnico | 91 | +1 |
+| Performance / CWV | 65 | 0 |
+| SEO On-Page | 95 | 0 |
+| Schema | 95 | +1 |
+| Imagens | 76 | 0 |
+| GEO técnica | 95 | +1 |
+| Conteúdo & topical authority | 98 | 0 |
+| Entidade | 80 | 0 |
+| Autoridade & PR | 53 | +1 |
+| Social | 37 | 0 |
+| E-E-A-T | 73 | 0 |
+| Medição | 38 | +2 |
+
+**Items movidos para DONE:** 2: MEASUREMENT "Tracker mede `gemini-3.5-flash`" (16 nov; linha `gemini` passou a `gemini-4-hydrogen` a 17 nov, #200 do repo do skill) e TECH/GEO "/radar fora do sitemap e do llms.txt" (19 out; 17 URLs do Radar no sitemap e `/radar` no `llms.txt`, #249 e #257). **Candidatos a DONE:** fan-out da auditoria semanal e DeepSeek, ambos ausentes da janela.
+
+**Items novos:** 3: STRATEGIC P1 (Clutch e Sortlist ainda descrevem "consultora de GEO", não a agência de 10 nov), CONTENT/STRATEGIC P2 (anúncios nos AI Overviews do Bing abertos em Portugal: artigo e verificação), TECH P3 (`/en/radar` 404 e `/radar` com 1,31 MB). **Actualizados:** Gemini sem saldo (agora no Hydrogen, 42 a 20 nov), DataForSEO (248 → 46), builds `ERROR` (+2), imprensa (3 peças verificadas na origem), NAP, GD4 (3.ª semana).
+
+**Mudanças materiais:**
+- Site: 12 deploys `READY` (#249–#260) e 2 `ERROR` repetidos. Radar no sitemap e no `llms.txt`; `FAQPage` só com o visível; `og:image:alt`; `lastmod` em todo o sitemap; fontes próprias; menu "Por cidade"; blog EN com slugs ingleses e `308`; "doze motores"; `/index.md` no header `Link`. Sitemap 148 → 165 (`lastmod` 19 nov); `llms.txt` 43.236 → 46.753 B; TTFB mediana 395 → 551 ms (edge `iad1`, cache HIT); HTML 159.294 → 170.090 B; `/radar` 1.072.517 → 1.309.400 B.
+- Prompt-test (32 prompts + LR1, LR2 + entidade + imprensa, proxy `WebSearch`, 08:10–08:11 UTC): 8/32 (25%); fixos 8/22 (36%) contra 7/22. GD 6/8 (GD1 entra pela primeira vez, 3.º; GD6 e GD7 voltam), V 2/5 (V2 e V3 saem), GP 0/9, LR 0/2, rotativos 0/10 (GE2, GE4, GE6, DC2, DC4, DC6, FS2, FS3, PC1, PC3). Fonte sempre Clutch/Sortlist; nenhuma página própria em 36 pesquisas; FS3 não cita `/blog/relatorio-ai-performance-bing`. Sem menção negativa ou alucinada (os números do barómetro e do estudo SaaS citados em GD8 estão certos); reservas "empresa recente" (GD3) e "profissionais independentes" (GD6). Protocolo de crise não accionado. Desambiguação: LR1 (auditoria financeira), LR2 (AEO alfandegário), GD2 (consultoria de IA em geral), E2 ("Destaques" do Google Notícias).
+- Medição: Tracker 41 → 7 grupos; Gemini `402` no Hydrogen 42; DataForSEO 46; timeouts 300 s 24; DeepSeek, fan-out, Mistral, Perplexity e Claude 0.
+- Autoridade: Marketeer (2 set, 24 set) e Rádio Comercial verificadas na origem.
+- Mercado: anúncios nos AI Overviews do Bing em todos os mercados excepto a China (19 nov); `Meta-WebIndexer` e `Amzn-SearchBot` documentados (cobertos pelo `*` do `robots.txt`); core update a fechar ~24 nov.
+- models.md: sem refresh (última entrada 20 nov); nenhum default dos cinco motores obrigatórios mudou.
+- Não verificável: PSI (429), Wikidata (limite de pedidos), Knowledge Panel, GBP, Bing Places, GSC, GA4, BWT.
+
+**Reconciliação playbooks:** sem edições.
+
+---
+
+### 2026-11-16: Décima sétima execução (vs. 9 nov; décima semana consecutiva sem hiato)
+
+**Score global:** 74,2/100 (74 arredondado). **Δ vs. 9 nov: +0,4.**
+
+| Categoria | Score | Δ |
+|---|---|---|
+| SEO Técnico | 90 | +1 |
+| Performance / CWV | 65 | 0 |
+| SEO On-Page | 95 | 0 |
+| Schema | 94 | +2 |
+| Imagens | 76 | 0 |
+| GEO técnica | 94 | +1 |
+| Conteúdo & topical authority | 98 | +1 |
+| Entidade | 80 | +1 |
+| Autoridade & PR | 52 | 0 |
+| Social | 37 | 0 |
+| E-E-A-T | 73 | +2 |
+| Medição | 36 | −4 |
+
+**Items movidos para DONE:** 2, ambos fechados por decisão do fundador de 10 nov (destaque.ai é a agência, o Periscopy é o software; #237, #238): ENTITY/STRATEGIC "convergência da descrição de entidade: consultoria, não software" (24 ago) e CONTENT "meta description de /sobre não reforça empresa de software" (7 set). **Candidatos que caíram:** Gemini (`402` a 10 nov) e DeepSeek (`429` por saldo a 14 nov) voltam a falhar; o item de 26 out continua aberto.
+
+**Items novos:** 4: MEASUREMENT P1 (fan-out da auditoria semanal do Tracker falha: "9 de 9 lotes, Invalid body" e timeouts de 240 s, 11 a 16 nov), MEASUREMENT P1 (o Tracker mede `gemini-3.5-flash`; o AI Mode corre Gemini 4 Hydrogen desde 12 nov; decisão do fundador com prazo hoje), ENTITY P2 (NAP: "sedes em Lisboa e no Porto" no texto e no `llms.txt`, só Lisboa no JSON-LD), TECH P3 (4 builds de produção em `ERROR` em 20, todos repetidos com sucesso). **Actualizados:** conteúdo fintech (V4/LR3) e Bing AI Performance (FS3) publicados, por medir; `/radar` fora do sitemap (5.ª semana); DataForSEO/SerpApi (4.ª semana).
+
+**Mudanças materiais:**
+- Site: 16 deploys `READY` (#233–#248) e 4 `ERROR` repetidos. Reposicionamento "Tech Marketing Agency"; título "Agência SEO e de visibilidade no ChatGPT · destaque.ai"; `/agencia-geo` `301` → `/consultoria-geo-portugal`; 5 páginas novas com `Article` e autor `#fundador`; estudo Black Friday com `Dataset`. Sitemap 136 → 148 (`lastmod` 13 nov); `llms.txt` 38.023 → 43.236 B; TTFB mediana 215 → 395 ms (duas corridas frias, edge `iad1`); HTML 153.349 → 159.294 B.
+- Prompt-test (32 prompts + LR1, LR2 + entidade + imprensa, proxy `WebSearch`, 08:11 UTC): 7/32 (22%); fixos 7/22 (32%) contra 8/22. GD 4/8 (GD4 volta; GD6 e GD7 saem), V 3/5 (V3 entra; V1 passa a só ligação), GP 0/9, LR 0/2, rotativos 0/10 (GE1, GE3, GE5, DC3, DC5, FS1, FS4, FS7, PC2, PC4). Fonte sempre Clutch/Sortlist; nenhuma página própria em 36 pesquisas. Sem menção negativa ou alucinada; reservas "é recente" e "consultoria pequena". Protocolo de crise não accionado. Desambiguação: "GEO" lido como geografia (GD6, V4, LR1) e "AEO" como alfândega (LR2).
+- Medição: Gemini `402` 24, DeepSeek `429` por saldo ~30 grupos, DataForSEO 248 (última hoje 07:15 UTC), fan-out semanal 6; Mistral 0 (85 a 9 nov).
+- Mercado: Gemini 4 Hydrogen default do AI Mode (12 nov); core update de novembro em curso (10 a ~24 nov), o que contamina qualquer leitura de efeito esta semana e a próxima.
+- models.md: sem refresh (entradas de 13 e 16 nov).
+- Não verificável: PSI (429), Wikidata para destaque.ai (limite de pedidos; Periscopy sem item), Knowledge Panel, GBP, Bing Places, GSC, GA4, BWT.
+
+**Reconciliação playbooks:** sem edições.
+
+---
+
 ### 2026-11-09: Décima sexta execução (vs. 2 nov; nona semana consecutiva sem hiato)
 
 **Score global:** 73,8/100 (74 arredondado). **Δ vs. 2 nov: +0,3.**

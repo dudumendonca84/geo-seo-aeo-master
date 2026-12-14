@@ -33,6 +33,122 @@ Princípio SINAL: **não inventar `+X% em Y semanas` sem fonte.** Se a relação
 
 Formato da ação: sítio nomeado + evidência de porquê esse sítio (quantas respostas da malha ele alimentou, em que motores) + o que publicar lá. Ação off-site sem sítio nomeado é rascunho, não entra em narrativa nem em relatório.
 
+## Regra da prova: cada ação traz a sua prova e o seu ativo
+
+Founder, 20 Nov 2026, sobre três cartões que saíram do ecrã das
+oportunidades de negócio por serem plano: *"precisamos de coisas assim no
+plano, evolua a skill do plano também"*. O que os fazia bons era a prova
+medida e o sítio exato. E, no mesmo dia, o aviso: *"cuidado com essas
+regras muito restritas"*. Por isso a regra pede prova a todas as ações,
+mas a prova depende do tipo de ação, porque o SINAL tem oito dimensões e
+só algumas se medem numa pergunta.
+
+Cada ação do plano que é trabalho do cliente (`audience: client`) traz duas
+coisas:
+
+1. **A prova, do tipo que lhe corresponde**, no `rationale`:
+
+| Dimensão da ação | A prova |
+|---|---|
+| Ancorada numa pergunta (conteúdo, posicionamento, qualquer ação com `prompt`) | a pergunta medida, a contagem do pedido («nomeia a marca em 3 de 15 respostas, recomenda-a em 1») e quem ganha em vez dela, ou que ninguém ganha |
+| Técnica (site) | o achado do scan: a página, a verificação e a data (as do scan levam `check_key`) |
+| Entidade | a lacuna verificada, com a data: sem QID no Wikidata, `sameAs` com N perfis, sem Knowledge Panel |
+| Autoridade e PR | os órgãos, podcasts ou listas que a IA cita nesta categoria (em quantas respostas) ou que já cobriram os concorrentes, e o que já publicaram sobre a marca (`press_coverage`) |
+| Social e comunidade | o canal ou o fórum citado nas respostas, com a contagem |
+| Autoridade no site | a página verificada sem autor, sem credenciais ou sem caso com resultados |
+| Medição | a integração em falta (Search Console não ligado, GA4 sem canal de IA, Bing Webmaster Tools) |
+
+   Um número de fora do Tracker leva a fonte e a data, em qualquer dimensão.
+
+2. **Um ativo exato, um por ação**: o endereço da página a escrever ou a
+   mudar (`/blog/visibilidade-ia-startup-series-a`), o órgão ou o programa
+   com nome (a Lusa, o ECO), o perfil com a plataforma (a Clutch, a
+   Sortlist), o item do Wikidata, a integração. Duas peças são duas ações.
+
+**O que fica proibido é só a ação sem prova e sem ativo**: «publicar
+conteúdo», «melhorar o SEO», «apostar em PR», «reforçar as redes sociais»,
+«otimizar o site», «criar autoridade». Essa não entra, e uma aberta assim
+sai na revalidação (`drop` com `ja_nao_se_aplica` e o motivo). Uma ação
+com uma das duas coisas e sem a outra não sai: reescreve-se na revalidação
+seguinte (`rewrite`) com o que falta, e uma que junta duas peças
+independentes divide-se em duas. Uma ação técnica não precisa de pergunta
+medida, e uma ação de entidade também não; precisam do achado que as
+justifica.
+
+Medido a 20 Nov 2026 nas 48 ações abertas de três clientes: 37 cumprem a
+regra, 9 ficam para reescrever (8 de um cliente de saúde, escritas em
+julho, com a prova certa e a peça vaga, e uma que junta dois órgãos de
+imprensa), e 2 saem, ambas do mesmo cliente de saúde, por não terem número
+nem peça.
+
+### Uma nota baixa na Saúde do site é prova
+
+Founder, 20 Nov 2026: *"se o SEO for baixo no estudo do site, deveria
+[entrar], não?"*. Deve. Uma nota técnica ou AEO baixa na Saúde do site é
+prova para ações de SEO técnico e de AEO, e essas ações entram no plano.
+A nota, sozinha, não é a ação: a ação nomeia as correções concretas que o
+scan encontrou (que verificações falham, em quantas páginas, com exemplos),
+uma correção por ação, por ordem de impacto (as verificações de impacto
+alto primeiro, e dentro delas as que tocam mais páginas que respondem a
+perguntas medidas).
+
+- Não é ação: «melhorar o SEO do site», «subir a nota técnica».
+- É ação: «Corrigir as 120 meta descriptions em falta (scan de [data]), a
+  começar por /servicos», com a verificação (`check_key`), o número de
+  páginas e as três primeiras a corrigir.
+
+Um defeito do modelo de página é uma ação só, não uma por página (§ 1c).
+
+### Três ações que cumprem a regra
+
+Saíram dos cartões da destaque.ai de 16 Nov 2026 que o ecrã das
+oportunidades de negócio devolveu ao plano. Cada cartão tinha várias
+ações juntas; no plano, cada ativo é uma ação.
+
+- **Conteúdo, ancorada numa pergunta.** Escrever
+  `/blog/visibilidade-ia-startup-series-a` com a resposta direta e o nome
+  da marca na primeira frase. Prova: em «Como melhoro a visibilidade em IA
+  de uma startup Series A em Portugal?» a IA nomeia a destaque.ai em 1 de
+  15 respostas e não recomenda ninguém.
+- **Autoridade e PR.** Mandar o próximo estudo à Lusa com uma semana de
+  antecedência. Prova: a peça da Lusa sobre o estudo anterior saiu em seis
+  meios a 22 e 23 de outubro de 2026, e em «Que consultora de GEO em
+  Portugal tem casos de sucesso comprovados?» a IA nomeia a destaque.ai em
+  7 de 15 respostas e recomenda-a em 3.
+- **Social e terceiros.** Pedir a clientes reais avaliações escritas no
+  perfil da destaque.ai na Clutch. Prova: em «Qual a melhor agência GEO em
+  Portugal?» a IA nomeia-a em 3 de 15 respostas e recomenda-a em 1; 45%
+  dos compradores dizem que a citação de um site de avaliações é o sinal
+  que mais confiança lhes dá numa resposta de IA (G2, março de 2026,
+  amostra global: direcional). A Sortlist é outra ação.
+
+## O que chega das oportunidades de negócio (`context.do_negocio`)
+
+A task `business_opportunities` devolve em `para_o_plano` o que tem prova
+e ações concretas mas não é oportunidade de negócio
+(`business_opportunities.md` § 3). O Tracker entrega-o ao
+`generate_opportunities` seguinte do mesmo cliente, em `context.do_negocio`,
+cada entrada com um `id`. **Nada do que chega se perde em silêncio.** Cada
+entrada sai deste plano numa de três formas, e o plano diz qual em
+`do_negocio` (uma linha por `id`):
+
+- `acao`: vira uma ou mais ações novas, com a prova e o ativo que trazia
+  (passando pela regra da prova acima), e cada ação nova leva o `id` em
+  `de_negocio`;
+- `coberta`: uma ação aberta já faz o mesmo; o campo `accao` leva o id
+  dessa ação do plano, e acrescenta-se ao `why` dela a prova que chegou, se
+  for nova;
+- `descartada`: já não se aplica (a medição mudou, o ativo já existe), com
+  o motivo numa frase em `motivo`.
+
+```json
+"do_negocio": [
+  { "id": "id da passagem", "destino": "acao" },
+  { "id": "id da passagem", "destino": "coberta", "accao": "id da ação aberta" },
+  { "id": "id da passagem", "destino": "descartada", "motivo": "a frase" }
+]
+```
+
 ---
 
 ## Regra de verificação: o endereço que serve, e o que já lá está
@@ -357,7 +473,8 @@ respostas" no porquê.
 
 **Devolve um veredicto por cada uma**, no campo `revalidations`, ao lado
 dos `items`. Não é opcional: desde 2 Out 2026 o servidor **recusa o
-pedido inteiro** se faltar o veredicto de uma aberta sem `check_key`, e
+pedido inteiro** se faltar o veredicto de uma aberta sem `check_key`, ou
+de uma aberta com `check_key` que chegue com `rever_texto: true`, e
 devolve os ids em falta. Nesse dia a corrida criou uma ação nova e não
 revalidou nenhuma das 16 abertas. Não ter nada a mudar é `keep`:
 
@@ -401,10 +518,23 @@ Oito regras duras:
 - **Duas abertas que respondem à mesma pergunta são uma.** Fica a mais
   completa (a que tem a peça preparada mais útil); a outra é `drop`, com o
   `why` a dizer qual fica.
-- **As que trazem `check_key` já foram revalidadas em código** antes de
-  este pedido existir: o scan corre, o check passa, a ação fecha-se
-  sozinha. Se uma delas chega aqui, é porque o facto continua verdadeiro.
-  Não a feches por teres outra opinião sobre o check.
+- **As que trazem `check_key` fecham-se em código quando o check passa**:
+  o scan corre, o check passa, a ação sai sozinha. Se uma delas chega
+  aqui, o check continua a falhar, e não a feches por teres outra opinião
+  sobre ele. **Mas o texto não se revalida sozinho.** Quando chega com
+  `rever_texto: true`, o detalhe do check no último scan
+  (`detalhe_de_hoje`) já não é aquele sobre o qual o texto foi escrito
+  (`detalhe_visto`, nulo nas ações anteriores a 2 Dez 2026). Devolve
+  `rewrite` com o número, as páginas e a data de hoje em todos os campos
+  que diziam os antigos; `keep` só quando o texto não cita nada do que
+  mudou (um `keep` não escreve texto, mesmo que traga campos). O
+  progresso («desceu de 20 de 65 para 10 de 65») vai no `why`, não no
+  `rationale`: o `rationale` diz o estado de hoje. O servidor recusa um
+  `keep` ou `rewrite` que deixe no texto um par «N de M» ou um caminho do
+  detalhe antigo que o de hoje já não diz. A 2 Dez 2026 a ação de um
+  cliente bancário dizia «20 de 65 páginas fora do sitemap, a começar por
+  /cartoes-credito e /planos» com o scan a dar 10 de 65 e as duas páginas
+  já no sitemap.
 - **O `id` é o que veio.** Um id que não esteja na lista é recusado.
 
 ### 2d. Antes de mandar publicar, vê o que o site já tem
@@ -617,6 +747,115 @@ sozinha. Por isso:
   O servidor recusa um `drop` sem um destes.
 - **Não ser prioritária hoje não é motivo**: a ordem muda com a medição,
   e uma ação tirada perde-se, que é o contrário do que se quer.
+
+### A ordem de ataque: o que vem primeiro
+
+Founder, 15 Nov 2026, ao ler o relatório da Lusíadas Saúde. O capítulo 09
+mostra as seis primeiras ações do plano, e é por elas que um diretor julga
+o resto. Três regras de ordem, todas sem tirar nada do plano:
+
+1. **Um facto errado sobre a marca é a primeira ação.** Quando a IA afirma
+   o que não é verdade sobre a marca (uma morada errada, a unidade dada como
+   de outro grupo, uma unidade que não existe, o nome legal no lugar da
+   marca que o cliente procura), a correção abre o plano. Não é só
+   visibilidade: é um cliente na morada errada e a reputação da marca dita
+   ao contrário. A ação diz os erros com o motor que os disse e corrige-se
+   na identidade (`entity`): o JSON-LD da organização na página inicial com
+   moradas, unidades e marcas, o item Wikidata completo e ligado ao site, e
+   as fichas do Google de cada unidade com a mesma informação.
+2. **A média das fichas do Google abaixo de 4,0 entra no plano**, pelo
+   padrão «Negócio local com rating Google < 4,0» desta página. Um número
+   que o relatório mostra e que nenhuma ação trata é um número que o
+   diretor pergunta porque ficou ali.
+3. **Uma ação de efeito perto de zero não está entre as seis primeiras.** O
+   `llms.txt` é o exemplo: o padrão diz «near-zero em citation direta».
+   Fica no plano, mais abaixo (nada sai por prioridade); e o porquê de uma
+   ação nas primeiras nunca diz que ela tem efeito pequeno, porque isso
+   enfraquece a lista inteira.
+
+### O plano lê-se de fio a pavio: oito regras de coerência
+
+Founder, 13 Nov 2026, depois de ler o plano da própria destaque.ai (31
+ações) ao lado de uma auditoria de SEO feita no mesmo dia. Cada ação, lida
+sozinha, estava certa. Lido inteiro, o plano contradizia-se, e é inteiro
+que o cliente o lê.
+
+1. **Um número, uma semana.** O título e o porquê de uma ação são
+   revalidados todas as semanas; a peça preparada fica com os números do
+   dia em que foi escrita. O plano de 13 Nov dizia «0 de 14» no título e
+   «0 de 13» na peça, «escolhida em 5» no título e «em 1» na peça, «seis
+   motores» no texto e cinco na lista. Num `rewrite` que mude um número,
+   **reescreve a peça no mesmo veredicto** (`deliverable`), ou tira da peça
+   os números que já não valem. O servidor recusa o `rewrite` que muda os
+   pares «N de M» do título e deixa o porquê ou a peça com os antigos. A peça abre com a semana da medição, e é a
+   mesma semana do título.
+
+2. **Uma base pequena diz-se, e não se lê como tendência.** Com menos de
+   dez respostas no denominador, o número vai com a palavra «direcional» e
+   a ação não nasce só dele. Uma diferença de uma ou duas respostas entre
+   duas semanas, com uma recolha por semana, é acaso: não se escreve
+   «subiu» nem «desceu» (de 7 para 8 citações em 25 respostas não é
+   subida). É a regra do efeito («amostra pequena é amostra pequena»)
+   aplicada ao título.
+
+3. **O posicionamento é da marca, não se deduz.** A frase que diz o que a
+   marca é («agência de SEO e de visibilidade em IA», «software de…») vem
+   dos factos declarados da marca e é a mesma em todas as peças: perfis,
+   emails, páginas. Se a marca não a declarou, a primeira ação do plano é
+   decidi-la («falta decidir»), e nenhuma peça inventa uma. Uma ação que
+   pede o contrário do posicionamento (inscrever num diretório de agências
+   de SEO uma marca cuja frase diz que não faz SEO) não entra como ação:
+   entra como a decisão que falta, uma vez, com as ações que dependem dela
+   listadas.
+
+   No pedido do plano, a frase chega em
+   `context.o_que_a_marca_declara.descricao_oficial` (a descrição da ficha
+   da marca, escrita pela marca nas Definições). Quando existe, usa-se tal
+   como está, sem a resumir nem trocar por outra. Quando é `null`, as peças
+   usam só o nome da marca e o plano traz a ação de a declarar.
+   `factos` é o resto da ficha, e nenhuma peça os contradiz.
+
+4. **Duas ações não se desfazem uma à outra.** Antes de fechar o plano,
+   lê as ações duas a duas dentro do mesmo assunto. «Para quem não somos a
+   escolha certa» não pode excluir o serviço que outra ação manda vender.
+   Onde chocam, fica a que a medição sustenta e a outra é reescrita ou sai
+   com `motivo: coberta`.
+
+5. **Um defeito da nossa recolha não é uma ação do cliente.** Fontes
+   gravadas com o endereço de um aviso de cookies, um motor medido sem
+   país, uma semana incompleta: é trabalho nosso, vai para a operação e
+   nunca para o plano que o cliente lê. Se o defeito mexe num número do
+   plano, a ação diz que motor ficou de fora e porquê, numa frase.
+
+6. **Não se nega uma ligação na página da marca.** Escrever «a marca X não
+   tem ligação a Y» põe os dois nomes na mesma frase, e é essa co-ocorrência
+   que o motor aprende. Quando um motor confunde a marca com outra
+   entidade, corrige-se pelo que a marca É (a mesma frase de identidade em
+   todo o lado, `sameAs`, o título certo), nunca nomeando a outra.
+
+7. **Numa comparação, entram os nomes da pergunta medida.** A página que
+   responde a «qual a diferença entre A, B e C» compara A, B e C com a
+   marca. Acrescentar concorrentes diretos do mesmo mercado que a pergunta
+   não nomeia é dar-lhes presença numa página nossa: só entram quando há
+   uma pergunta medida que os nomeia, e a ação diz qual.
+
+8. **Uma ação só refere outra que existe, e uma ação sem medição diz que
+   não a tem.** Uma peça que manda ver «a ação já aberta sobre…» usa o
+   título de uma ação aberta no `existing_plan`; se ela fechou ou saiu, a
+   referência sai. E uma ação que chegou sem medição (pedida ao agente, por
+   exemplo) leva a medição da pergunta de onde nasceu, ou a frase «sem
+   medição própria», em vez de um título solto.
+
+**O Google também é evidência.** O plano mede o que os motores de IA
+respondem. Quando a marca tem o Search Console ligado, as pesquisas com
+impressões, os cliques e a posição entram no porquê das ações de conteúdo
+e de posicionamento ao lado das respostas de IA: uma página que os motores
+leem e que no Google tem impressões e zero cliques pede título e descrição
+antes de pedir texto novo. Sem esses dados no pedido, a ação diz «sem dados
+do Google», e não conclui nada sobre a procura. No pedido do plano chegam em
+`context.google`: a janela, as impressões, os cliques e as pesquisas mais
+vistas, com a posição. `null` quer dizer que o Search Console não está
+ligado, e ligá-lo é uma ação de medição.
 
 ### Como se vê que a ação está feita: `verifica`
 
@@ -1879,6 +2118,50 @@ ninguém executa, e o plano da semana já existe ao lado.
   faz ocupa um lugar na campanha e desaparece quando alguém a marca como
   feita, sem nada ter acontecido.
 
+## De uma oportunidade de negócio a ações
+
+Consumido pela task `plan_business_opportunity` do Tracker (12 Nov 2026).
+O cliente aceitou uma oportunidade de negócio no ecrã «Oportunidades de
+negócio» (`business_opportunities.md` § 7), e a task pede as ações que a
+fazem acontecer. Escrevem-se nas mesmas `opportunities` do plano, com a
+mesma forma do `plan_value_prop`, e vale tudo o que está na secção da
+campanha acima (regras 1 a 6 e o que NÃO é uma ação).
+
+O contexto traz o cartão aceite (o porquê, os números, o que fazer, a caixa
+da IA), a medição das perguntas que ele toca (os domínios que cada motor
+citou e o que foi procurar), a proposta de valor que serve quando serve
+uma, e o plano que já existe.
+
+**1. Parte do "o que fazer" do cartão.** Cada passo do cartão é o rascunho
+de uma ação; a ação acrescenta-lhe o sítio, as palavras do comprador e o
+número que a medição dá. Um passo que o plano já tem não se repete: diz-se
+no `why` da ação que o completa.
+
+**2. Proposta de valor ainda não publicada: a primeira ação é publicá-la**
+(decisão do founder a 12 Nov 2026, opção A: *"quero o mais simples ao
+cliente"*). Quando o contexto traz a proposta com `prova: null`, a ação
+mais alta do plano é escrever a página onde a afirmação fica publicada,
+e as que dependem dela levam no `blocked_on` a frase do que falta. É a
+regra 1 da campanha aplicada aqui. Nunca se propõe pedir a um motor que
+afirme o que não está publicado.
+
+**3. Entre duas e seis ações.** Uma oportunidade é mais estreita do que uma
+campanha; mais do que seis é o plano inteiro outra vez.
+
+**4. Cada ação diz o que muda na medição**, com o número de uma das
+perguntas ligadas, para a semana seguinte saber se serviu. Sem pergunta
+ligada, a primeira ação pode ser medir uma pergunta sobre o tema, com o
+texto proposto.
+
+**5. A decisão de negócio do cartão não é uma ação do plano** (20 Nov 2026,
+com a revisão de `business_opportunities.md`). Desde essa data, as ações de um
+cartão são comerciais (a oferta para o grupo, o preço, a língua de
+atendimento, a parceria, a prospeção). A decisão de lançar a oferta é do
+cliente e não se escreve como ação. As ações do plano levam a decisão à
+resposta da IA, para o grupo de clientes que o cartão nomeia; quando a
+decisão ainda não foi tomada (uma `oferta` nova por lançar), as que
+dependem dela levam no `blocked_on` a decisão que falta.
+
 ## A proposta foi dita?
 
 Consumido pelo juízo por resposta do Tracker (migração 0132, 21 Set 2026).
@@ -1942,4 +2225,4 @@ Cada update adiciona entry em `methodology-changelog.md` se mudar padrões exist
 
 ---
 
-Last refresh: 21 Set 2026 (duas secções novas: a campanha de uma proposta de valor, consumida pela task `plan_value_prop`, e o critério do que conta como a proposta DITA, consumido pelo juízo por resposta). Anterior: 7 Set 2026 (a jornada de pesquisa).
+Last refresh: 20 Nov 2026 (rascunho: regra da prova, por tipo de ação, com um ativo por ação; o que chega das oportunidades de negócio em `context.do_negocio`; regra 5 de "De uma oportunidade de negócio a ações", a decisão de negócio do cartão não é uma ação do plano). Anterior: 12 Nov 2026 (secção nova: de uma oportunidade de negócio a ações, consumida pela task `plan_business_opportunity`). Anterior: 21 Set 2026 (duas secções novas: a campanha de uma proposta de valor, consumida pela task `plan_value_prop`, e o critério do que conta como a proposta DITA, consumido pelo juízo por resposta). Anterior: 7 Set 2026 (a jornada de pesquisa).

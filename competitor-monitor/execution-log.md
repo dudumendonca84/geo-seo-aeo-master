@@ -187,3 +187,35 @@ Uma linha por execução semanal: data, dimensões cobertas, candidatos descober
 - Anomalias: (1) ChatGPT, Gemini, Grok não verificados — SoV apenas /5 (Claude). (2) Salto de destaque.ai de 1/5 para 5/5 coincide com recolha bem menos ruidosa (Prompts 1, 3 e 5 devolveram entidades PT, ao contrário das 4 semanas anteriores); não é prova de ganho real, ler com cuidado. (3) Pricing não reverificado; sem alterações novas além de DevCommX/revaliQ vistos nos resultados.
 - Engines (Dimensão 1): chatgpt ✗ (sem acesso) · claude ✓ (web search) · gemini ✗ (sem acesso) · grok ✗ (sem acesso)
 - Report: competitor-monitor/reports/2026-11-10.md
+
+## 2026-11-17
+- Dimensões cobertas: D0 (descoberta), D1 (5 prompts fixos, Claude augmented /5), D2, D3, D4.
+- Candidatos descobertos: TEAM LEWIS Portugal (adjacent_consultancy) adicionado. Rejeitados: Percepto Digital (sediada em Telavive, sem operação PT), Republica45 (só artigo de mercado, sem serviço GEO encontrado — fecha o "não avaliado" de 11-10), LLM Pulse (ferramenta, localização PT não confirmada). Mantêm-se fora: Claneo, DevCommX, AppLabx. Mercado passa a 27 concorrentes rastreados.
+- SoV history: 4 linhas adicionadas (destaque.ai 4/5, AISO Hub 2/5, Marketing Gabriel 2/5, Bluesoft 2/5)
+- Anomalias: (1) ChatGPT, Gemini, Grok não verificados — SoV apenas /5 (Claude). (2) Prompt 1 voltou a ruído de homónimos (geologia, informação geográfica); só Claneo citada. (3) Pesquisa por LLMscope (Helder Mesquita) sem resultados — não confirma nem desmente o produto registado em 09-22. (4) Preço 3HASH €150–€900 lido num artigo de blog via resultado de pesquisa; data do artigo não confirmada, registado como primeira observação do tecto, não como mudança de preço.
+- Engines (Dimensão 1): chatgpt ✗ (sem acesso) · claude ✓ (web search) · gemini ✗ (sem acesso) · grok ✗ (sem acesso)
+- Report: competitor-monitor/reports/2026-11-17.md
+
+## 2026-11-24
+- Dimensões cobertas: D0 (descoberta), D1 (5 prompts fixos, Claude augmented /5), D2, D3, D4.
+- Candidatos descobertos: Equinox Dynamics (Aveiro, adjacent_consultancy) adicionado. Rejeitados: Codedesign, Dengun, Ninja Promo, Delante, WayNext (só no ranking promocional AppLabx, sem serviço GEO verificado), ALM Corp, Minuttia, RD Station (sem operação PT), AEO Content AI (ferramenta). Mantêm-se fora: Claneo, AppLabx, DevCommX, Percepto Digital. Mercado passa a 28 concorrentes rastreados.
+- SoV history: 7 linhas adicionadas (Marketing Gabriel 3/5, destaque.ai 2/5, Bluesoft 2/5, Equinox Dynamics 2/5, AISO Hub 1/5, revaliQ 1/5, UniK SEO 1/5)
+- Anomalias: (1) ChatGPT, Gemini, Grok não verificados — SoV apenas /5 (Claude). (2) Prompt 5 sem nenhuma entidade PT nomeada; artigo do AISO Hub usado sem atribuição, não contado. (3) destaque.ai desce de 4/5 para 2/5; Marketing Gabriel sobe para 1.º em P3 e P4 com o comunicado de Fevereiro. Snapshot de uma semana — confirmar em 11-30/12-07 antes de ler como tendência. (4) Pesquisas D2 por 3HASH e Marketing Gabriel devolveram só ruído (homónimos); sem movimentos verificáveis.
+- Engines (Dimensão 1): chatgpt ✗ (sem acesso) · claude ✓ (web search) · gemini ✗ (sem acesso) · grok ✗ (sem acesso)
+- Report: competitor-monitor/reports/2026-11-24.md
+
+## 2026-12-01
+- Dimensões cobertas: D0 (descoberta), D1 (5 prompts fixos, Claude augmented /5), D2, D3, D4.
+- Candidatos descobertos: Diogo Cortez (Braga, freelancer no Contra, adjacent_consultancy) adicionado. Rejeitados: PIPECODES (Évora, só etiqueta no diretório Semrush — em observação), Webcomum (sem serviço GEO confirmado), Republica 45 (sem GEO), Reply (internacional), Multlinks (brasileira, sem GEO verificado). Mantêm-se fora: Claneo, AppLabx, DevCommX, Percepto Digital. Mercado passa a 29 concorrentes rastreados.
+- SoV history: 8 linhas adicionadas (destaque.ai 4/5, Marketing Gabriel 2/5, Bluesoft 2/5, Equinox Dynamics 2/5, AISO Hub 1/5, revaliQ 1/5, UniK SEO 1/5, TEAM LEWIS 1/5)
+- Anomalias: (1) ChatGPT, Gemini, Grok não verificados — SoV apenas /5 (Claude). (2) A descida da destaque.ai em 11-24 (2/5) reverteu para 4/5 — confirmado como oscilação de uma semana. (3) P4 com composição idêntica pela 2.ª semana (Marketing Gabriel, AISO Hub, Equinox, UniK); destaque.ai ausente de P4 pela 3.ª semana. (4) Pesquisas D2 por 3HASH e Studio.351 devolveram só ruído/sem resultados.
+- Engines (Dimensão 1): chatgpt ✗ (sem acesso) · claude ✓ (web search) · gemini ✗ (sem acesso) · grok ✗ (sem acesso)
+- Report: competitor-monitor/reports/2026-12-01.md
+
+## 2026-12-08
+- Dimensões cobertas: D0 (descoberta), D1 (5 prompts fixos, Claude augmented /5), D2, D3, D4.
+- Candidatos descobertos: Messagency (Vila Nova de Gaia, consultora GEO com plataforma MessGEO, `peer` provisório) e Reach AI (Lisboa, clientes no estrangeiro, `adjacent_consultancy`) adicionados. Em observação: LemonPixel Digital (Lisboa, só perfis de diretório). Mantêm-se fora: AppLabx, Claneo, DevCommX, SEO.com. Mercado passa a 31 concorrentes rastreados.
+- SoV history: 9 linhas adicionadas (destaque.ai 4/5, AISO Hub 2/5, Marketing Gabriel 2/5, Equinox Dynamics 2/5, Messagency 1/5, TEAM LEWIS 1/5, Bluesoft 1/5, revaliQ 1/5, SEOLabs 1/5)
+- Anomalias: (1) ChatGPT, Gemini, Grok não verificados — SoV apenas /5 (Claude). (2) Messagency entra em pos1 de P2 na semana da descoberta, destaque.ai desce para pos2 — snapshot, confirmar nas próximas semanas. (3) destaque.ai ausente de P4 pela 4.ª semana; UniK SEO sai de P4, DevCommX (não rastreado) entra. (4) GoodFirms devolve 403 ao WebFetch — Messagency e LemonPixel verificadas só por snippets de pesquisa. (5) Pesquisas D2 por 3HASH e AISO Hub (notícias) devolveram ruído.
+- Engines (Dimensão 1): chatgpt ✗ (sem acesso) · claude ✓ (web search) · gemini ✗ (sem acesso) · grok ✗ (sem acesso)
+- Report: competitor-monitor/reports/2026-12-08.md
