@@ -11,6 +11,41 @@ Cada execução produz uma entrada datada com:
 
 ## Entradas
 
+### 2026-12-14: Vigésima primeira execução (vs. 7 dez; décima quarta semana consecutiva sem hiato)
+
+**Score global:** 76,1/100 (76 arredondado). **Δ vs. 7 dez: +0,6.**
+
+| Categoria | Score | Δ |
+|---|---|---|
+| SEO Técnico | 91 | 0 |
+| Performance / CWV | 67 | +2 |
+| SEO On-Page | 95 | 0 |
+| Schema | 98 | +1 |
+| Imagens | 76 | 0 |
+| GEO técnica | 95 | 0 |
+| Conteúdo & topical authority | 99 | 0 |
+| Entidade | 82 | +1 |
+| Autoridade & PR | 56 | 0 |
+| Social | 37 | 0 |
+| E-E-A-T | 78 | +3 |
+| Medição | 39 | 0 |
+
+**Items movidos para DONE:** 1: STRATEGIC P2 "Schema declara alcance (ES/EN/pt-BR) que o site não cobre" (13 jul; o site publicou `/es`, `/fr` e `/br`, #296–#302). **Candidatos a DONE:** redireccionamento por país (7 testes sem redireccionamento; falta IP europeu real) e Gemini `402` (3.ª semana ausente; falta confirmação de recarga automática).
+
+**Items novos:** 4: TECH/GEO P2 (59 de 234 URLs sem `lastmod`; `llms.txt` com 12 `/es` e 0 `/fr`/`/br`; absorve o item P3 das 4 legais `/en`), ENTITY P2 (reclamar o perfil no Business Hub do ChatGPT por DNS), STRATEGIC P3 (Messagency à frente em GD7; Reach AI em GD5), MEASUREMENT P3 (cron `ops-health` com timeout de 60 s). **Actualizados:** Search Console (2.ª semana sem números; API com `scope: generativeAi` desde 9 dez e GA4 desde 10 dez), `/radar/mes/2026-11` (2.ª semana fora do sitemap), Clutch/Sortlist (4.ª semana), `/radar` (2,30 MB → 662.649 B, alvo 500 KB), NAP (5.ª semana, agora em cinco línguas), Wikidata (ORCID e 10 DOIs do fundador como base), Gemini.
+
+**Mudanças materiais:**
+- Site: 41 deploys, 12 de produção `READY` (#290, #296–#306), 1 pré-visualização `ERROR` corrigida. Espanhol, francês e português do Brasil publicados com páginas legais e `hreflang` recíproco; assinatura do autor em todos os estudos e página `/autor/eduardo-mendonca` (`ProfilePage`, ORCID, 10 DOIs Zenodo). Sitemap 177 → 234; `llms.txt` 48.863 → 52.194 B; `/radar` 2.300.831 → 662.649 B; TTFB mediana 262 → 383 ms (edge `iad1`, cache HIT, dentro do ruído); HTML 175.033 → 179.687 B.
+- Erros: `destaque-ai` 0 grupos (2.ª semana); Tracker 5 → 2 (DataForSEO 14, `ops-health` 2); Supabase, `/api/brain/jobs`, Radar, Gemini, DeepSeek, Claude, Perplexity a 0.
+- Prompt-test (32 prompts + LR1, LR2 + E1, E2, proxy `WebSearch`, 08:10:06–08:10:44 UTC): 7/32 (22%), fixos 7/22 (32%), iguais a 7 dez. GD 5/8 (GD3, GD5, GD6, GD7, GD8), V 2/5 (V1, V5), GP 0/9 (11.ª semana), LR 0/2, rotativos 0/10 (GE1, GE6, DC3, DC4, DC6, FS3, FS7, LR4, PC3, PC4; 9 em PT-BR, 0 `.pt` em 175 ligações). 1.ª em GD3, GD5, GD6, GD8, V1, V5 (passa a Semantika em V1 e a AISO Hub em GD8); 2.ª em GD7 atrás da Messagency. Fonte sempre Clutch/Sortlist; nenhuma página própria em 36 pesquisas (22.ª semana). E2 reconhece a empresa (2.ª semana); E1 nada. Sem menção negativa ou alucinada; "consultora pequena" (V5) sem fonte e a especulação de E1 ("may be a Portuguese or Brazilian media or marketing product") registadas, protocolo de crise não accionado. Desambiguação: GD1 (geoespacial), GD2 (consultoria de IA geral), LR1 (auditoria financeira), LR2 (operador económico autorizado), V3 (outsourcing de software), V4 (sem consultor de GEO).
+- Mercado: API do Search Console com dados de IA (9 dez, alerta do fundador); métricas de IA no GA4 (10 dez); Quality Rater Guidelines (10 dez); Business Hub do ChatGPT com verificação por domínio; GPT-6.3 Astra (11 dez, não default); escrita paga na cache do Gemini 4 a partir de 12 jan 2027; estudo da Ahrefs sobre citações no ChatGPT (8 dez); spam update de dezembro concluído a 9 dez, core de dezembro ainda sem início confirmado.
+- models.md: verificação leve (7 dias desde 7 dez; Tier 1 lido directamente); nenhum default mudou.
+- Não verificável: PSI (`429`, 7.ª semana), Wikidata (`429`), Knowledge Panel, cartão de navegação do AI Mode, Business Hub, GBP, Bing Places, pai.pt, GSC, GA4, BWT.
+
+**Reconciliação playbooks:** sem edições.
+
+---
+
 ### 2026-12-07: Vigésima execução (vs. 30 nov; décima terceira semana consecutiva sem hiato)
 
 **Score global:** 75,5/100 (76 arredondado). **Δ vs. 30 nov: +0,6.**

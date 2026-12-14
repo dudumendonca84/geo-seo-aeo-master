@@ -48,7 +48,44 @@ Items completados ficam aqui (estado DONE) pelo menos 4 semanas para rastreabili
 
 ## Items atuais
 
-_(Atualizado 7 dezembro 2026: vigésima execução, décima terceira consecutiva sem hiato. Dois itens para DONE: timeouts do Radar (0 em 7 dias nos dois projectos) e fan-out da auditoria semanal (ausente com uma auditoria a correr a 30 nov). Três itens novos: ler os relatórios de IA do Search Console (P1), `/radar/mes/2026-11` fora do sitemap e do `llms.txt` (P2), botão de favoritos da Google e artigo sobre o Search Console (P2). Candidato a DONE: Gemini `402` (2.ª semana ausente). Visibilidade no proxy: 7/22 fixos (6/22 a 30 nov), sempre via Clutch/Sortlist.)_
+_(Atualizado 14 dezembro 2026: vigésima primeira execução, décima quarta consecutiva sem hiato. Um item para DONE: schema declarava ES e pt-BR sem conteúdo (o site publicou `/es`, `/fr` e `/br` entre 9 e 13 dez). Quatro itens novos: higiene de sitemap e `llms.txt` nas línguas novas (P2), Business Hub do ChatGPT (P2), Messagency e Reach AI (P3), timeout do cron `ops-health` no Tracker (P3). Candidatos a DONE: redireccionamento por país (sem redireccionamento em 7 testes, falta teste com IP europeu) e Gemini `402` (3.ª semana ausente). Visibilidade no proxy: 7/22 fixos, igual, sempre via Clutch/Sortlist.)_
+
+### 2026-12-14 added: TECH/GEO: Cinco línguas: 59 URLs do sitemap sem `lastmod` e `llms.txt` com `/es` mas sem `/fr` nem `/br`
+- **Prioridade:** P2
+- **Esforço:** 1h
+- **Origem:** auditoria semanal 2026-12-14 (`sitemap.xml` com 234 URLs cruzado com o `llms.txt`; deploys #296–#302)
+- **Estado:** TODO
+- **Descrição:** O sitemap passou de 177 para 234 URLs com o espanhol (19), o francês (18) e o português do Brasil (18). 53 dessas URLs, mais `/autor/eduardo-mendonca` e `/en/author/eduardo-mendonca`, entram sem `lastmod`; com as 4 legais `/en`, são 59 de 234 (25%). O `llms.txt` (52.194 B) lista 12 páginas `/es` e nenhuma `/fr` ou `/br`, sem regra visível. `/radar/mes/2026-11` continua fora do sitemap (ver item de 7 dez).
+- **Acção:** Tornar `lastmod` obrigatório no gerador do sitemap (data da versão portuguesa quando a tradução não tem data própria, como já se faz em `/br/estudos`); decidir se o `llms.txt` lista as línguas novas (todas) ou só PT e EN (e tirar as `/es`).
+- **Verificação:** 0 URLs sem `lastmod`; `llms.txt` coerente com a regra decidida.
+- **Notes:** Absorve o item P3 de 30 nov (4 páginas legais `/en`). Não impede a indexação; é uma correcção única no gerador.
+
+### 2026-12-14 added: ENTITY: Reclamar o perfil da destaque.ai no Business Hub do ChatGPT (verificação por domínio)
+- **Prioridade:** P2
+- **Esforço:** 30min
+- **Origem:** news-feed 2026-12-12 (help.openai.com, "Setting up your business on ChatGPT", leitura directa: verificação por DNS TXT, meta tag, ficheiro HTML ou Cloudflare; SE Roundtable, secundária: elegibilidade alargada para lá de comércio electrónico); jogada marcada para 14 dez
+- **Estado:** TODO
+- **Descrição:** É a primeira superfície em que uma empresa pode declarar ao ChatGPT o que é, em vez de depender do Clutch e do Sortlist, que são hoje a única fonte das menções. O logótipo não se pode mudar depois do registo (news-feed 10 dez).
+- **Acção:** Tentar o registo com verificação DNS, com o logótipo final e a frase do `llms.txt`; anotar até onde vai `[verificar de primeira mão]`. Se funcionar, entra no playbook do ChatGPT e no pitch.
+- **Verificação:** perfil verificado, com data; descrição igual à do site.
+
+### 2026-12-14 added: STRATEGIC: Messagency e Reach AI aparecem ao lado ou à frente da destaque.ai
+- **Prioridade:** P3
+- **Esforço:** 1h
+- **Origem:** auditoria semanal 2026-12-14 (GD7, GD5)
+- **Estado:** TODO
+- **Descrição:** Messagency (Vila Nova de Gaia), descrita como "pioneer of GEO consulting in Portugal" a partir do GoodFirms e do Sortlist, fica à frente da destaque.ai em GD7. Reach AI (Lisboa) aparece em GD5 com cobertura da Portugal Global (nov 2026). Nenhuma está classificada em `competitor_filtering.md`.
+- **Acção:** Passar as duas pelo teste de quatro perguntas de `competitor_filtering.md` §1, junto com o item do peer set de 27 jul.
+- **Verificação:** classificação registada com data.
+
+### 2026-12-14 added: MEASUREMENT: Tracker: o cron `ops-health` excede os 60 s
+- **Prioridade:** P3
+- **Esforço:** 1h
+- **Origem:** auditoria semanal 2026-12-14 (`get_runtime_errors`, `destaque-ai-tracker`, 7 dias)
+- **Estado:** TODO
+- **Descrição:** `/api/cron/ops-health`: "Task timed out after 60 seconds", 2 ocorrências, a última a 13 dez 12:00 UTC. É o cron que vigia a saúde do próprio Tracker: se não acaba, as outras falhas deixam de ser avisadas.
+- **Acção:** Ver que verificação demora; subir `maxDuration` ou partir as verificações.
+- **Verificação:** 0 timeouts do `ops-health` numa janela de 7 dias.
 
 ### 2026-12-07 added: MEASUREMENT: Ler os relatórios novos do Search Console (cliques e quota em respostas de IA, 1 dez)
 - **Prioridade:** P1
@@ -59,6 +96,8 @@ _(Atualizado 7 dezembro 2026: vigésima execução, décima terceira consecutiva
 - **Acção:** Abrir a propriedade da destaque.ai; anotar cliques, CTR e grupos de consultas com quota; ligar os grupos às perguntas medidas no Tracker; registar os números na próxima execução desta auditoria (ou dar acesso de leitura).
 - **Verificação:** números do GSC de IA citados na baseline semanal, com data.
 
+- **Atualização 2026-12-14:** sem registo dos números (2.ª semana). O caminho ficou mais barato: a API do Search Console devolve desde 9 dez cliques, impressões e CTR do AI Overviews e do AI Mode por página (`scope: generativeAi`, desde 18 mai, sem consultas nem posição), e o GA4 mostra-os na coleção Search Console desde 10 dez. O news-feed marcou o teste da API para 14 dez e a série no Tracker até 18 dez. Acção passa a ser: ligar a própria destaque.ai a essa série.
+
 ### 2026-12-07 added: TECH/GEO: `/radar/mes/2026-11` fora do sitemap e do `llms.txt`; `/engenharia-de-perguntas` fora do `llms.txt`
 - **Prioridade:** P2
 - **Esforço:** 30min
@@ -68,6 +107,8 @@ _(Atualizado 7 dezembro 2026: vigésima execução, décima terceira consecutiva
 - **Acção:** Gerar as entradas `/radar/mes/*` do sitemap a partir dos meses publicados; acrescentar `/radar/mes/*` e `/engenharia-de-perguntas` ao `llms.txt`.
 - **Verificação:** todos os `/radar/mes/*` com 200 no sitemap; 0 páginas PT do sitemap fora do `llms.txt`, salvo exclusões decididas (`/mapa-do-site`, laboratório).
 
+- **Atualização 2026-12-14:** sem mudança (2.ª semana): `/radar/mes/2026-11` 200 e fora do sitemap; as 4 páginas PT continuam fora do `llms.txt`. Ver o item novo de hoje sobre as línguas.
+
 ### 2026-12-07 added: CONTENT: Botão "Adicionar aos favoritos" da Google e artigo sobre os relatórios de IA do Search Console
 - **Prioridade:** P2
 - **Esforço:** 1 dia
@@ -76,6 +117,8 @@ _(Atualizado 7 dezembro 2026: vigésima execução, décima terceira consecutiva
 - **Descrição:** Os favoritos da Google aplicam-se ao Top Stories, AI Overviews, AI Mode e Discover, em todas as línguas: é a primeira alavanca documentada para aparecer nas respostas de IA da Google que não depende de ranking. O `/blog` não tem o botão (verificado: sem `google-favorites-btn` no HTML). O artigo "o Search Console já mostra cliques do AI Overviews: o que dizem e o que não dizem" tinha prazo a 9 dez e não está publicado.
 - **Acção:** Botão com `data-label` no blog e nos estudos; artigo PT-PT com os números da própria destaque.ai (depende do item MEASUREMENT acima), autor nomeado, no sitemap e no `llms.txt`.
 - **Verificação:** botão presente no HTML do `/blog`; artigo com 200 no sitemap.
+
+- **Atualização 2026-12-14:** sem mudança; nenhum deploy desta semana toca no blog.
 
 ### 2026-11-30 added: CONTENT: Peça PT-PT sobre como o Google escolhe links no AI Overviews e no AI Mode (doc de 24 nov)
 - **Prioridade:** P2
@@ -97,6 +140,8 @@ _(Atualizado 7 dezembro 2026: vigésima execução, décima terceira consecutiva
 
 - **Atualização 2026-12-07:** sem mudança (2.ª semana): 173 de 177 URLs com `lastmod`.
 
+- **Atualização 2026-12-14:** absorvido pelo item TECH/GEO P2 de hoje: são agora 59 de 234 URLs sem `lastmod`.
+
 ### 2026-11-30 added: TECH: Redireccionamento por país: excluir robôs antes de publicar es, fr e br
 - **Prioridade:** P3
 - **Esforço:** 1h
@@ -105,6 +150,8 @@ _(Atualizado 7 dezembro 2026: vigésima execução, décima terceira consecutiva
 - **Descrição:** Com só PT e EN publicadas, nenhum redireccionamento observado a partir dos EUA, com Googlebot ou com cookie `dst-lang=en`. Quando as versões es, fr e br entrarem, um robô que rastreie a partir de Espanha, França ou Brasil (ou de um IP classificado assim) pode deixar de ver a página portuguesa no URL português. A Google desaconselha redireccionar por IP; o `hreflang` já resolve a escolha de língua para os motores.
 - **Acção:** Excluir do redireccionamento os user-agents de pesquisa e de IA (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, ClaudeBot, Claude-SearchBot, Applebot) ou trocar o redireccionamento por uma faixa a sugerir a versão; teste automático no build.
 - **Verificação:** `curl` com cada user-agent e cabeçalho de país simulado devolve 200 no URL pedido.
+
+- **Atualização 2026-12-14: candidato a DONE.** `/es`, `/fr` e `/br` publicados (#296–#302). 7 testes, todos 200 no URL pedido e sem `Location`: Googlebot e GPTBot em `/`, `/br`, `/es`, `/fr`; `Accept-Language` es-ES, fr-FR e pt-BR; cookie `dst-lang` es, br e fr (também com Googlebot); `x-vercel-ip-country: ES`. Este último é provavelmente reescrito pela Vercel, por isso falta o caso que importa: um robô com IP de Espanha, França ou Brasil. Fecha com uma inspecção de URL no Search Console (Googlebot rastreia sobretudo dos EUA, mas não só) ou um teste a partir de um IP europeu.
 
 ### 2026-11-23 added: STRATEGIC: Clutch e Sortlist ainda descrevem a destaque.ai como "consultora de GEO", não como a agência de 10 nov
 - **Prioridade:** P1
@@ -118,6 +165,8 @@ _(Atualizado 7 dezembro 2026: vigésima execução, décima terceira consecutiva
 - **Atualização 2026-11-30:** sem mudança nos perfis. As 6 menções da semana repetem "consultora/consultoria de GEO sediada em Lisboa, focada em empresas B2B SaaS"; GD3 acrescenta "fundada em 2025, por isso tem histórico curto" e GD5 "a página do Sortlist ainda não tinha avaliações de clientes". A falta de avaliações passou a ser dita por um motor; a AISO Hub, que tem uma avaliação no Clutch, aparece à frente em GD8.
 
 - **Atualização 2026-12-07:** sem mudança nos perfis (3.ª semana). As 7 menções repetem "consultoria/consultora de GEO sediada em Lisboa, focada em empresas B2B SaaS". Em V5 o "fundada em 2025" passa a reserva: "o que é pouco histórico para um processo de M&A". E2 cita "cerca de 10 membros na equipa" a partir do Sortlist: confirmar o número ao reescrever. V2 descreve a destaque.ai só como ferramenta de medição.
+
+- **Atualização 2026-12-14:** sem mudança nos perfis (4.ª semana). As 7 menções continuam a dizer "consultora/consultoria de GEO sediada em Lisboa, focada em B2B SaaS"; nenhuma diz agência, SEO ou Periscopy. Posições melhores (1.ª em seis respostas), mas V5 acrescenta "embora seja uma consultora pequena" e E2 repete "Sortlist shows no client reviews yet" e "Sortlist lists 10 team members".
 
 ### 2026-11-23 added: CONTENT/STRATEGIC: Anúncios nos AI Overviews do Bing abertos em Portugal: artigo e verificação de primeira mão
 - **Prioridade:** P2
@@ -143,6 +192,8 @@ _(Atualizado 7 dezembro 2026: vigésima execução, décima terceira consecutiva
 
 - **Atualização 2026-12-07:** `/radar` 2.300.831 B (igual a 30 nov); `/radar/mes/2026-11` 2.300.508 B; `/en/radar` continua 404. Os timeouts que coincidiam com o crescimento desapareceram (item TECH P1 fechado hoje), mas o peso não desceu.
 
+- **Atualização 2026-12-14: melhoria grande, ainda acima do alvo.** `/radar` 662.649 B descodificados (−71% vs. 2.300.831 B) e 80.077 B comprimidos; `/radar/mes/2026-11` 662.326 B. Nenhum commit da semana diz que foi esse o objectivo; o #304 mexe no Radar (QA das línguas). Alvo de 500 KB por cumprir; `/en/radar` continua 404, agora com `/es`, `/fr` e `/br` também sem Radar próprio (a home de cada língua mostra o bloco do Radar).
+
 ### 2026-11-16 added: ENTITY: NAP: o texto diz "sedes em Lisboa e no Porto"; o JSON-LD só declara Lisboa
 - **Prioridade:** P2
 - **Esforço:** 30min
@@ -157,6 +208,8 @@ _(Atualizado 7 dezembro 2026: vigésima execução, décima terceira consecutiva
 - **Atualização 2026-11-30:** sem mudança (3.ª semana). `addressLocality: Lisboa`; Porto 12 vezes no HTML e só em `areaServed`. LR4 (agência de SEO B2B no Porto) devolve 42DM e Webcomum; `/agencia-seo-porto` não aparece.
 
 - **Atualização 2026-12-07:** sem mudança (4.ª semana). `addressLocality: Lisboa`; Porto 12 vezes no HTML e só em `areaServed`. V1 já diz "agências locais (Lisboa e Porto), como a destaque.ai".
+
+- **Atualização 2026-12-14:** sem mudança (5.ª semana), agora repetido em cinco línguas: `addressLocality: Lisboa` no JSON-LD de `/`, `/br`, `/es` e `/fr`; o `llms.txt` diz "tem sedes em Lisboa e no Porto".
 
 ### 2026-11-09 added: MEASUREMENT: Tracker: integração Microsoft Advertising falha no OAuth (IdentityTypeMismatch, 5 nov)
 - **Prioridade:** P3
@@ -417,6 +470,8 @@ _(Atualizado 7 dezembro 2026: vigésima execução, décima terceira consecutiva
 
 - **Atualização 2026-11-30:** API do Wikidata acessível pela primeira vez desde 2 nov: `wbsearchentities` devolve zero resultados para "destaque.ai" e "Periscopy". Não há item a que ligar; o `sameAs` continua com LinkedIn, Crunchbase e Clutch.
 
+- **Atualização 2026-12-14:** Wikidata não verificável (`429`). Novo dado a favor: o `Person` do fundador tem agora ORCID (`sameAs` e `PropertyValue`) e uma página de autor com 10 publicações com DOI no Zenodo (#305, #306). São fontes independentes do site e sustentam um item Wikidata para o fundador antes do da empresa. `Organization.sameAs` continua com LinkedIn, Crunchbase e Clutch.
+
 ### 2026-08-24 added: PROCESS: Routine semanal saltou a semana de 17 agosto sem registo
 - **Prioridade:** P0 (subida de P1: o critério de verificação definido nesta auditoria falhou logo na execução seguinte: 31 ago também ficou sem registo)
 - **Esforço:** 1-2h (investigação) + variável (correção do agendamento/trigger)
@@ -541,6 +596,8 @@ _(Atualizado 7 dezembro 2026: vigésima execução, décima terceira consecutiva
 
 - **Atualização 2026-11-30:** `402` ausente da janela de 7 dias (23 a 30 nov). **Candidato a DONE**, mas só fecha com confirmação directa de recarga automática no AI Studio: o item já foi fechado e reaberto por ausência de sintoma.
 
+- **Atualização 2026-12-14:** `402` ausente pela 3.ª semana (2 grupos na janela: DataForSEO 14, `ops-health` 2). Continua candidato a DONE; fecha com confirmação directa de recarga automática no AI Studio. Lembrete do news-feed (11 dez): as escritas na cache do Gemini 4 passam a pagas a 12 jan 2027; `cache_control: {mode: off}` nas chamadas do Tracker antes de 11 jan.
+
 ### 2026-09-14 added: CONTENT: /en com menos cobertura de imagem do que a homepage PT
 - **Prioridade:** P3
 - **Esforço:** 30min-1h
@@ -634,16 +691,6 @@ _(Atualizado 7 dezembro 2026: vigésima execução, décima terceira consecutiva
 - **Ação:** Verificar manualmente cada um dos 5 perfis agora conhecidos (4 da Organization + 1 do Person) fora desta sessão; completar campos em falta no Wikidata; confirmar página de LinkedIn tem posts recentes.
 - **Verificação:** Cada URL abre e mostra conteúdo correto e atual.
 - **Notes:** O schema em si está confirmado e é mais rico do que se pensava; o que falta é só a verificação externa, bloqueada por rede em todas as 5 execuções até agora.
-
-### 2026-07-13 added: STRATEGIC: Schema declara alcance (ES/EN/pt-BR) que o site não cobre
-- **Prioridade:** P2
-- **Esforço:** 2h (decisão) + variável conforme opção
-- **Origem:** auditoria semanal 2026-07-13
-- **Estado:** IN PROGRESS (sem novo progresso confirmado em 2026-08-03: não re-amostrado)
-- **Descrição:** `Organization.areaServed` inclui Espanha e Europa; `contactPoint.availableLanguage` inclui `en`, `es`, `pt-BR`. `es` e `pt-BR` continuam sem qualquer conteúdo correspondente confirmado em 2026-07-27; não re-verificado esta semana.
-- **Ação:** Decidir entre (a) construir conteúdo real em `es`/`pt-BR`, ou (b) reduzir a declaração de schema a `pt-PT`+`en`.
-- **Verificação:** Schema e conteúdo alinhados.
-- **Notes:** Sem indício de progresso desde 2026-07-13.
 
 ### 2026-07-27 added: STRATEGIC: destaque.ai ausente dos próprios roundups "melhores agências" de concorrentes
 - **Prioridade:** P2
@@ -739,6 +786,17 @@ _(Atualizado 7 dezembro 2026: vigésima execução, décima terceira consecutiva
 - **Notes:** Expectável para empresa fundada em 2025: horizonte 3-4, não urgente. **Atualização 2026-09-14: primeira citação de imprensa PT verificável em 9 semanas de tentativas, ainda que não Tier-1.** A Marketeer construiu pelo menos dois artigos à volta do estudo próprio "mapa das empresas de Portugal" (marketeer.sapo.pt/as-marcas-portuguesas-que-a-ia-nomeia-e-as-que-realmente-recomenda/ e um segundo artigo relacionado), citando a distinção "nomeada" vs. "escolhida" (share of recommendation) por nome. Marketeer não é uma das seis publicações Tier-1 desta metodologia (essas continuam em zero), mas é prova real de que os estudos próprios geram cobertura de terceiros verificável. Data exata não confirmada de forma independente (a "3 de setembro" citada num commit interno não bate com o texto do artigo, que só situa o estudo subjacente em "final de agosto"). Ação recomendada: identificar 2-3 publicações adicionais de marketing/negócios para pitch direto usando os estudos como gancho, e confirmar a data exata da Marketeer.
 
 ## Items DONE (últimas 4 semanas, por rastreabilidade)
+
+### 2026-07-13 added: STRATEGIC: Schema declara alcance (ES/EN/pt-BR) que o site não cobre
+- **Prioridade:** P2
+- **Esforço:** 2h (decisão) + variável conforme opção
+- **Origem:** auditoria semanal 2026-07-13
+- **Estado:** DONE (2026-12-14)
+- **Descrição:** `Organization.areaServed` inclui Espanha e Europa; `contactPoint.availableLanguage` inclui `en`, `es`, `pt-BR`. `es` e `pt-BR` continuam sem qualquer conteúdo correspondente confirmado em 2026-07-27; não re-verificado esta semana.
+- **Ação:** Decidir entre (a) construir conteúdo real em `es`/`pt-BR`, ou (b) reduzir a declaração de schema a `pt-PT`+`en`.
+- **Verificação:** Schema e conteúdo alinhados.
+- **Notes:** Sem indício de progresso desde 2026-07-13.
+- **Fechado 2026-12-14:** opção (a). O site publicou espanhol de Espanha (#296, #299), francês (#298, #300) e português do Brasil (#297, #302), com páginas legais (#301) e `hreflang` recíproco; `/es`, `/fr` e `/br` respondem 200 com `lang`, `canonical` e `inLanguage` próprios. O schema e o conteúdo voltam a dizer o mesmo.
 
 ### 2026-11-30 added: TECH: Radar com timeouts de 300 s no site e no Tracker; o site principal deixou de ter zero erros
 - **Prioridade:** P1
