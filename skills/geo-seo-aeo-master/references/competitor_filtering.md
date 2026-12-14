@@ -88,6 +88,56 @@ If new evidence genuinely contradicts a confirmed classification, do not
 silently flip it: state the evidence in the run notes and leave the change to
 the operator.
 
+## 2e. Highly cited and not marked (the Tracker notice)
+
+The client decides who is a direct competitor (§2d). But a brand the engines
+put next to the client in many answers, and that sits outside the peer set,
+is invisible in the headline numbers: the Overview chart, the ranking and the
+share of voice only show peers. Founder, 14 Dec 2026: *"se tem algum novo
+concorrente que é muito citado, mas eu não marco ele como concorrente, me
+avise [...] pra não ter nada invisível"*.
+
+The Tracker therefore surfaces, on the Competitors screen, the Overview and
+"What changed", every brand that passes this rule, with two actions: mark it
+as a direct competitor, or say it is not one. It never reclassifies a brand
+by itself: the decision stays with the client (§2d).
+
+**The rule.** In the last measured week, a brand enters the notice when:
+
+1. it is an active profile of the client, not a peer, not rejected, and its
+   bucket is in `classificacoes` below (sources, experts, media and
+   distractors are never candidates: §2b, §3);
+2. it appears in **more answers** than the direct competitor at position
+   `posicao_do_limiar` of the ranking (presence = answers that name it over
+   the week's measurable answers, the same count as the ranking's Presence
+   column). With fewer peers than that position, the last peer is the bar;
+   with no peers at all, the most cited candidates are shown (at most
+   `posicao_do_limiar` of them) and the client is invited to choose peers.
+   **The bar must be above zero**: if the peer that serves as the bar
+   appears in no answer that week, "more than the bar" would let in every
+   brand named once, with no cap. The Tracker then does what it does with no
+   peers: the most cited candidates, at most `posicao_do_limiar` of them.
+   When two or more peers share the bar's count, the screen names all of them
+   and gives the place the ranking shows (a shared place), never one of them
+   picked by name;
+3. if the client already said "not a competitor", its presence this week is
+   at least `subida_apos_recusa` times the presence recorded on the day it
+   was dismissed (and rule 2 still holds). Dismissing does not reject the
+   brand: it keeps its bucket and keeps being measured, so it can come back.
+
+The screen does not quote the rule as a formula; it says what the client
+needs ("appears in more answers than the direct competitor in 4th place in
+the ranking (X)"), with the place as the ranking shows it, ties shared.
+
+| chave | valor | o que decide |
+|---|---|---|
+| posicao_do_limiar | 5 | The peer whose presence is the bar. 5 = the number of peers the Overview chart draws: a brand above it would be in the chart if it were a peer. |
+| subida_apos_recusa | 1.5 | A dismissed brand comes back only when its presence reaches this multiple of the presence recorded when it was dismissed. |
+| classificacoes | adjacent_vendor, adjacent_consultancy, unclassified | The buckets that can enter the notice. |
+
+Contract 23 of `INTERFACES.md`. Changing a number here changes the notice on
+the next page load (cache of 1 h), with no deploy.
+
 ## 3. Categories of non-peer mentions to keep separate
 
 A brand that fails the peer test may still appear in LLM responses. Track these in distinct buckets, do not collapse into SoV:

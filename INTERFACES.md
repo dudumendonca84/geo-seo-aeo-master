@@ -477,6 +477,15 @@ coordenar com PR no Tracker.
 
 ---
 
+### Contrato 23: muito citados e não marcados (Concorrentes, Visão geral, O que mudou)
+
+**Producer:** `references/competitor_filtering.md` § `## 2e. Highly cited and not marked (the Tracker notice)`. **Consumer:** `destaque-ai-tracker/src/lib/skill/muito-citados.ts` (leitura) e `src/lib/competitors/muito-citados.ts` (a conta).
+
+- A tabela `| chave | valor | o que decide |` é lida por chave: `posicao_do_limiar` (inteiro de 1 a 20), `subida_apos_recusa` (número de 1 a 10, vírgula ou ponto) e `classificacoes` (buckets separados por vírgula; um bucket que o Tracker não conhece é ignorado, `peer` nunca entra). Uma chave que falte ou não se leia vale o recurso do Tracker (5, 1,5 e `adjacent_vendor, adjacent_consultancy, unclassified`), chave a chave.
+- A conta (presença sobre as respostas medidas da semana, a mesma da coluna Presença do ranking dos Concorrentes) está em código. Mudar um número é só editar a tabela; mudar o que a regra compara é trabalho no Tracker.
+
+---
+
 ## Antes de chegar ao main: a trava de injeção
 
 Os contratos acima são lidos em runtime e, no Tracker, colados no prompt da
@@ -569,6 +578,7 @@ não segue ligações.
 
 | Data | Mudança | Impacto |
 |---|---|---|
+| 2026-12-14 | **Contrato 23 (muito citados e não marcados) criado.** `competitor_filtering.md` ganha § 2e: a regra do aviso de marcas muito citadas que não são concorrentes diretos, com a tabela `posicao_do_limiar`, `subida_apos_recusa` e `classificacoes`. | Tracker lê a tabela ao desenhar os Concorrentes, a Visão geral e O que mudou; mudar um número não precisa de deploy. |
 | 2026-12-10 | **Contrato 18: a pergunta diz o país.** `prompts.md` §8.4 ganha a regra (uma pergunta não branded para um mercado de um só país nomeia o país, uma região ou uma cidade, com a medição dos 15 Radars) e o §8.7 o ponto 10 (o que o Tracker recusa e o que conta como lugar). Fora da fatia §1-§3, por isso o Deck Builder não muda. Sem chaves, cabeçalhos ou tabelas novos. | Tracker: `verificarPropostas` recusa no mercado `PT` a pergunta sem lugar e devolve-a ao gerador pelo §8.8; as primeiras perguntas escritas na hora e a Routine leem a regra no §8.4. |
 | 2026-11-22 | **Trava de injeção antes do automerge.** `scripts/trava-injecao.mjs` (com testes) corre no `routine-automerge.yml` antes do merge, sobre as linhas acrescentadas; com achados ou erro, retém o merge e abre um PR em rascunho com a etiqueta `trava-injecao`. `daily-prompt.md`, `routines/` e `SKILL.md` saem da lista do automerge. Limite declarado: o YAML do ramo enviado corre e o main não tem rulesets. Sem chaves, cabeçalhos ou tabelas novos. | Nenhum no formato. Tracker e Deck Builder podem receber uma atualização da routine mais tarde, quando a trava a retém para revisão. |
 | 2026-11-08 | **Contrato 10 estendido: taxa de pesquisa.** `models.md` ganha `## Search prices` (OpenAI, Anthropic, Google, xAI e Meta, lidos nas páginas de preços de cada fornecedor a 8 Nov 2026). O validador passa a verificar as duas tabelas de preços. | Tracker: o `cost_usd` de uma chamada com pesquisa passa a somar as pesquisas; sem taxa para o modelo, o custo fica desconhecido em vez de ficar por baixo. Deck Builder não lê preços. |
