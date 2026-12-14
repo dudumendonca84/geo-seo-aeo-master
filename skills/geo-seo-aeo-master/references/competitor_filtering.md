@@ -112,14 +112,22 @@ by itself: the decision stays with the client (§2d).
    the week's measurable answers, the same count as the ranking's Presence
    column). With fewer peers than that position, the last peer is the bar;
    with no peers at all, the most cited candidates are shown (at most
-   `posicao_do_limiar` of them) and the client is invited to choose peers;
+   `posicao_do_limiar` of them) and the client is invited to choose peers.
+   **The bar must be above zero**: if the peer that serves as the bar
+   appears in no answer that week, "more than the bar" would let in every
+   brand named once, with no cap. The Tracker then does what it does with no
+   peers: the most cited candidates, at most `posicao_do_limiar` of them.
+   When two or more peers share the bar's count, the screen names all of them
+   and gives the place the ranking shows (a shared place), never one of them
+   picked by name;
 3. if the client already said "not a competitor", its presence this week is
    at least `subida_apos_recusa` times the presence recorded on the day it
    was dismissed (and rule 2 still holds). Dismissing does not reject the
    brand: it keeps its bucket and keeps being measured, so it can come back.
 
 The screen does not quote the rule as a formula; it says what the client
-needs ("appears in more answers than X, your 5th direct competitor").
+needs ("appears in more answers than the direct competitor in 4th place in
+the ranking (X)"), with the place as the ranking shows it, ties shared.
 
 | chave | valor | o que decide |
 |---|---|---|
