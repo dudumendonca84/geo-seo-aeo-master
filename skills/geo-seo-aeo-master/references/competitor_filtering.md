@@ -37,7 +37,9 @@ destaque.ai is positioned as: **independent GEO/AEO consultancy for B2B SaaS in 
 | **A generic "SEO agency Porto"** | Maybe | No: full-service SEO | Yes (audit moment) | <30% | **Not a peer**: adjacent (full-service agencies) |
 | **Internal team / in-house GEO hire** | Yes | Yes | Earlier in decision | N/A: not a market actor | **Not tracked** (build-vs-buy is a separate analysis) |
 
-The destaque.ai peer set (May 2026): **3HASH** plus any new entrant who passes the four-question test. The peer set is small on purpose: Portuguese GEO consultancy is a thin market.
+The table above is a set of worked examples, not the list. **The classification that counts lives in the Tracker** (`tracker.competitors` for the destaque.ai client, `status = 'confirmed'`, see §2d), and this file does not copy it: a list written in two places drifts, and this one did. It said "3HASH only (May 2026)" while the Tracker had 30 confirmed peers on 15 Dec 2026, Messagency and AISO Hub among them, and Reach AI confirmed as `adjacent_consultancy`.
+
+Consequence for anyone reading answers about destaque.ai (the weekly self-audit included): a brand missing from this table is **not** "unclassified". Check the Tracker; if you cannot reach it, write "classification to confirm in the Tracker", never "not classified".
 
 ## 2b. Kinds that are NEVER peers, whatever the sector
 
