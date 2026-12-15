@@ -236,6 +236,20 @@ secção "Como aparecer aqui").
 4. Keys desconhecidas ignoram-se em silêncio; keys em falta escondem a
    secção no cartão (sem fallback hardcoded: conteúdo editorial vive na skill)
 
+**Blocos por língua.** `## Deck Builder/Tracker playbooks (EN)` (clientes
+`en`) e `## Deck Builder/Tracker playbooks (ES)` (clientes `es-ES`, desde 10
+Dez 2026) espelham o português: mesmas chaves, mesma ordem e o mesmo número
+de itens em cada lista, porque o Tracker grava a ação adotada pela POSIÇÃO do
+item. O `validate-skill-tables.mjs` confere-o (Contrato 6c). O cabeçalho
+português é prefixo dos outros, e o parser procura a linha inteira
+(`indiceDaSeccao`). Sem bloco (ES), o Tracker lê o inglês.
+
+**Os rótulos que o Tracker reconhece:** a lista de ações abre com `Faz:`
+(PT), `Do:` (EN) ou `Haz:` (ES), e o parágrafo do mecanismo com `Como
+decide:`, `How it decides:` ou `Cómo decide:` (`CABECALHO_DO_FAZ` e
+`ROTULO_DO_MECANISMO` em `src/lib/skill/playbooks.ts`). Outro rótulo faz o
+cartão mostrar o texto corrido, sem a lista nem o botão de adotar.
+
 **Regras editoriais:** tom sóbrio, números só com fonte, ação concreta.
 Renomear as keys ou o header do bloco parte o parser: coordenar com PR no
 Tracker.
@@ -375,6 +389,7 @@ paga. **Mudar o header da tabela** manda o consumidor para o fallback, que
 - O vocabulário do Brasil vem da tabela `### Brasil → Portugal` de `escrita.md` (contrato 17), a mesma que o Estúdio usa.
 - O que é recusado volta num pedido novo `generate_prompts` com `context.recusadas` (`[{ prompt_text, persona, motivos }]`), `target_count` e `tentativa`; no máximo duas voltas. Num pedido do funil, `auto_audit` só segue quando nada entrou; senão vai `ativar_ao_chegar`.
 - O validador da skill verifica que a tabela e as cinco chaves se leem.
+- §8.7 ponto 10 (10 Dez 2026): o Tracker recusa uma pergunta não branded que não nomeia o país, uma região ou uma cidade do mercado do cliente (`clients.market`), em `src/lib/prompts/lugar-da-pergunta.ts`. Sem chaves novas na tabela: o que conta como lugar está descrito no ponto 10, e a lista é do Tracker (o nome do país de `markets.ts`; os lugares de Portugal em `LUGARES_DE_PORTUGAL`, `src/lib/voz-do-cliente/concelhos.ts`, que a guarda dos nomes do ponto 9 lê também; os dicionários Hunspell para saber que lugares são palavras comuns). Hoje só o mercado `PT` tem lista; nos outros a regra não se verifica. Acrescentar um lugar ao ponto 10 é acrescentá-lo a essa lista no Tracker.
 - §8.9: o pedido `generate_prompts` de um cliente novo traz `context.voz_do_cliente` (`autocompletar` e `autocompletar_categoria`: `[{ semente, sugestao }]`; `categoria: { termos, o_que_vende, local } | null`; `site: { endereco, titulo, descricao, subtitulos, texto } | null`; `nao_lidos`, `fora`), recolhida por `src/lib/voz-do-cliente/`. Cada pergunta devolve `voice_source` (texto curto), gravado em `tracker.prompts.voice_source` (migração 0161).
 - Com a ficha de concorrentes vazia (19 Nov 2026), a voz traz mais três chaves: `ficha_vazia` (sempre, `true` ou `false`: a fotografia da ficha no momento da recolha, que liga as regras do §8.4 e os pontos 7, 8 e 9 do §8.7); `concorrentes_candidatos` (`[{ nome, evidencia, por_confirmar: true }]`, os candidatos com prova, `evidencia` em `autocompletar`, `perguntas`, `foruns`, `procura`); e `candidatos_sem_evidencia` (`[nome]`, só para a verificação). Quem escreve as perguntas nunca recebe `candidatos_sem_evidencia`, nem os itens da voz que os nomeiam, e nas `recusadas` o nome vem tapado (`[candidato sem prova]`): a rota `GET /api/brain/jobs`, a escrita na hora e o `export-all.mts` passam pelo `semOsCandidatosSemProva` (`src/lib/voz-do-cliente/concorrentes.ts`), e a leitura por SQL da Routine salta estes pedidos. Com `ficha_vazia: true`, a verificação lê o dicionário da língua das perguntas (`src/lib/voz-do-cliente/dicionarios/`, listas Hunspell pt-PT, en e fr, com as licenças ao lado) e recusa tudo se ele não carregar; compara o texto com as marcas que o Tracker já conhece (`marcas-conhecidas.ts`: concorrentes de todos os clientes, nomes dos clientes, lista curada por mercado, com as marcas que são expressões comuns em `MARCAS_AMBIGUAS_DO_MERCADO`, e os contextos em que cada uma conta descritos no ponto 9 do §8.7); e passa as aceites pelo papel `classificar` de `## Tracker product models` (`nomes-pelo-modelo.ts`), que só aponta nomes, com o custo em `job_runs` (`nomes-pelo-modelo`). Sem o papel, vale o modelo de recurso; se a chamada falhar, passar do prazo ou a resposta não for JSON estrito com uma entrada por pergunta, todas as perguntas do pedido voltam ao gerador, e numa escrita na hora a reescrita vai para a Routine.
 - **As primeiras perguntas de um cliente novo são escritas pelo Tracker, não pela Routine** (`context.escrita_imediata`, `src/lib/primeiras-perguntas/escrever.ts`). O sistema são as secções `## 1. Princípios`, `## 2. Categorias` e `## 8. Descoberta de prompts por persona` de `prompts.md`, lidas pelo cabeçalho no início de linha; sem uma delas, o pedido segue para a Routine. Renomear um destes três cabeçalhos passa o onboarding inteiro para a Routine, sem erro. A resposta é `{"items": [...]}` com o contrato do §8.4, em lotes de até 30. Enquanto escreve, o Tracker reserva o pedido (`brain_jobs.status = 'processing'`, com `context.escrita_desde`); a Routine só lê `pending`, e o `POST /api/brain/jobs` devolve `reservado` sem tocar num pedido reservado. Quando a escrita falha, o pedido volta a `pending` e a Routine é acordada; uma reserva parada há mais de 30 minutos volta na exportação seguinte ou na passagem do ops-health.
@@ -459,6 +474,15 @@ semana fechada), nunca na skill.
 Acrescentar regras de escrita ou exemplos é seguro; renomear campos da
 forma, ou mudar um teto de caracteres para cima, parte a validação:
 coordenar com PR no Tracker.
+
+---
+
+### Contrato 23: muito citados e não marcados (Concorrentes, Visão geral, O que mudou)
+
+**Producer:** `references/competitor_filtering.md` § `## 2e. Highly cited and not marked (the Tracker notice)`. **Consumer:** `destaque-ai-tracker/src/lib/skill/muito-citados.ts` (leitura) e `src/lib/competitors/muito-citados.ts` (a conta).
+
+- A tabela `| chave | valor | o que decide |` é lida por chave: `posicao_do_limiar` (inteiro de 1 a 20), `subida_apos_recusa` (número de 1 a 10, vírgula ou ponto) e `classificacoes` (buckets separados por vírgula; um bucket que o Tracker não conhece é ignorado, `peer` nunca entra). Uma chave que falte ou não se leia vale o recurso do Tracker (5, 1,5 e `adjacent_vendor, adjacent_consultancy, unclassified`), chave a chave.
+- A conta (presença sobre as respostas medidas da semana, a mesma da coluna Presença do ranking dos Concorrentes) está em código. Mudar um número é só editar a tabela; mudar o que a regra compara é trabalho no Tracker.
 
 ---
 
@@ -554,6 +578,8 @@ não segue ligações.
 
 | Data | Mudança | Impacto |
 |---|---|---|
+| 2026-12-14 | **Contrato 23 (muito citados e não marcados) criado.** `competitor_filtering.md` ganha § 2e: a regra do aviso de marcas muito citadas que não são concorrentes diretos, com a tabela `posicao_do_limiar`, `subida_apos_recusa` e `classificacoes`. | Tracker lê a tabela ao desenhar os Concorrentes, a Visão geral e O que mudou; mudar um número não precisa de deploy. |
+| 2026-12-10 | **Contrato 18: a pergunta diz o país.** `prompts.md` §8.4 ganha a regra (uma pergunta não branded para um mercado de um só país nomeia o país, uma região ou uma cidade, com a medição dos 15 Radars) e o §8.7 o ponto 10 (o que o Tracker recusa e o que conta como lugar). Fora da fatia §1-§3, por isso o Deck Builder não muda. Sem chaves, cabeçalhos ou tabelas novos. | Tracker: `verificarPropostas` recusa no mercado `PT` a pergunta sem lugar e devolve-a ao gerador pelo §8.8; as primeiras perguntas escritas na hora e a Routine leem a regra no §8.4. |
 | 2026-11-22 | **Trava de injeção antes do automerge.** `scripts/trava-injecao.mjs` (com testes) corre no `routine-automerge.yml` antes do merge, sobre as linhas acrescentadas; com achados ou erro, retém o merge e abre um PR em rascunho com a etiqueta `trava-injecao`. `daily-prompt.md`, `routines/` e `SKILL.md` saem da lista do automerge. Limite declarado: o YAML do ramo enviado corre e o main não tem rulesets. Sem chaves, cabeçalhos ou tabelas novos. | Nenhum no formato. Tracker e Deck Builder podem receber uma atualização da routine mais tarde, quando a trava a retém para revisão. |
 | 2026-11-08 | **Contrato 10 estendido: taxa de pesquisa.** `models.md` ganha `## Search prices` (OpenAI, Anthropic, Google, xAI e Meta, lidos nas páginas de preços de cada fornecedor a 8 Nov 2026). O validador passa a verificar as duas tabelas de preços. | Tracker: o `cost_usd` de uma chamada com pesquisa passa a somar as pesquisas; sem taxa para o modelo, o custo fica desconhecido em vez de ficar por baixo. Deck Builder não lê preços. |
 | 2026-11-05 | **Contrato 20 (perfis da marca) criado.** `gap_action_mapping.md` ganha § "Onde a marca tem perfil (o ecrã Entidade)": que plataformas contam, e os diretórios de setor que contam pelos concorrentes. | Tracker lê a tabela na recolha dos perfis; acrescentar um diretório é uma linha, sem deploy, quando o Tracker já reconhece o endereço. |

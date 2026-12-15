@@ -473,7 +473,8 @@ respostas" no porquê.
 
 **Devolve um veredicto por cada uma**, no campo `revalidations`, ao lado
 dos `items`. Não é opcional: desde 2 Out 2026 o servidor **recusa o
-pedido inteiro** se faltar o veredicto de uma aberta sem `check_key`, e
+pedido inteiro** se faltar o veredicto de uma aberta sem `check_key`, ou
+de uma aberta com `check_key` que chegue com `rever_texto: true`, e
 devolve os ids em falta. Nesse dia a corrida criou uma ação nova e não
 revalidou nenhuma das 16 abertas. Não ter nada a mudar é `keep`:
 
@@ -517,10 +518,23 @@ Oito regras duras:
 - **Duas abertas que respondem à mesma pergunta são uma.** Fica a mais
   completa (a que tem a peça preparada mais útil); a outra é `drop`, com o
   `why` a dizer qual fica.
-- **As que trazem `check_key` já foram revalidadas em código** antes de
-  este pedido existir: o scan corre, o check passa, a ação fecha-se
-  sozinha. Se uma delas chega aqui, é porque o facto continua verdadeiro.
-  Não a feches por teres outra opinião sobre o check.
+- **As que trazem `check_key` fecham-se em código quando o check passa**:
+  o scan corre, o check passa, a ação sai sozinha. Se uma delas chega
+  aqui, o check continua a falhar, e não a feches por teres outra opinião
+  sobre ele. **Mas o texto não se revalida sozinho.** Quando chega com
+  `rever_texto: true`, o detalhe do check no último scan
+  (`detalhe_de_hoje`) já não é aquele sobre o qual o texto foi escrito
+  (`detalhe_visto`, nulo nas ações anteriores a 2 Dez 2026). Devolve
+  `rewrite` com o número, as páginas e a data de hoje em todos os campos
+  que diziam os antigos; `keep` só quando o texto não cita nada do que
+  mudou (um `keep` não escreve texto, mesmo que traga campos). O
+  progresso («desceu de 20 de 65 para 10 de 65») vai no `why`, não no
+  `rationale`: o `rationale` diz o estado de hoje. O servidor recusa um
+  `keep` ou `rewrite` que deixe no texto um par «N de M» ou um caminho do
+  detalhe antigo que o de hoje já não diz. A 2 Dez 2026 a ação de um
+  cliente bancário dizia «20 de 65 páginas fora do sitemap, a começar por
+  /cartoes-credito e /planos» com o scan a dar 10 de 65 e as duas páginas
+  já no sitemap.
 - **O `id` é o que veio.** Um id que não esteja na lista é recusado.
 
 ### 2d. Antes de mandar publicar, vê o que o site já tem

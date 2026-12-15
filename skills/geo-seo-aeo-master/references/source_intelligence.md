@@ -179,6 +179,302 @@ sempre com dois números no mesmo ecrã.
      tipos de fonte dominantes, mudanças vs semana anterior, e
      confirmações/contradições dos playbooks. -->
 
+## 2026-12-07 (todas as auditorias analisadas da semana: marcas e radares setoriais)
+
+Base: só respostas com pesquisa (`augmented`), analisadas, sem erro, sem
+mock e sem sentinela, recolhidas no browser, das semanas de 30 Nov e 7
+Dez. Entre 209 e 316 respostas por motor na semana de 7 Dez. Densidade em
+domínios DISTINTOS por resposta, como nas entradas anteriores. Os
+domínios do aviso de cookies (`onetrust.com`, `cookiepedia.co.uk`) e a
+atribuição do mapa (`mapbox.com`) ficam fora.
+
+**Os números de 30 Nov não são os da entrada anterior.** Depois de ela
+ser escrita foram analisadas mais auditorias dessa semana (de 214 a 249
+respostas por motor passou a 253 a 319), e a semana foi recontada sobre a
+base de hoje. E a composição da amostra mudou entre as duas semanas: duas
+marcas medidas a 30 Nov não estão a 7 Dez e entra outra, de outro setor.
+O que se segue compara a mesma regra de contagem, não as mesmas marcas.
+
+### Densidade de fontes por resposta (domínios distintos)
+
+| Motor | 30 Nov | 7 Dez | Só as citadas, 7 Dez | Sem fonte nenhuma, 7 Dez |
+|---|---|---|---|---|
+| Grok (aplicação) | 38,0 | 38,5 | 0,4 | 2 de 316 |
+| Meta AI | 15,2 | 14,8 | 0,2 | 38 de 316 |
+| Claude (aplicação) | 12,2 | 11,1 | 2,9 | 75 de 316 |
+| Mistral (aplicação) | 22,7 | 8,5 | 3,6 | 46 de 316 |
+| Copilot no Bing (aplicação) | 9,5 | 8,5 | 3,1 | 0 de 209 |
+| ChatGPT (aplicação) | 8,4 | 8,4 | 4,0 | 36 de 316 |
+| DeepSeek (aplicação) | 8,1 | 7,9 | 7,2 | 3 de 285 |
+| AI Mode (página) | 6,9 | 7,3 | 7,3 | 55 de 316 |
+| Perplexity (aplicação) | 5,8 | 7,1 | 5,0 | 0 de 316 |
+| AI Overviews (página) | 7,1 | 7,0 | 7,0 | 43 de 301 |
+| Copilot (aplicação) | 6,1 | 6,1 | 2,8 | 31 de 316 |
+| Gemini (aplicação) | 4,2 | 4,4 | 3,2 | 55 de 316 |
+
+**Mistral cai de 22,7 para 8,5 domínios por resposta, e o degrau é de
+um dia para o outro.** Itens de fonte por resposta, por dia de recolha:
+34,2 a 24 Nov e 28,1 a 25 Nov; 9,0 a 30 Nov, 9,6 a 2 Dez, 8,4 a 4 Dez.
+Caem as lidas (27,4 para 5,7) e as citadas (6,8 para 3,9), e as
+respostas encurtam (2768 para cerca de 2000 caracteres). O degrau
+coincide com a troca da versão da extensão de recolha entre 25 e 30 Nov.
+A hipótese mais provável é a leitura da página e não o motor; até ser
+confirmada, a série do Mistral não se compara através dessa data. O
+`apnews.com`, que a 30 Nov era lido em 37 respostas e só pelo Mistral,
+desaparece da lista com a mesma mudança.
+
+**Copilot no Bing: sem bloco do Copilot em 107 de 316 pesquisas**, contra
+25 de 319 a 30 Nov. Por isso a base do motor desce para 209. A ausência
+do bloco é dado e não falha, mas uma subida desta ordem numa semana é para
+vigiar.
+
+**As fontes brasileiras no Copilot no Bing recuam para metade.**
+Respostas com um `.br` entre as citadas: 67 a 30 Nov, 29 a 7 Dez. Não
+desaparecem, o que mantém em aberto a leitura da semana passada (a
+localização da sessão do Bing, e não uma escolha do motor). Nos outros
+motores a fatia mexe pouco: o Claude lê `.br` em 100 respostas e cita em
+5, o Grok lê em 151 e cita em 1.
+
+**Perplexity sobe de 5,8 para 7,1** pelas lidas: respostas com fontes
+marcadas como só lidas passam de 39 para 64. As citadas mexem pouco (4,7
+para 5,0). Uma semana só.
+
+**Meta AI continua sem separar lidas de citadas** (0,2 citadas por
+resposta pela terceira semana). A regra da entrada de 30 Nov mantém-se:
+a separação da Meta AI não se usa.
+
+### Que tipo de fonte domina, por motor
+
+Contagem por respostas que trazem o domínio (lido ou citado).
+
+| Motor | Tipo dominante, 7 Dez | Exemplos (respostas) |
+|---|---|---|
+| Grok | perfis profissionais e imprensa económica | pt.linkedin.com 106, eco.sapo.pt 67, deco.proteste.pt 66, youtube.com 60, marketeer.sapo.pt 56 (de 316) |
+| Claude | imprensa económica, consumo e reclamações | eco.sapo.pt 95, deco.proteste.pt 58, executivedigest.sapo.pt 50, jornaleconomico.sapo.pt 49, portaldaqueixa.com 49 (de 316) |
+| ChatGPT | defesa do consumidor, site da marca e selos | deco.proteste.pt 42, site próprio do cliente 40, marcarecomendada.pt 34, flowup.agency 28, developers.google.com 20 (de 316) |
+| Perplexity | site da marca e consumo | site próprio do cliente 51, deco.proteste.pt 38, eco.sapo.pt 15, medis.pt 15, multicare.pt 15 (de 316) |
+| Copilot | site da marca e agências | site próprio do cliente 37, flowup.agency 23, catarinaantunes.pt 20, studio351.pt 18, deco.proteste.pt 15 (de 316) |
+| Copilot no Bing | site da marca, consumo e comparadores | site próprio do cliente 35, deco.proteste.pt 28, comparaja.pt 23, medis.pt 18, dageno.ai 16 (de 209) |
+| Meta AI | guias de expatriados, agências e diretórios | portugalmapped.com 26, site próprio do cliente 26, blendd.pt 22, sortlist.com 21, unlockportugal.co 21 (de 316) |
+| DeepSeek | imprensa económica e de marketing, agências | eco.sapo.pt 33, marketeer.sapo.pt 33, flowup.agency 31, linkedin.com 29, site próprio do cliente 29 (de 285) |
+| Mistral | site da marca, guias de expatriados e consumo | site próprio do cliente 39, how-to-portugal.com 32, deco.proteste.pt 29, flowup.agency 27, catarinaantunes.pt 20 (de 316) |
+| AI Overviews | site da marca, UGC e vídeo | site próprio do cliente 51, reddit.com 50, youtube.com 50, instagram.com 46, facebook.com 34 (de 301) |
+| AI Mode | site da marca, fórum e consumo | site próprio do cliente 63, reddit.com 61, deco.proteste.pt 40, youtube.com 29, instagram.com 28 (de 316) |
+| Gemini | fórum e site da marca | reddit.com 39, site próprio do cliente 37, comparaja.pt 15, timeout.pt 15, marcogouveia.pt 14 (de 316) |
+
+**O site próprio do cliente sobe no AI Overviews e no AI Mode.** No AI
+Overviews passa de 28 para 51 respostas e de quinto para primeiro; no AI
+Mode de 43 para 63, também para primeiro. O UGC continua nos lugares
+seguintes (Reddit, YouTube, Instagram), portanto o perfil dos dois motores
+do Google não muda: a página da marca ganha lugar ao lado dele. Parte pode
+ser a composição da amostra; uma semana só.
+
+**As fontes oficiais recuam, e a causa é a amostra.** As duas marcas que
+saíram estavam em setores onde o `literaciafinanceira.pt`, o Banco de
+Portugal e o `gov.pt` dominavam as fontes; com elas fora, esses domínios
+saem dos topos do ChatGPT, do Copilot, do Copilot no Bing e do Gemini. O
+radar setorial da banca, medido nas duas semanas, mantém-se igual (70 e 71
+respostas com fonte oficial em 96).
+
+**Confirmações dos playbooks, oitava semana seguida:** o AI Overviews e o
+AI Mode mantêm Reddit, YouTube e Instagram no topo; o Grok mantém o
+LinkedIn e a imprensa económica portuguesa; o `reddit.com` continua em
+primeiro no Gemini. **A `deco.proteste.pt` está entre os seis primeiros
+em nove dos doze motores** e o site próprio do cliente em dez dos doze.
+
+### Tipo de fonte por categoria de pergunta (todos os motores juntos)
+
+Percentagem das respostas da categoria com pelo menos um domínio do tipo.
+As listas de cada tipo são curtas e explícitas (UGC: Reddit, YouTube,
+Instagram, Facebook, TikTok, Threads, LinkedIn, Medium, dev.to; consumo:
+DECO Proteste, Portal da Queixa, ComparaJá, Doutor Finanças, Selectra,
+KuantoKusta, Marca Recomendada; oficial: `.gov.pt`, Banco de Portugal,
+ERSE, ANACOM, ASF, CMVM, Literacia Financeira; imprensa: ECO, Jornal
+Económico, Executive Digest, Observador, Público, Expresso, DN, JN, CM,
+SIC Notícias, RTP, Renascença, Marketeer, Dinheiro Vivo, Negócios,
+Idealista, Time Out, NiT, Pplware, SAPO; diretórios: Sortlist, Clutch,
+GoodFirms, G2, Trustpilot, Capterra), portanto são pisos e não totais.
+As duas semanas foram contadas com estas listas.
+
+| Categoria | Respostas, 7 Dez | Com fonte | UGC | Consumo | Oficial | Imprensa | Diretórios |
+|---|---|---|---|---|---|---|---|
+| comparação direta | 482 | 68% (72%) | 12% | 10% | 3% (11%) | 14% | 15% |
+| funcionalidade específica | 785 | 95% | 18% | 22% | 12% (18%) | 24% | 8% |
+| categoria genérica | 1101 | 87% | 22% | 18% | 9% (14%) | 20% | 9% |
+| recomendação local | 814 | 98% | 16% | 10% | 3% (6%) | 28% | 16% |
+| comparação de preço | 457 | 95% | 14% | 27% | 11% (21%) | 19% | 11% |
+
+Entre parêntesis, 30 Nov, só onde a diferença passa de três pontos.
+
+**A comparação direta continua a ser a categoria com menos respostas com
+fonte**: 68% a 7 Dez, 72% a 30 Nov, contra 87% a 98% nas outras. Terceira
+semana seguida (69% a 23 Nov). Já é padrão: quando a pergunta nomeia as
+marcas, os motores respondem mais vezes sem ir buscar fontes. A descida
+da coluna oficial em todas as categorias é a mudança de amostra descrita
+acima, não uma mudança dos motores.
+
+### Lidas e citadas (ChatGPT, Claude, Mistral, Copilot, Gemini, Perplexity, Copilot no Bing)
+
+Grok e Meta AI ficam fora pelas razões das entradas anteriores. O site
+próprio de cada cliente fica fora desta lista.
+
+**Os mais lidos e menos citados continuam a ser blogues de ferramentas e
+imprensa generalista.** Com pelo menos 25 respostas a lê-los, a 7 Dez:
+`ranktracker.com` 0 citadas em 26, `dageno.ai` 1 em 30, `rtp.pt` 3 em 27,
+`g2.com` 5 em 37, `pplware.sapo.pt` 5 em 31, `dn.pt` 5 em 26,
+`observador.pt` 11 em 44, `executivedigest.sapo.pt` 19 em 73. O
+`ranktracker.com` e o `dageno.ai` repetem a semana de 30 Nov (2 em 38 e
+1 em 33), e o `rtp.pt` também (4 em 26): segunda semana seguida, o que já
+os qualifica como padrão da barreira entre ser lido e ser citado na
+categoria das ferramentas de pesquisa.
+
+## 2026-11-30 (todas as auditorias analisadas da semana: marcas e radares setoriais)
+
+Base: só respostas com pesquisa (`augmented`), analisadas, sem erro, sem
+mock e sem sentinela, recolhidas no browser, das semanas de 23 e 30 Nov.
+Entre 214 e 249 respostas por motor na semana de 30 Nov. Densidade em
+domínios DISTINTOS por resposta, como nas entradas anteriores. Os
+domínios do aviso de cookies (`onetrust.com`, `cookiepedia.co.uk`) e a
+atribuição do mapa (`mapbox.com`) ficam fora.
+
+**Primeira semana com a recolha inteira no browser, e isso é uma quebra
+de série.** Os doze motores com pesquisa vêm todos da aplicação ou da
+página, e a metade sem pesquisa (`knowledge`) deixou de correr a 23 Nov.
+Para a comparação ficar limpa, a semana de 23 Nov foi recontada só com
+as linhas recolhidas no browser: saem as poucas respostas com pesquisa
+que ainda vinham da API e as do fornecedor de SERP no AI Overviews e no
+AI Mode. Por isso os números de 23 Nov do AI Overviews (7,2) e do AI
+Mode (8,2) não são os da entrada anterior (6,9 e 7,7), que misturava as
+duas vias.
+
+### Densidade de fontes por resposta (domínios distintos)
+
+| Motor | 23 Nov | 30 Nov | Só as citadas, 30 Nov | Sem fonte nenhuma, 30 Nov |
+|---|---|---|---|---|
+| Grok (aplicação) | 36,9 | 36,0 | 0,4 | 1 de 249 |
+| Mistral (aplicação) | 24,8 | 26,9 | 6,2 | 10 de 249 |
+| Meta AI | 15,9 | 15,3 | 0,2 | 31 de 249 |
+| Claude (aplicação) | 12,3 | 12,6 | 3,5 | 58 de 249 |
+| Copilot no Bing (aplicação) | 3,8 | 9,5 | 2,7 | 0 de 226 |
+| ChatGPT (aplicação) | 7,7 | 8,2 | 3,9 | 37 de 249 |
+| DeepSeek (aplicação) | 7,7 | 8,2 | 7,4 | 2 de 249 |
+| AI Overviews (página) | 7,2 | 7,5 | 7,5 | 23 de 214 |
+| AI Mode (página) | 8,2 | 7,4 | 7,4 | 38 de 249 |
+| Copilot (aplicação) | 5,8 | 6,0 | 3,0 | 45 de 249 |
+| Perplexity (aplicação) | 6,4 | 5,6 | 4,7 | 0 de 249 |
+| Gemini (aplicação) | 4,0 | 4,3 | 3,1 | 38 de 249 |
+
+**Copilot no Bing passa de 3,8 para 9,5 domínios por resposta, e a causa
+é a leitura.** Em 23 Nov nenhuma resposta trazia fontes marcadas como só
+lidas; em 30 Nov trazem-nas 225 das 249 linhas recolhidas, desde o primeiro
+dia de recolha (24 Nov). As citadas descem até de 3,8 para 2,7. É o
+extrator a ver mais do painel, não o motor a citar mais.
+
+**E no mesmo motor aparecem fontes brasileiras que não havia.** Respostas
+com pelo menos um domínio `.br`: 3 de 234 a 23 Nov, 89 de 226 a 30 Nov.
+Dessas, 57 têm um `.br` entre as CITADAS (`layerup.com.br` e
+`pwrmarketingdigital.com.br` em 17 respostas cada, `jusbrasil.com.br` e
+`jornalempresasenegocios.com.br` em 9). Nos outros motores a fatia `.br`
+mexe pouco (Copilot 8 e 8, Claude 81 e 72, Grok 103 e 94). Uma semana
+só, e o mais provável é a localização da sessão do Bing e não uma
+mudança de escolha do motor: fica por confirmar antes de se ler como
+comportamento.
+
+**Meta AI quase deixa de marcar fontes como citadas.** A densidade total
+fica (15,9 para 15,3), mas as citadas caem de 2,1 para 0,2 por resposta.
+Por dia de recolha: a 17 Nov eram 558 elementos citados em 123
+respostas; desde 20 Nov são entre 4 e 38 por dia, com as lidas no mesmo
+nível. A mudança começou a meio da semana anterior e é de forma da
+página ou do extrator, não do motor. Até ser confirmada, a separação
+lida e citada da Meta AI não se usa.
+
+**Gemini na aplicação, terceira semana de recuperação.** Respostas sem
+fonte: 108 de 394 a 16 Nov, 60 de 264 a 23 Nov, 38 de 249 a 30 Nov
+(15%).
+
+### Que tipo de fonte domina, por motor
+
+Contagem por respostas que trazem o domínio (lido ou citado).
+
+| Motor | Tipo dominante, 30 Nov | Exemplos (respostas) |
+|---|---|---|
+| Grok | perfis profissionais e imprensa económica | pt.linkedin.com 95, eco.sapo.pt 56, executivedigest.sapo.pt 50, jornaleconomico.sapo.pt 50, sapo.pt 49 (de 249) |
+| Claude | imprensa económica, reclamações e consumo | eco.sapo.pt 64, portaldaqueixa.com 45, executivedigest.sapo.pt 43, deco.proteste.pt 34, jornaleconomico.sapo.pt 33 (de 249) |
+| ChatGPT | defesa do consumidor, agências e site da marca | deco.proteste.pt 34, flowup.agency 27, site próprio do cliente 25, marcarecomendada.pt 18, developers.google.com 17 (de 249) |
+| Perplexity | site da marca, consumo e portal generalista | site próprio do cliente 27, deco.proteste.pt 25, sapo.pt 15, developers.google.com 13, marcogouveia.pt 12 (de 249) |
+| Copilot | site da marca e documentação técnica | site próprio do cliente 19, learn.microsoft.com 18, developers.google.com 13, flowup.agency 13, ricavida.pt 11 (de 249) |
+| Copilot no Bing | site da marca, comparadores e blogues brasileiros | site próprio do cliente 23, comparaja.pt 23, deco.proteste.pt 21, layerup.com.br 17, pwrmarketingdigital.com.br 17 (de 226) |
+| Meta AI | agências, diretórios e plataformas de artigos | flowup.agency 28, sortlist.com 20, goodfirms.co 19, dev.to 18, medium.com 18 (de 249) |
+| DeepSeek | perfis profissionais, site da marca e agências | linkedin.com 35, site próprio do cliente 34, flowup.agency 31, eco.sapo.pt 27, sortlist.com 24 (de 249) |
+| Mistral | consumo, ferramentas da própria categoria e agência noticiosa | deco.proteste.pt 45, amicited.com 44, airanklab.com 38, apnews.com 37, flowup.agency 35 (de 249) |
+| AI Overviews | UGC e vídeo | reddit.com 54, youtube.com 46, instagram.com 35, facebook.com 32, deco.proteste.pt 18 (de 214) |
+| AI Mode | fórum, vídeo, UGC e consumo | reddit.com 43, youtube.com 28, deco.proteste.pt 27, instagram.com 25, site próprio do cliente 20 (de 249) |
+| Gemini | fórum, agências e comparadores | reddit.com 30, flowup.agency 16, comparaja.pt 15, site próprio do cliente 15, marcogouveia.pt 12 (de 249) |
+
+**Os topos quase não mexem face a 23 Nov.** Com a mesma composição de
+amostra e a mesma via de recolha, os cinco primeiros domínios de cada
+motor repetem-se na maioria; o que sobe é imprensa económica no Claude
+(`executivedigest.sapo.pt` de 18 para 43 respostas, `pplware.sapo.pt` de
+19 para 30) e plataformas de artigos na Meta AI (`dev.to` de 6 para 18).
+Uma semana só.
+
+**Confirmações dos playbooks, sétima semana seguida:** o AI Overviews
+continua o motor mais UGC (Reddit, YouTube, Instagram e Facebook nos
+quatro primeiros), e o AI Mode na página mantém o mesmo perfil pela
+segunda semana; o Grok mantém o LinkedIn e a imprensa económica
+portuguesa no topo; o `reddit.com` continua em primeiro no Gemini e
+entre os mais presentes do Perplexity (11 respostas).
+
+**A `deco.proteste.pt` está entre os sete primeiros em oito dos doze
+motores** (de 18 respostas no AI Overviews a 46 no Grok), e **o site
+próprio do cliente também em oito dos doze**, em primeiro no Perplexity,
+no Copilot e no Copilot no Bing. Os dois padrões repetem a semana
+anterior, agora com a recolha toda no browser, e a leitura é a mesma: a
+defesa do consumidor é escolhida pelo tipo de pergunta, e o site da
+marca pesa mais quando a amostra tem poucas marcas.
+
+### Tipo de fonte por categoria de pergunta (todos os motores juntos)
+
+Percentagem das respostas da categoria com pelo menos um domínio do tipo.
+As listas de cada tipo são curtas e explícitas (UGC: Reddit, YouTube,
+Instagram, Facebook, TikTok, Threads, LinkedIn, Medium, dev.to; consumo:
+DECO Proteste, Portal da Queixa, ComparaJá, Doutor Finanças, Selectra,
+KuantoKusta, Marca Recomendada; oficial: `.gov.pt`, Banco de Portugal,
+ERSE, ANACOM, ASF, CMVM, Literacia Financeira; diretórios: Sortlist,
+Clutch, GoodFirms, G2, Trustpilot, Capterra), portanto são pisos e não
+totais.
+
+| Categoria | Respostas | Com fonte | UGC | Consumo | Oficial | Imprensa | Diretórios |
+|---|---|---|---|---|---|---|---|
+| comparação direta | 367 | 67% | 13% | 9% | 4% | 18% | 8% |
+| funcionalidade específica | 630 | 95% | 21% | 25% | 17% | 30% | 3% |
+| categoria genérica | 973 | 91% | 23% | 17% | 12% | 24% | 7% |
+| recomendação local | 573 | 97% | 16% | 8% | 5% | 29% | 13% |
+| comparação de preço | 387 | 96% | 20% | 26% | 13% | 25% | 3% |
+
+**A comparação direta é a categoria com menos respostas com fonte**: 67%
+a 30 Nov e 69% (262 de 379) a 23 Nov, contra 91% a 97% nas outras. Duas
+semanas seguidas. Quando a pergunta já nomeia as marcas, os motores
+respondem mais vezes sem ir buscar fontes. As outras repartições ficam
+estáveis: consumo e oficial pesam mais nas perguntas de preço e de
+funcionalidade (26% e 25% de consumo), os diretórios só na recomendação
+local (13%, 11% a 23 Nov).
+
+### Lidas e citadas (ChatGPT, Claude, Mistral, Copilot, Gemini, Perplexity, Copilot no Bing)
+
+Grok e Meta AI ficam fora: o Grok quase nunca marca uma fonte como
+citada (0,3 e 0,4 por resposta nas duas semanas) e a Meta AI mudou a
+marcação a 20 Nov.
+
+**Os domínios mais lidos e menos citados são agregadores e blogues de
+ferramentas, mais uma agência noticiosa.** Com pelo menos 25 respostas a
+lê-los, a 30 Nov: `apnews.com` 0 citadas em 37 (todas no Mistral),
+`dageno.ai` 1 em 33, `ranktracker.com` 2 em 38, `omelhordeportugal.pt`
+2 em 27, `how-to-portugal.com` 4 em 36, `neilpatel.com` 6 em 32. Estar
+na lista das lidas é o passo fácil; a imprensa generalista de rádio e
+televisão (`rtp.pt` 4 em 26, `rr.pt` 4 em 25) está no mesmo grupo. Uma
+semana só.
+
 ## 2026-11-23 (todas as auditorias analisadas da semana: marcas e radares setoriais)
 
 Base: só respostas com pesquisa (`augmented`), analisadas, sem erro, sem

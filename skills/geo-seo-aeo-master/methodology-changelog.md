@@ -8,6 +8,40 @@ Each entry: date, version, trigger, source, sections changed in `SKILL.md` or ot
 
 ---
 
+## 2026-12-10: Os playbooks dos motores e o cérebro passam a escrever em espanhol de Espanha
+
+- **Trigger:** o produto Periscopy passou a servir clientes em `es-ES` (10 Dez 2026, PR #1259 do Tracker), e três coisas que a skill escreve ficavam noutra língua: o «Cómo mejorar» de cada motor lia o bloco inglês, e a narrativa e as oportunidades de negócio não tinham instrução para o espanhol.
+- **O que muda:** `references/engine_playbooks.md` ganha o bloco `## Deck Builder/Tracker playbooks (ES)`, espelho do português e do inglês (13 motores, os mesmos itens pela mesma ordem), em espanhol de Espanha a tratar por tú, com os rótulos «Cómo decide:» e «Haz:». `references/narrative_templates.md` § 6 (regra 5) e `references/business_opportunities.md` § 6 e § 7 passam a dizer as quatro línguas do cliente, com o `es-ES` em espanhol de Espanha e tú. `scripts/validate-skill-tables.mjs` ganha o Contrato 6c: os blocos (EN) e (ES) têm as chaves e o número de itens do português. `INTERFACES.md` (Contrato 6) e `daily-agent/daily-prompt.md` dizem os blocos por língua e os rótulos.
+- **O que não muda:** o método, as alavancas e as fontes de cada motor; o bloco português e o inglês ficam como estavam. O Tracker reconhece «Haz:» e «Cómo decide:» a partir do PR que acompanha este (antes disso, o bloco (ES) aparece como texto corrido, sem a lista nem o botão de adotar): fundir primeiro o do Tracker.
+
+---
+
+## 2026-12-10: Cliques do AI Overviews e AI Mode passam a ler-se pela API do Search Console
+
+- **Trigger:** nova telemetria first-party (trigger listado em `SKILL.md` § Methodology evolution). A 9 Dez 2026 a Google acrescentou à Search Analytics API o parâmetro `scope: generativeAi`: cliques, impressões e CTR das funcionalidades de IA generativa (AI Overviews, AI Mode, Discover generativo) por página, com histórico desde 18 Mai 2026, sem posição média e sem consultas ([Search Central](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms), leitura direta).
+- **O que muda:** `references/metrics.md` (secção do AIO/AI Mode, ponto 7 da medição e "Google Search Console"): o que a 2 Dez estava escrito como "só na interface" passa a "na interface e na API". A linha de base de cliques do AIO/AI Mode pode ser recolhida automaticamente, sem exportações manuais.
+- **Por rever por uma pessoa (fora dos caminhos de routine):** `SKILL.md` § Audit workflow, no mesmo ponto já assinalado a 2 Dez: o acesso ao Search Console pedido no onboarding passa a servir também para recolha automática pelo Tracker.
+- **O que não muda:** nenhum cabeçalho, chave ou tabela lidos pelo Tracker ou pelo Deck Builder. A quota de impressões por grupo de consultas continua só na interface.
+
+---
+
+## 2026-12-09: O item 1 do playbook do ChatGPT passa a pedir a resposta escrita, com fonte
+
+- **Trigger:** passagem diária por motor. A 8 Dez 2026 a Ahrefs publicou uma comparação de ~3 mil páginas encontradas pelo ChatGPT para ~760 perguntas (GPT-6 Luna, Out a Nov 2026): 54% das citadas respondem à pergunta, contra 22% das ignoradas; a resposta no topo da página e o schema não separam ([Ahrefs](https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/), leitura direta a 9 Dez 2026).
+- **O que muda:** `references/engine_playbooks.md`, bloco `### chatgpt` (PT e EN), item 1 do Faz: acrescenta "com a resposta escrita por extenso e não só o tema tratado" e a fonte. `references/frameworks.md` §5 (secção nova sobre páginas citadas contra ignoradas) e `references/benchmarks.md` §58.
+- **O que não muda:** a ordem dos itens, nenhum cabeçalho, chave ou tabela lidos pelo Tracker ou pelo Deck Builder. Estudo correlacional: não sobe nenhuma alavanca nova, só dá fonte a uma que já lá estava.
+
+---
+
+## 2026-12-02: Cliques do AI Overviews e AI Mode passam a ser first-party; Favoritos entram nos playbooks da Google
+
+- **Trigger:** nova telemetria first-party (trigger listado em `SKILL.md` § Methodology evolution). A 1 Dez 2026 a Google pôs cliques e CTR nos relatórios de IA generativa do Search Console, a nível global, e começou a mostrar grupos de consultas com quota de impressões (em faixas de 20 pontos, rollout gradual) ([Search Central](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights), leitura direta). No mesmo dia juntou Preferred Sources e Follows em Favoritos, que passam a valer no AI Overviews e no AI Mode em todas as línguas ([documentação](https://developers.google.com/search/docs/appearance/favorites), leitura direta).
+- **O que muda:** `references/metrics.md` §5 e "Measurement tools" (a linha de base de cliques do AIO/AI Mode deixa de ser estimada; a quota de impressões por grupo de consultas complementa o Tracker sem o substituir). `references/engine_playbooks.md`, bloco `### google_aio` (PT e EN), itens 7 (Favoritos) e 8 (usar os grupos de consultas para achar buracos de conteúdo), e item 4 do `### google_ai_mode`. `references/frameworks.md` §5 (Favoritos como camada por utilizador na escolha de fontes) e `references/benchmarks.md` §57.
+- **Por rever por uma pessoa (fora dos caminhos de routine):** `SKILL.md` § Audit workflow devia pedir, no onboarding, acesso ao Search Console para ler cliques e CTR das funcionalidades de IA e o cartão de grupos de consultas; e a auditoria devia verificar se o site aparece na ferramenta de Favoritos. O post não fala da Search Analytics API: se o Tracker quiser ler estes números de forma automática, tem de esperar pela documentação da API.
+- **O que não muda:** nenhum cabeçalho, chave ou tabela lidos pelo Tracker ou pelo Deck Builder.
+
+---
+
 ## 2026-11-25: O Google-Extended deixa de ser alavanca do AI Overviews
 
 - **Trigger:** passagem diária por motor. A 24 Nov 2026 a Google atualizou duas páginas: [gen-ai-controls](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) ("Google-Extended status is not used as a ranking signal in Search and doesn't affect a site's inclusion in Search"; na tabela, ficar no AI Overviews e no AI Mode e limitar treino noutros produtos faz-se com "Disallow Google-Extended") e [Google-Extended](https://developers.google.com/crawling/docs/google-extended) (o grounding coberto é "aside from Search and other Search services"; a presença no AI Overviews e no AI Mode é da opção de IA generativa do Search Console). Lidas diretamente a 25 Nov. No mesmo dia, [Attribution and factuality in Search generative AI features](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality): só entram como links páginas indexadas e elegíveis para snippet.

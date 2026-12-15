@@ -4,7 +4,7 @@ Reference for `geo-seo-aeo-master`. Used by the Tracker (`askWithSkill('generate
 
 These are not boilerplate. They are *structural skeletons*: the data fills them. The editorial voice is enforced via the principles in `SKILL.md` §115 (Economist register, no hype). The templates here are about *what to say in what order*, not phrasing.
 
-Last refresh: 23 Sep 2026 (§ 2c brand perception added).
+Last refresh: 10 Dec 2026 (§ 6 rule 5: the four client languages, with Spain Spanish and tú for `es-ES`). Before: 23 Sep 2026 (§ 2c brand perception added).
 
 ---
 
@@ -136,6 +136,29 @@ fraction with a bar, the rest opening on demand. The narrative carries:
   the cover said «144 de 387»: the three extra rows were `[sem AI
   Overview]`. Two denominators for the same week are a mistake the client
   catches.
+- **Same fact, same number, everywhere in the week** (5 Dec 2026). A
+  reading told a client that complaint sites were a source in "10 of 72"
+  brand answers while the plan said "15 of 72" for one of those sites
+  alone, and that a source appeared in 144 answers while the sources
+  section said 169 (one base excluded brand questions, the other did not).
+  Count a fact once, with one definition (cited or used as a source, which
+  surfaces, which base), and reuse that number. When a block has to use
+  another base, the sentence names it ("in all 359 answers, brand
+  questions included").
+- **A technical recommendation is checked against the site scan first.**
+  Before telling the client to open robots.txt to a crawler, to add a
+  schema type or to fix a page, read what the scan in the context says
+  about it. The same reading recommended "make sure the site is open to
+  ClaudeBot, Meta-ExternalAgent and PerplexityBot" while the scan said no
+  major AI crawler was blocked; a technical team reads that as not having
+  looked. If the scan says it is fine, the recommendation does not exist;
+  if the scan did not measure it, say so instead of recommending it.
+- **A claim only the engines make is never written as a fact.** "The 2026
+  DECO results in which the brand leads" was written as fact in one block
+  while another said those numbers were only quoted by the engines and not
+  confirmed at the source. Until the source itself is read, the sentence
+  says who claims it ("4 of 12 answers say the brand leads satisfaction;
+  not confirmed at DECO"), in every block that mentions it.
 
 The exact contract, with what the card does when a field is missing, is in
 the Tracker routine spec (`routines/tracker-brain.md`, section on
@@ -352,7 +375,7 @@ These apply to every block above:
 2. **No marketing adjectives.** *Excellent*, *revolutionary*, *game-changer*, *next-level*, *unlock*, *leverage*, *the future is here*. Banned.
 3. **Numbers with units and dates.** *"TTFB 173-225 ms (mediana de 5 corridas, Maio 2026)"* not *"rápido"*.
 4. **Citations for any non-trivial claim.** Inline link or footnote.
-5. **PT-PT for client-facing prose**; EN preserved for technical identifiers, tool names, paper titles.
+5. **The client's language for client-facing prose** (`locale`: `pt-PT`, `en`, `fr-FR` or `es-ES`); EN preserved for technical identifiers, tool names, paper titles. Each language is written in that language, never converted word for word from the Portuguese (`references/glossario.md`). `pt-PT`: "você", Acordo de 1990. `en`: British spelling. `fr-FR`: France French, "vous", a non-breaking space before `: ; ? ! %` and inside « ». `es-ES`: **Spain Spanish, never Latin American; address the reader as tú** in the imperative of that form ("Publica", "Revisa", "Mantén"), never usted, and vosotros for the plural; Spain vocabulary (ordenador, móvil, coste, informe, enlace), opening `¿` and `¡`, every accent, "solo" without an accent, a space before the percent sign (`24 %`), a decimal comma, thousands with a dot and four digits without a separator (`1894`), interface names in « » with no inner space (`«Plan»`), and the method terms of the glossary (tasa de citación, cuota de voz, competidor, búsqueda web). Engine quotes stay as the engine wrote them.
 6. **Honest about uncertainty.** *"Vendor data, treat as directional"*, *"PT-PT-specific evidence is thin"*.
 7. **No invented statistics.** If a number doesn't have a source in `benchmarks.md`, omit it.
 8. **No speculation about competitor strategy.** Describe their movements; do not narrate their intent.
@@ -387,4 +410,4 @@ The template skeleton above is filled deterministically where data is structured
 
 These templates evolve with feedback from real client work. The first two months of destaque.ai self-audit will be the calibration period; templates may tighten after.
 
-Last refresh: 23 Sep 2026 (§ 2c brand perception added).
+Last refresh: 10 Dec 2026 (§ 6 rule 5: the four client languages, with Spain Spanish and tú for `es-ES`). Before: 23 Sep 2026 (§ 2c brand perception added).

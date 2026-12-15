@@ -203,3 +203,27 @@ Uma linha por execução semanal: data, dimensões cobertas, candidatos descober
 - Anomalias: (1) ChatGPT, Gemini, Grok não verificados — SoV apenas /5 (Claude). (2) Prompt 5 sem nenhuma entidade PT nomeada; artigo do AISO Hub usado sem atribuição, não contado. (3) destaque.ai desce de 4/5 para 2/5; Marketing Gabriel sobe para 1.º em P3 e P4 com o comunicado de Fevereiro. Snapshot de uma semana — confirmar em 11-30/12-07 antes de ler como tendência. (4) Pesquisas D2 por 3HASH e Marketing Gabriel devolveram só ruído (homónimos); sem movimentos verificáveis.
 - Engines (Dimensão 1): chatgpt ✗ (sem acesso) · claude ✓ (web search) · gemini ✗ (sem acesso) · grok ✗ (sem acesso)
 - Report: competitor-monitor/reports/2026-11-24.md
+
+## 2026-12-01
+- Dimensões cobertas: D0 (descoberta), D1 (5 prompts fixos, Claude augmented /5), D2, D3, D4.
+- Candidatos descobertos: Diogo Cortez (Braga, freelancer no Contra, adjacent_consultancy) adicionado. Rejeitados: PIPECODES (Évora, só etiqueta no diretório Semrush — em observação), Webcomum (sem serviço GEO confirmado), Republica 45 (sem GEO), Reply (internacional), Multlinks (brasileira, sem GEO verificado). Mantêm-se fora: Claneo, AppLabx, DevCommX, Percepto Digital. Mercado passa a 29 concorrentes rastreados.
+- SoV history: 8 linhas adicionadas (destaque.ai 4/5, Marketing Gabriel 2/5, Bluesoft 2/5, Equinox Dynamics 2/5, AISO Hub 1/5, revaliQ 1/5, UniK SEO 1/5, TEAM LEWIS 1/5)
+- Anomalias: (1) ChatGPT, Gemini, Grok não verificados — SoV apenas /5 (Claude). (2) A descida da destaque.ai em 11-24 (2/5) reverteu para 4/5 — confirmado como oscilação de uma semana. (3) P4 com composição idêntica pela 2.ª semana (Marketing Gabriel, AISO Hub, Equinox, UniK); destaque.ai ausente de P4 pela 3.ª semana. (4) Pesquisas D2 por 3HASH e Studio.351 devolveram só ruído/sem resultados.
+- Engines (Dimensão 1): chatgpt ✗ (sem acesso) · claude ✓ (web search) · gemini ✗ (sem acesso) · grok ✗ (sem acesso)
+- Report: competitor-monitor/reports/2026-12-01.md
+
+## 2026-12-08
+- Dimensões cobertas: D0 (descoberta), D1 (5 prompts fixos, Claude augmented /5), D2, D3, D4.
+- Candidatos descobertos: Messagency (Vila Nova de Gaia, consultora GEO com plataforma MessGEO, `peer` provisório) e Reach AI (Lisboa, clientes no estrangeiro, `adjacent_consultancy`) adicionados. Em observação: LemonPixel Digital (Lisboa, só perfis de diretório). Mantêm-se fora: AppLabx, Claneo, DevCommX, SEO.com. Mercado passa a 31 concorrentes rastreados.
+- SoV history: 9 linhas adicionadas (destaque.ai 4/5, AISO Hub 2/5, Marketing Gabriel 2/5, Equinox Dynamics 2/5, Messagency 1/5, TEAM LEWIS 1/5, Bluesoft 1/5, revaliQ 1/5, SEOLabs 1/5)
+- Anomalias: (1) ChatGPT, Gemini, Grok não verificados — SoV apenas /5 (Claude). (2) Messagency entra em pos1 de P2 na semana da descoberta, destaque.ai desce para pos2 — snapshot, confirmar nas próximas semanas. (3) destaque.ai ausente de P4 pela 4.ª semana; UniK SEO sai de P4, DevCommX (não rastreado) entra. (4) GoodFirms devolve 403 ao WebFetch — Messagency e LemonPixel verificadas só por snippets de pesquisa. (5) Pesquisas D2 por 3HASH e AISO Hub (notícias) devolveram ruído.
+- Engines (Dimensão 1): chatgpt ✗ (sem acesso) · claude ✓ (web search) · gemini ✗ (sem acesso) · grok ✗ (sem acesso)
+- Report: competitor-monitor/reports/2026-12-08.md
+
+## 2026-12-15
+- Dimensões cobertas: D0 (descoberta), D1 (5 prompts fixos, Claude augmented /5), D2, D3, D4.
+- Candidatos descobertos: nenhum novo. Rejeitados: Portal da Queixa/Consumers Trust (artigo sobre GEO, sem serviço), Republica (sem GEO, já rejeitada a 12-01), Geeklab (África do Sul, presença PT só declarada no diretório Semrush). Mantêm-se fora: AppLabx, Claneo, DevCommX, SEO.com, agências brasileiras. LemonPixel Digital em observação sem sinais novos. Mercado mantém 31 concorrentes rastreados.
+- SoV history: 8 linhas adicionadas (Bluesoft 3/5, destaque.ai 2/5, Marketing Gabriel 2/5, Equinox Dynamics 2/5, Messagency 1/5, AISO Hub 1/5, revaliQ 1/5, SEOLabs 1/5)
+- Anomalias: (1) ChatGPT, Gemini, Grok não verificados — SoV apenas /5 (Claude). (2) destaque.ai cai de 4/5 para 2/5: P3 devolveu só fontes brasileiras e P5 só ferramentas (Semantika, LLM Pulse, Brand24) — mesmo padrão da queda de 11-24, que reverteu; confirmar a 12-22. (3) destaque.ai ausente de P4 pela 5.ª semana. (4) Avaliações Clutch do perfil Bluesoft indicam "João Lisboa, Brasil" — possível confusão de entidade, por confirmar. (5) Pesquisa D2 por 3HASH devolveu só ruído; preço mensal da Messagency continua por encontrar.
+- Engines (Dimensão 1): chatgpt ✗ (sem acesso) · claude ✓ (web search) · gemini ✗ (sem acesso) · grok ✗ (sem acesso)
+- Report: competitor-monitor/reports/2026-12-15.md

@@ -94,6 +94,7 @@ Reference for `geo-seo-aeo-master`. Ten vendors covering AI visibility monitorin
 - **Engines covered.** ChatGPT, Perplexity, Google AI Overviews, Google AI Mode, Gemini, Microsoft Copilot ([Help Centre](https://help.ahrefs.com/en/articles/11064852-what-is-brand-radar-and-how-to-use-it)).
 - **Entry pricing.** Requires Ahrefs base plan (from US$129/mo). AI index add-ons US$199/mo per index or US$699/mo for the 6-platform bundle (minimum ~US$828/mo for full AI tracking). Lite+ subscribers get a monthly allowance of custom prompt checks for free during beta.
 - **Launched.** Ahrefs founded 2010; Brand Radar rolled out 2024-2025.
+- **AI Prompt Index (8 Dec 2026).** A pre-built database of 600M+ prompts (nearly 28M for ChatGPT) with stored answers across five platforms (Google AI Overviews, AI Mode, Gemini, ChatGPT, Perplexity), derived from People Also Ask and Ahrefs' 28.7B-keyword database and refreshed monthly; prompt volume is the parent keyword's Google volume scaled by a per-platform ratio. Pricing on the launch page: US$199/mo per index or US$699/mo for all five (Copilot not listed there, unlike the Help Centre's six). Countries and languages not stated, so Portuguese coverage is unconfirmed. It is a synthetic, keyword-derived prompt set, not observed user prompts ([Ahrefs, 8 Dec 2026](https://ahrefs.com/blog/ai-prompt-index/)).
 - **Honest limitation.** Independent testing by Writesonic / Analyze AI found Brand Radar's ChatGPT module reported just 3 mentions for a brand that actually had 123, raising accuracy concerns ([review](https://www.tryanalyze.ai/blog/ahrefs-brand-radar-review)).
 - **Best fit.** Clients already on Ahrefs for traditional SEO; not worth the per-index add-on for monitoring alone.
 
@@ -142,6 +143,14 @@ and a paid press release. Small entrants get one line here, not a full
 entry; promote only on real traction (independent reviews, funding,
 client overlap). Signal to keep: the dashboard is not the moat.
 
+- **Palmata** (palmata.ai; launched by Contentful 23 Jun 2026, now
+  marketed by Salesforce as its AEO platform, integrated with Marketing
+  Cloud; added 29 Nov 2026). Scans AI engines for brand mentions and
+  scores sentiment. Benioff promoted it on 18 Nov 2026 with "Goodbye SEO",
+  while Salesforce's own SEO vs AEO guide says SEO stays the foundation
+  (via Search Engine Journal, SEO Pulse 28 Nov 2026). Distribution through
+  Marketing Cloud is the threat, not the feature set; no independent
+  review or pricing found.
 - **Track My Visibility** (trackmyvisibility.com, Piyush Lathiya, NY,
   launched 2025; flagged by founder 23 Aug 2026). ChatGPT/Claude/Gemini/
   Perplexity tracking; no public pricing; beta-tester recruitment; launch

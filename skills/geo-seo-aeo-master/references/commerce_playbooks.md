@@ -179,6 +179,8 @@ três e a mais diretamente accionável.
 
 **Nova telemetria (9 Set 2026).** O Merchant Center passou a ter três secções novas dentro de "AI Performance Insights": intenção de pesquisa em IA, termos de pesquisa em IA e atributos conversacionais (relevantaudience.com, Search Engine Land, `WebFetch` bloqueado, cross-corroborado via `WebSearch`). Continua o rollout regional iniciado em Jul 2026: ainda não confirmado para contas PT nesta sessão. Se confirmado disponível para um cliente PT, passa a primeira telemetria first-party desta superfície equivalente ao que o Bing Webmaster Tools é para o Copilot: a confirmar por acesso direto a uma conta Merchant Center.
 
+**Checkout dentro do Google (10 Dez 2026).** O checkout pelo Universal Commerce Protocol (UCP) já funciona na app Gemini, no AI Mode e nas fichas de produto orgânicas da Pesquisa; a 10 Dez passou também aos anúncios do YouTube (Demand Gen e Performance Max, produtos lidos do feed do Merchant Center, pagamento com Google Pay), em disponibilidade geral só nos EUA, e a Shopify alargou-o a todos os comerciantes elegíveis nos EUA, Canadá e Austrália; o comerciante continua a ser o merchant of record ([blog.google](https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/), 10 Dez 2026, leitura direta). A UE e Portugal não são mencionados. Efeito prático para PT: nenhum por agora; o feed do Merchant Center é o mesmo ficheiro que alimenta estas superfícies quando chegarem, e é por isso que os passos acima continuam a ser o trabalho certo.
+
 ---
 
 ## Superfície 3: Carrossel da aplicação do ChatGPT
