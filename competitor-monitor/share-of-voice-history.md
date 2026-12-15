@@ -217,6 +217,14 @@ Série temporal das aparições de cada concorrente nos 5 prompts fixos da rotin
 | 2026-12-08 | Bluesoft | 1/5 | 3.0 | -1 | 1/5 (só Claude) | P2 pos3; sai de P1 |
 | 2026-12-08 | revaliQ | 1/5 | 4.0 | = | 1/5 (só Claude) | P1 pos4 |
 | 2026-12-08 | SEOLabs | 1/5 | 5.0 | +1 | 1/5 (só Claude) | P1 pos5 (GoodFirms) |
+| 2026-12-15 | Bluesoft | 3/5 | 4.33 | +2 | 1/5 (só Claude) | P1 pos6 ("sem indicação clara de GEO"), P2 pos3, P4 pos4; Clutch aponta localização no Brasil — por confirmar |
+| 2026-12-15 | destaque.ai | 2/5 | 2.5 | -2 | 1/5 (só Claude) | P1 pos3, P2 pos2; sai de P3 e P5 (eram pos1); ausente de P4 (5.ª semana seguida) |
+| 2026-12-15 | Marketing Gabriel | 2/5 | 3.0 | = | 1/5 (só Claude) | P2 pos5, P4 pos1 |
+| 2026-12-15 | Equinox Dynamics | 2/5 | 4.5 | = | 1/5 (só Claude) | P2 pos4, P4 pos5 |
+| 2026-12-15 | Messagency | 1/5 | 1.0 | = | 1/5 (só Claude) | P2 pos1 (2.ª semana) |
+| 2026-12-15 | AISO Hub | 1/5 | 2.0 | -1 | 1/5 (só Claude) | P4 pos2; sai de P5 |
+| 2026-12-15 | revaliQ | 1/5 | 4.0 | = | 1/5 (só Claude) | P1 pos4 |
+| 2026-12-15 | SEOLabs | 1/5 | 5.0 | = | 1/5 (só Claude) | P1 pos5 (com ressalva "não confirma GEO") |
 
 *A primeira execução da rotina vai popular as primeiras linhas. Ler tendências a partir de ~4 semanas de dados.*
 

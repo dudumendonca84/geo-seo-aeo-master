@@ -219,3 +219,11 @@ Uma linha por execução semanal: data, dimensões cobertas, candidatos descober
 - Anomalias: (1) ChatGPT, Gemini, Grok não verificados — SoV apenas /5 (Claude). (2) Messagency entra em pos1 de P2 na semana da descoberta, destaque.ai desce para pos2 — snapshot, confirmar nas próximas semanas. (3) destaque.ai ausente de P4 pela 4.ª semana; UniK SEO sai de P4, DevCommX (não rastreado) entra. (4) GoodFirms devolve 403 ao WebFetch — Messagency e LemonPixel verificadas só por snippets de pesquisa. (5) Pesquisas D2 por 3HASH e AISO Hub (notícias) devolveram ruído.
 - Engines (Dimensão 1): chatgpt ✗ (sem acesso) · claude ✓ (web search) · gemini ✗ (sem acesso) · grok ✗ (sem acesso)
 - Report: competitor-monitor/reports/2026-12-08.md
+
+## 2026-12-15
+- Dimensões cobertas: D0 (descoberta), D1 (5 prompts fixos, Claude augmented /5), D2, D3, D4.
+- Candidatos descobertos: nenhum novo. Rejeitados: Portal da Queixa/Consumers Trust (artigo sobre GEO, sem serviço), Republica (sem GEO, já rejeitada a 12-01), Geeklab (África do Sul, presença PT só declarada no diretório Semrush). Mantêm-se fora: AppLabx, Claneo, DevCommX, SEO.com, agências brasileiras. LemonPixel Digital em observação sem sinais novos. Mercado mantém 31 concorrentes rastreados.
+- SoV history: 8 linhas adicionadas (Bluesoft 3/5, destaque.ai 2/5, Marketing Gabriel 2/5, Equinox Dynamics 2/5, Messagency 1/5, AISO Hub 1/5, revaliQ 1/5, SEOLabs 1/5)
+- Anomalias: (1) ChatGPT, Gemini, Grok não verificados — SoV apenas /5 (Claude). (2) destaque.ai cai de 4/5 para 2/5: P3 devolveu só fontes brasileiras e P5 só ferramentas (Semantika, LLM Pulse, Brand24) — mesmo padrão da queda de 11-24, que reverteu; confirmar a 12-22. (3) destaque.ai ausente de P4 pela 5.ª semana. (4) Avaliações Clutch do perfil Bluesoft indicam "João Lisboa, Brasil" — possível confusão de entidade, por confirmar. (5) Pesquisa D2 por 3HASH devolveu só ruído; preço mensal da Messagency continua por encontrar.
+- Engines (Dimensão 1): chatgpt ✗ (sem acesso) · claude ✓ (web search) · gemini ✗ (sem acesso) · grok ✗ (sem acesso)
+- Report: competitor-monitor/reports/2026-12-15.md
