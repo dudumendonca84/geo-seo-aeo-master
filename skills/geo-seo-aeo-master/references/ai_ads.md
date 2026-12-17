@@ -6,12 +6,12 @@
 
 ---
 
-## Tabela-resumo (26 Nov 2026: linha ChatGPT com Sponsored Business Agent fora dos EUA; linha Microsoft de 20 Nov)
+## Tabela-resumo (17 Dez 2026: linha Google com Brasil e México; 26 Nov 2026: linha ChatGPT com Sponsored Business Agent fora dos EUA; linha Microsoft de 20 Nov)
 
 | Motor | Ads? | Canal de compra | Geografia |
 |---|---|---|---|
 | ChatGPT | Sim (+ Sponsored Agents em piloto EUA, 16 Set; + Sponsored Business Agent "in supported markets outside the U.S.", 25 Nov, PT por confirmar; + app Shopify com expansão UE anunciada 23-24 Set) | OpenAI Ads Manager (self-serve: **estado disputado para PT, ver nota**); duas marcas PT confirmadas (Continente, 4 Set; Robbialac, ~1-6 Set) compraram via agência, nenhuma por self-serve; até o parceiro oficial da OpenAI em PT (Cosmo5, agora com 10 clientes em Espanha+França) está só "a preparar" a sua primeira activação PT | Ads live desde 24 Ago 2026 em 31 mercados EEE+Suíça, incl. Portugal (Free e Go); self-serve Ads Manager **reportado** em beta desde 1 Set, com a página de elegibilidade da OpenAI a aparentar ter mudado Portugal para "Available" a 2 Set (soku.ai, Unite.AI, 52 países): mas imprensa de publicidade espanhola (17 Set) e fontes portuguesas dedicadas continuam a descrever acesso inicial só via agência/parceiros; sem confirmação de primeira mão de nenhum dos dois lados, décima nona sessão sem resolução, ver secção ChatGPT. ChatGPT designado VLOSE pelo DSA a 31 Ago 2026: repositório público de anúncios obrigatório até ~Jan 2027. Saturação por categoria (Comscore Q2 2026, EUA): 47% das conversas de vídeojogos já têm anúncio (3% em Mar 2026) |
-| Google AIO / AI Mode | Sim | Google Ads (PMax, AI Max for Search, Search broad match): automático, sem opt-in | Superfícies vivas em toda a UE; ads em rollout a partir dos EUA |
+| Google AIO / AI Mode | Sim | Google Ads (PMax, AI Max for Search, Search broad match): automático, sem opt-in | Superfícies vivas em toda a UE; ads em rollout a partir dos EUA; **Brasil e México desde 16 Dez 2026** (primeiro mercado em português); UE e Portugal sem data |
 | Microsoft Copilot / Bing | Sim | Microsoft Advertising (ads + Brand Agents); nos AI Overviews do Bing pelas campanhas existentes (PMax, AI Max), sem configuração própria | **AI Overviews do Bing: todos os mercados exceto China desde 19 Nov 2026, incl. Portugal**; Copilot: EUA primeiro, sem data UE confirmada |
 | Grok (X) | Em beta | X Ads Manager | Sem data UE |
 | Meta AI | Não (ainda) | n/a: Zuckerberg aponta construção do negócio de ads a ~1 ano | n/a |
@@ -52,6 +52,7 @@
 
 - **Não existe campanha separada nem opt-in/opt-out:** os ads dentro de AIO e AI Mode vêm automaticamente de campanhas Search, Shopping e Performance Max existentes (+ AI Max for Search e broad match). O ponto de acesso é a conta Google Ads normal.
 - Formato de shopping ads no AI Mode introduzido a 11 Fev 2026 (EUA primeiro). GML Mai 2026 expandiu formatos.
+- **Brasil e México (16 Dez 2026):** Dan Taylor, vice-presidente de anúncios globais da Google, anunciou no X anúncios no AI Mode e no AI Overviews para utilizadores no Brasil e no México, como "o passo seguinte" da expansão global anunciada em Novembro (SE Roundtable, secundária: https://www.seroundtable.com/google-ads-ai-mode-overviews-brazil-mexico-42781.html). É o primeiro mercado de língua portuguesa com anúncios nas respostas de IA da Google; a UE e Portugal continuam sem data. Gatilho 3 do watch ainda não disparado para a UE.
 - **A app Gemini standalone não tem anúncios** (a 14 Ago 2026); Google não descarta vir a ter.
 - **Implicação de medição:** num mercado com ads ativos, uma resposta de AIO/AI Mode pode conter blocos pagos: a auditoria distingue orgânico de patrocinado (os dados SERP marcam sponsored) e nunca conta um ad como citação orgânica.
 - **Anúncios em AI Mode com Personal Intelligence ligada (19 Out 2026):** a Google confirmou ao Search Engine Land que começa a testar anúncios para utilizadores que ligam apps ao Personal Intelligence (em março tinha dito que ficava sem anúncios). A informação das apps pode informar os anúncios; não diretamente Gmail/Photos, anunciantes sem acesso às apps, categorias sensíveis excluídas. Mercados não nomeados; teste (SE Roundtable, secundária: https://www.seroundtable.com/google-ads-ai-mode-personal-intelligence-42320.html).
