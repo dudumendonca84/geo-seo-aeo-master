@@ -721,6 +721,24 @@ Fonte: palestra de Annie Sullivan (engenheira do Chrome) na performance.now(), A
 - **O que explica.** 52,3% destes sites montam a página no navegador (contra 15,0% dos outros) e 73% usam React, Tailwind e shadcn/ui ou Radix juntos. Os 933 que eram estáticos, com a imagem principal no HTML sem lazy load e menos de 300 KB de JavaScript na página inicial, tiveram LCP médio de 2 317 ms, melhor do que o grupo de comparação. Classificados pelo Gemini, 89% podiam ser HTML estático ou de várias páginas.
 - **Caveats.** Só Android e só CrUX (sites com tráfego suficiente); o grupo das plataformas pode incluir sites que não foram gerados por IA.
 
+## 61. Lily Ray: o que o AI Overviews liga em 64 pesquisas de software B2B (Jun contra Dez 2026)
+
+Fonte: Lily Ray (Algorythmic) com dados da DataForSEO, publicado no X a 15 ou 16 Dez 2026; resumo em [Search Engine Journal, 16 Dez 2026](https://www.searchenginejournal.com/google-ai-overviews-linked-product-pages-ahead-of-lists-in-64-searches/601815/).
+
+- **Desenho.** As mesmas 64 pesquisas "best ... software" nos EUA, todas com AI Overview em Junho e em Dezembro; 717 páginas ligadas em Junho, 794 em Dezembro, contadas uma vez por resposta.
+- **Resultado.** Listas "melhores de" com o produto da própria editora: 37% em Junho, 2% em Dezembro. Páginas de produto e homepages do fornecedor: 12% para 45%, acima de todas as listas juntas.
+- **O que explica.** O AIO passou a ligar o nome do produto diretamente ao site do fornecedor (ver frameworks.md §5). A Google (Rajan Patel) confirmou "lots of changes" ao longo do ano, sem comentar os números.
+- **Caveats.** Amostra pequena, EUA e inglês, só software; metodologia num post e não num estudo; links por nome de produto contados como página de produto.
+
+## 62. Cloudflare Radar 2026: robôs de pesquisa, treino e agentes (Jan a Nov 2026)
+
+Fonte: [Cloudflare Radar 2026 Year in Review](https://blog.cloudflare.com/radar-2026-year-in-review/), lido no original a 17 Dez 2026.
+
+- **Robôs e pessoas.** Cerca de três em cada cinco pedidos de HTML na rede da Cloudflare vieram de robôs em 2026; o tráfego humano também cresceu.
+- **Por finalidade.** Os robôs de pesquisa triplicaram a fatia do tráfego de robôs verificados: cerca de 19% em Novembro, contra cerca de 18% dos robôs de treino de IA. Os de treino ultrapassaram o Googlebot em Fevereiro; em Novembro a pesquisa voltou à frente.
+- **Por operador.** A Google continua a ser o maior, mas desceu de 37% em Janeiro para 26% em Novembro, com subida da Meta e da Anthropic. Nos agentes de IA (pedidos a mando de um utilizador), o Claude passou o ChatGPT em Setembro e fechou o ano com 50% dos pedidos em média no quarto trimestre.
+- **Caveats.** Só robôs verificados pela Cloudflare e só a rede dela; o Googlebot conta como categoria própria por servir pesquisa e treino; a Cloudflare vende a gestão destes robôs.
+
 ## Deck Builder core stats
 
 > **Cross-repo contract.** Consumido por `destaque-ai-deck-builder` (`src/lib/skill/benchmarks.ts` → `loadCoreBenchmarks`) pelos slides do deck público: o Slide 03 usa os 3 primeiros como headline; os Slides 05 (`aio_top10_share`) e 10b (`b2b_ai_answer`) procuram a linha por `key`. Mesma lógica do `## Deck Builder API mappings` em `models.md`: tabela parseável, fonte única. Princípio SINAL: nenhuma estatística sem fonte. Atualizar uma linha aqui propaga ao deck em ≤1h (cache TTL do loader), sem deploy. As `caption` são client-facing → PT-PT. Se a tabela faltar ou tiver menos de 3 linhas válidas, o deck-builder cai para o fallback hardcoded. Adicionar uma linha aqui é seguro; mudar o cabeçalho da tabela parte o parser: ver INTERFACES.md.

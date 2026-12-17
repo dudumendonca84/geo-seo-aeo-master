@@ -360,6 +360,13 @@ A Ahrefs comparou cerca de 3 mil páginas que o ChatGPT encontrou para cerca de 
 
 O que explica: depois de recuperar, o ChatGPT escolhe pela correspondência entre a pergunta e uma resposta explícita, não pela posição da resposta na página nem pela marcação. A instabilidade é a outra metade: 59% das citações desaparecem no dia seguinte e cerca de 75% das perdidas voltam em 20 dias, por isso uma captura isolada do Tracker é uma amostra e a leitura útil é a frequência ao longo de semanas. Páginas novas: só 0,87% foram citadas pelo ChatGPT, com mediana de 76 dias, contra 28 dias até ao top 100 da Google. Caveats: correlação, não causa (páginas recentes podem simplesmente cobrir melhor o tema); mercado e língua não indicados na maior parte das análises; a diferença do ano no título assenta em cerca de 1 em 6 páginas. Números em benchmarks.md §58.
 
+
+### O AI Overviews passou a ligar o nome do produto ao site do fornecedor (Jun a Dez 2026)
+
+Lily Ray (Algorythmic) comparou, com dados da DataForSEO, as mesmas 64 pesquisas de software B2B nos EUA ("best CRM for small business", "best payroll software") em Junho e em Dezembro de 2026, com AI Overview nos dois meses: 717 e 794 páginas ligadas, contadas uma vez por resposta ([Search Engine Journal, 16 Dez 2026](https://www.searchenginejournal.com/google-ai-overviews-linked-product-pages-ahead-of-lists-in-64-searches/601815/)). As listas "melhores de" em que a editora inclui o próprio produto caíram de 37% para 2% das páginas ligadas; as páginas de produto e homepages do fornecedor subiram de 12% para 45%, e passaram a receber mais links do que todas as listas juntas. Rajan Patel, vice-presidente de engenharia da Pesquisa Google, respondeu a Ray que houve "lots of changes over the course of the year to improve here" ([SE Roundtable, 16 Dez 2026](https://www.seroundtable.com/google-confirms-improving-quality-of-ai-overviews-42776.html)).
+
+O que explica: segundo Ray, a maior parte da subida vem de o AIO ligar o nome de cada produto na resposta diretamente ao site de quem o vende, e no gráfico dela esse link conta como página de produto. O AIO continua a nomear produtos a partir das fontes que lê, mas o clique vai para o fornecedor e não para a lista que o recomendou: a lista auto-promocional perdeu o lugar de link, e a página de produto passa a ser a página de chegada. Caveats: 64 pesquisas, EUA e inglês, só software; contagem de uma consultora sem metodologia publicada em artigo; a Google confirmou mudanças em geral, não estes números. Números em benchmarks.md §61; playbook `google_aio` item 5.
+
 ---
 
 ## 6. The Princeton GEO paper

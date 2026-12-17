@@ -8,6 +8,14 @@ Each entry: date, version, trigger, source, sections changed in `SKILL.md` or ot
 
 ---
 
+## 2026-12-17: O item 5 do playbook do AI Overviews passa a apontar para a página de produto
+
+- **Trigger:** passagem diária por motor. Em 64 pesquisas de software B2B nos EUA, as listas "melhores de" com o produto da própria editora caíram de 37% para 2% dos links do AI Overviews entre Junho e Dezembro de 2026, e as páginas de produto e homepages do fornecedor subiram de 12% para 45%, sobretudo porque o AIO passou a ligar o nome do produto ao site de quem o vende (Lily Ray com DataForSEO, [Search Engine Journal, 16 Dez 2026](https://www.searchenginejournal.com/google-ai-overviews-linked-product-pages-ahead-of-lists-in-64-searches/601815/), secundária); Rajan Patel, da Google, confirmou "lots of changes" ao longo do ano.
+- **O que muda:** `references/engine_playbooks.md`, bloco `google_aio`, item 5 em PT, EN e ES (mesma posição, mesmo número de itens): o número de Junho (69% de citações sem recomendação) dá lugar ao de Dezembro, e o item ganha a ação de garantir que a página de cada produto diz em texto o nome, a categoria e para quem é. Mecanismo em `references/frameworks.md` §5, números em `references/benchmarks.md` §61.
+- **O que não muda:** a regra de não depender de listicles auto-promocionais e a referência à política de spam; nenhum cabeçalho, chave ou tabela lidos pelo Tracker ou pelo Deck Builder.
+
+---
+
 ## 2026-12-10: Os playbooks dos motores e o cérebro passam a escrever em espanhol de Espanha
 
 - **Trigger:** o produto Periscopy passou a servir clientes em `es-ES` (10 Dez 2026, PR #1259 do Tracker), e três coisas que a skill escreve ficavam noutra língua: o «Cómo mejorar» de cada motor lia o bloco inglês, e a narrativa e as oportunidades de negócio não tinham instrução para o espanhol.
